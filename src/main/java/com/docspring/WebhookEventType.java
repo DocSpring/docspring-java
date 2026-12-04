@@ -61,6 +61,12 @@ public final class WebhookEventType {
   public static final WebhookEventType COMBINED_PDF_FAILED = known("combined_pdf.failed");
 
 
+  public static final WebhookEventType JOB_PROCESSED = known("job.processed");
+
+
+  public static final WebhookEventType JOB_FAILED = known("job.failed");
+
+
   public static final WebhookEventType SUBMISSION_BATCH_PROCESSED = known("submission_batch.processed");
 
 
@@ -80,6 +86,9 @@ public final class WebhookEventType {
 
 
   public static final WebhookEventType COMBINED_PDF_EXPIRED = known("combined_pdf.expired");
+
+
+  public static final WebhookEventType JOB_EXPIRED = known("job.expired");
 
 
   public static final WebhookEventType TEMPLATE_CREATED = known("template.created");

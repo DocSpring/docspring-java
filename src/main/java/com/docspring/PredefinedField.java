@@ -23,6 +23,8 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -40,6 +42,7 @@ import com.docspring.JSON;
   PredefinedField.JSON_PROPERTY_TITLE,
   PredefinedField.JSON_PROPERTY_TYPE,
   PredefinedField.JSON_PROPERTY_OPTION_LIST,
+  PredefinedField.JSON_PROPERTY_OPTION_LABELS,
   PredefinedField.JSON_PROPERTY_REQUIRED_IN_TEMPLATE,
   PredefinedField.JSON_PROPERTY_FIELD_REQUIRED
 })
@@ -61,6 +64,9 @@ public class PredefinedField {
 
   public static final String JSON_PROPERTY_OPTION_LIST = "option_list";
   private JsonNullable<String> optionList = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_OPTION_LABELS = "option_labels";
+  private JsonNullable<Map<String, String>> optionLabels = JsonNullable.<Map<String, String>>undefined();
 
   public static final String JSON_PROPERTY_REQUIRED_IN_TEMPLATE = "required_in_template";
   @javax.annotation.Nullable
@@ -222,6 +228,51 @@ public class PredefinedField {
   }
 
 
+  public PredefinedField optionLabels(@javax.annotation.Nullable Map<String, String> optionLabels) {
+    this.optionLabels = JsonNullable.<Map<String, String>>of(optionLabels);
+    return this;
+  }
+
+  public PredefinedField putOptionLabelsItem(String key, String optionLabelsItem) {
+    if (this.optionLabels == null || !this.optionLabels.isPresent() || this.optionLabels.get() == null) {
+      this.optionLabels = JsonNullable.<Map<String, String>>of(new HashMap<>());
+    }
+    try {
+      this.optionLabels.get().put(key, optionLabelsItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * The labels forms show for &#x60;option_list&#x60;&#39;s values, by value, as a field&#39;s &#x60;option_labels&#x60;, such as &#x60;{\&quot;married_filing_jointly\&quot;: \&quot;Married filing jointly\&quot;}&#x60;. Each key must be one of &#x60;option_list&#x60;&#39;s values. A value without a label shows the value, or its sentence case when the values are lowercase words joined by underscores. Null gives no value a label of its own.
+   * @return optionLabels
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+
+  public Map<String, String> getOptionLabels() {
+        return optionLabels.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_OPTION_LABELS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Map<String, String>> getOptionLabels_JsonNullable() {
+    return optionLabels;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_OPTION_LABELS)
+  public void setOptionLabels_JsonNullable(JsonNullable<Map<String, String>> optionLabels) {
+    this.optionLabels = optionLabels;
+  }
+
+  public void setOptionLabels(@javax.annotation.Nullable Map<String, String> optionLabels) {
+    this.optionLabels = JsonNullable.<Map<String, String>>of(optionLabels);
+  }
+
+
   public PredefinedField requiredInTemplate(@javax.annotation.Nullable Boolean requiredInTemplate) {
     this.requiredInTemplate = requiredInTemplate;
     return this;
@@ -289,6 +340,7 @@ public class PredefinedField {
         equalsNullable(this.title, predefinedField.title) &&
         Objects.equals(this.type, predefinedField.type) &&
         equalsNullable(this.optionList, predefinedField.optionList) &&
+        equalsNullable(this.optionLabels, predefinedField.optionLabels) &&
         Objects.equals(this.requiredInTemplate, predefinedField.requiredInTemplate) &&
         Objects.equals(this.fieldRequired, predefinedField.fieldRequired);
   }
@@ -299,7 +351,7 @@ public class PredefinedField {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, hashCodeNullable(displayName), hashCodeNullable(title), type, hashCodeNullable(optionList), requiredInTemplate, fieldRequired);
+    return Objects.hash(name, hashCodeNullable(displayName), hashCodeNullable(title), type, hashCodeNullable(optionList), hashCodeNullable(optionLabels), requiredInTemplate, fieldRequired);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -318,6 +370,7 @@ public class PredefinedField {
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    type: ").append(toIndentedString(type)).append("\n");
     sb.append("    optionList: ").append(toIndentedString(optionList)).append("\n");
+    sb.append("    optionLabels: ").append(toIndentedString(optionLabels)).append("\n");
     sb.append("    requiredInTemplate: ").append(toIndentedString(requiredInTemplate)).append("\n");
     sb.append("    fieldRequired: ").append(toIndentedString(fieldRequired)).append("\n");
     sb.append("}");

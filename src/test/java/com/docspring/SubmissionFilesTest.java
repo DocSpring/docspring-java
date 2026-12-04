@@ -57,6 +57,14 @@ public class SubmissionFilesTest {
     }
 
     /**
+     * Test the property 'signingManifest'
+     */
+    @Test
+    public void signingManifestTest() {
+        // TODO: test signingManifest
+    }
+
+    /**
      * Test the property 'preview'
      */
     @Test

@@ -525,7 +525,7 @@ public class SubmissionSummary {
   }
 
   /**
-   * An expired submission&#39;s data, metadata, password and PDF have been deleted.
+   * An expired submission&#39;s data, metadata, password and files have been deleted, along with its signature requests and audit trail.
    * @return expired
    */
   @javax.annotation.Nonnull

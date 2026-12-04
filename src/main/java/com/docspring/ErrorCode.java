@@ -85,6 +85,15 @@ public final class ErrorCode {
   public static final ErrorCode DAILY_EMAIL_LIMIT_REACHED = known("daily_email_limit_reached");
 
 
+  public static final ErrorCode SUPPORT_FEEDBACK_LIMIT_REACHED = known("support_feedback_limit_reached");
+
+
+  public static final ErrorCode SUPPORT_HELP_LIMIT_REACHED = known("support_help_limit_reached");
+
+
+  public static final ErrorCode SUPPORT_TICKET_LIMIT_REACHED = known("support_ticket_limit_reached");
+
+
   public static final ErrorCode INTERNAL_ERROR = known("internal_error");
 
 

@@ -1,0 +1,39 @@
+# Written by DocSpring/docspring's api_clients/scripts/generate from api_clients/github_workflows/java/.shiplist.yml:
+# change it there.
+#
+# The files the library's jar and sources jar may hold (https://github.com/DocSpring/shiplist): the compiled classes or
+# their sources, the request validator's schemas and Maven's metadata, but no tests. The release workflow builds them
+# and fails if one has any other file.
+version: 1
+stages: [package]
+
+remove_before:
+  package:
+    include:
+      - '.*'
+      - '.*/**'
+      - 'api/'
+      - 'docs/'
+      - 'gradle/'
+      - 'src/'
+      - '*.gradle'
+      - '*.md'
+      - 'build.sbt'
+      - 'gradle.properties'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - 'LICENSE'
+      - 'pom.xml'
+
+keep: {}
+
+forbid:
+  - '**/*Test.class'
+  - '**/*Test.java'
+  - '**/.env'
+  - '**/.env.*'
+
+# What Maven writes into the jars
+build_output:
+  - 'com/docspring/**'
+  - 'META-INF/**'

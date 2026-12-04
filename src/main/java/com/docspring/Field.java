@@ -29,6 +29,7 @@ import com.docspring.FieldType;
 import com.docspring.ImageGravity;
 import com.docspring.ImageScaleType;
 import com.docspring.NumberConditionType;
+import com.docspring.NumberPart;
 import com.docspring.ShapeType;
 import com.docspring.StringConditionType;
 import com.docspring.TextAlignment;
@@ -42,6 +43,8 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.math.BigDecimal;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.docspring.JSON;
 
@@ -64,6 +67,8 @@ import com.docspring.JSON;
   Field.JSON_PROPERTY_METADATA,
   Field.JSON_PROPERTY_REQUIRED,
   Field.JSON_PROPERTY_OPTION_LIST,
+  Field.JSON_PROPERTY_OPTION_LABELS,
+  Field.JSON_PROPERTY_PRINT_OPTION_LABELS,
   Field.JSON_PROPERTY_COMBINED_FIELD_NAMES,
   Field.JSON_PROPERTY_COMBINED_FIELD_TYPE,
   Field.JSON_PROPERTY_COMBINED_FIELD_SEPARATOR,
@@ -77,6 +82,9 @@ import com.docspring.JSON;
   Field.JSON_PROPERTY_SIGNATURE_ALLOW_DRAW,
   Field.JSON_PROPERTY_SIGNATURE_ALLOW_TYPE,
   Field.JSON_PROPERTY_BARCODE_SYMBOLOGY,
+  Field.JSON_PROPERTY_COMB_FILL_FROM_RIGHT,
+  Field.JSON_PROPERTY_COMB_PAD_WITH_ZEROS,
+  Field.JSON_PROPERTY_PRINT_DIGITS_ONLY,
   Field.JSON_PROPERTY_HIDDEN,
   Field.JSON_PROPERTY_X,
   Field.JSON_PROPERTY_Y,
@@ -138,8 +146,10 @@ import com.docspring.JSON;
   Field.JSON_PROPERTY_INVERT_BOOLEAN_CONDITION,
   Field.JSON_PROPERTY_CURRENCY,
   Field.JSON_PROPERTY_DECIMAL_PLACES,
+  Field.JSON_PROPERTY_NUMBER_PART,
   Field.JSON_PROPERTY_IMAGE_SCALE_TYPE,
   Field.JSON_PROPERTY_IMAGE_GRAVITY,
+  Field.JSON_PROPERTY_SIGNER_ROLE,
   Field.JSON_PROPERTY_DEPENDENCIES
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0-DOCSPRING")
@@ -200,6 +210,14 @@ public class Field {
   @javax.annotation.Nullable
   private String optionList;
 
+  public static final String JSON_PROPERTY_OPTION_LABELS = "option_labels";
+  @javax.annotation.Nullable
+  private Map<String, String> optionLabels;
+
+  public static final String JSON_PROPERTY_PRINT_OPTION_LABELS = "print_option_labels";
+  @javax.annotation.Nonnull
+  private Boolean printOptionLabels;
+
   public static final String JSON_PROPERTY_COMBINED_FIELD_NAMES = "combined_field_names";
   @javax.annotation.Nonnull
   private String combinedFieldNames;
@@ -251,6 +269,18 @@ public class Field {
   public static final String JSON_PROPERTY_BARCODE_SYMBOLOGY = "barcode_symbology";
   @javax.annotation.Nonnull
   private BarcodeSymbology barcodeSymbology;
+
+  public static final String JSON_PROPERTY_COMB_FILL_FROM_RIGHT = "comb_fill_from_right";
+  @javax.annotation.Nonnull
+  private Boolean combFillFromRight;
+
+  public static final String JSON_PROPERTY_COMB_PAD_WITH_ZEROS = "comb_pad_with_zeros";
+  @javax.annotation.Nonnull
+  private Boolean combPadWithZeros;
+
+  public static final String JSON_PROPERTY_PRINT_DIGITS_ONLY = "print_digits_only";
+  @javax.annotation.Nonnull
+  private Boolean printDigitsOnly;
 
   public static final String JSON_PROPERTY_HIDDEN = "hidden";
   @javax.annotation.Nonnull
@@ -496,6 +526,10 @@ public class Field {
   @javax.annotation.Nullable
   private Integer decimalPlaces;
 
+  public static final String JSON_PROPERTY_NUMBER_PART = "number_part";
+  @javax.annotation.Nonnull
+  private NumberPart numberPart;
+
   public static final String JSON_PROPERTY_IMAGE_SCALE_TYPE = "image_scale_type";
   @javax.annotation.Nonnull
   private ImageScaleType imageScaleType;
@@ -503,6 +537,10 @@ public class Field {
   public static final String JSON_PROPERTY_IMAGE_GRAVITY = "image_gravity";
   @javax.annotation.Nonnull
   private ImageGravity imageGravity;
+
+  public static final String JSON_PROPERTY_SIGNER_ROLE = "signer_role";
+  @javax.annotation.Nullable
+  private String signerRole;
 
   public static final String JSON_PROPERTY_DEPENDENCIES = "dependencies";
   @javax.annotation.Nullable
@@ -567,7 +605,7 @@ public class Field {
   }
 
   /**
-   * The number of the page the field is on, starting at 1. A field added without one goes on page 1, and a field moved to another page without a new &#x60;y&#x60; keeps its place on the page.
+   * The number of the page the field is on, starting at 1. A field added without one goes on page 1, and a field moved to another page without a new &#x60;y&#x60; keeps its place on the page. Pages are counted as generated PDFs have them: with a &#x60;page_list&#x60; on the template, page 1 is the page &#x60;page_list.pages[0]&#x60; names, and the fields on deleted pages aren&#39;t listed.
    * @return page
    */
   @javax.annotation.Nonnull
@@ -858,6 +896,64 @@ public class Field {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setOptionList(@javax.annotation.Nullable String optionList) {
     this.optionList = optionList;
+  }
+
+
+  public Field optionLabels(@javax.annotation.Nullable Map<String, String> optionLabels) {
+    this.optionLabels = optionLabels;
+    return this;
+  }
+
+  public Field putOptionLabelsItem(String key, String optionLabelsItem) {
+    if (this.optionLabels == null) {
+      this.optionLabels = new HashMap<>();
+    }
+    this.optionLabels.put(key, optionLabelsItem);
+    return this;
+  }
+
+  /**
+   * With &#x60;option_list&#x60;: the label forms show for each option, keyed by its value, such as &#x60;{\&quot;head_of_household\&quot;: \&quot;Head of household\&quot;}&#x60;. The data, the API and webhooks keep the value, and the PDF prints it unless &#x60;print_option_labels&#x60; is set. An option without a label shows its value, or its sentence case when the options are lowercase words joined by underscores (&#x60;head_of_household&#x60; shows as \&quot;Head of household\&quot;). The template&#39;s data schema has them as &#x60;x-option-labels&#x60;. Each key must be one of the options, and each label must have some text. Shared by every field with the same &#x60;name&#x60;.
+   * @return optionLabels
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_OPTION_LABELS, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Map<String, String> getOptionLabels() {
+    return optionLabels;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_OPTION_LABELS, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setOptionLabels(@javax.annotation.Nullable Map<String, String> optionLabels) {
+    this.optionLabels = optionLabels;
+  }
+
+
+  public Field printOptionLabels(@javax.annotation.Nonnull Boolean printOptionLabels) {
+    this.printOptionLabels = printOptionLabels;
+    return this;
+  }
+
+  /**
+   * Text display, with &#x60;option_labels&#x60;: the PDF prints the chosen option&#39;s label instead of its value, and an &#x60;editable&#x60; field&#39;s dropdown lists the labels. Shared by every field with the same &#x60;name&#x60;.
+   * @return printOptionLabels
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_PRINT_OPTION_LABELS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getPrintOptionLabels() {
+    return printOptionLabels;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PRINT_OPTION_LABELS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setPrintOptionLabels(@javax.annotation.Nonnull Boolean printOptionLabels) {
+    this.printOptionLabels = printOptionLabels;
   }
 
 
@@ -1183,6 +1279,81 @@ public class Field {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setBarcodeSymbology(@javax.annotation.Nonnull BarcodeSymbology barcodeSymbology) {
     this.barcodeSymbology = barcodeSymbology;
+  }
+
+
+  public Field combFillFromRight(@javax.annotation.Nonnull Boolean combFillFromRight) {
+    this.combFillFromRight = combFillFromRight;
+    return this;
+  }
+
+  /**
+   * With &#x60;comb&#x60;: the value fills the last boxes of the comb fields with this name, padded on the left with spaces, or with zeros with &#x60;comb_pad_with_zeros&#x60;, as amounts are written on paper forms. A number with &#x60;decimal_places&#x60; in one row of boxes lines up on its decimal point, which takes no box: the decimal places fill the last boxes. Date fields ignore it: a date prints in its format. Shared by every field with the same &#x60;name&#x60;.
+   * @return combFillFromRight
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_COMB_FILL_FROM_RIGHT, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getCombFillFromRight() {
+    return combFillFromRight;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_COMB_FILL_FROM_RIGHT, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setCombFillFromRight(@javax.annotation.Nonnull Boolean combFillFromRight) {
+    this.combFillFromRight = combFillFromRight;
+  }
+
+
+  public Field combPadWithZeros(@javax.annotation.Nonnull Boolean combPadWithZeros) {
+    this.combPadWithZeros = combPadWithZeros;
+    return this;
+  }
+
+  /**
+   * With &#x60;comb_fill_from_right&#x60;: pads the value on the left with zeros instead of spaces, such as &#x60;000123&#x60;. A negative number keeps its minus sign in the first box. Shared by every field with the same &#x60;name&#x60;.
+   * @return combPadWithZeros
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_COMB_PAD_WITH_ZEROS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getCombPadWithZeros() {
+    return combPadWithZeros;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_COMB_PAD_WITH_ZEROS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setCombPadWithZeros(@javax.annotation.Nonnull Boolean combPadWithZeros) {
+    this.combPadWithZeros = combPadWithZeros;
+  }
+
+
+  public Field printDigitsOnly(@javax.annotation.Nonnull Boolean printDigitsOnly) {
+    this.printDigitsOnly = printDigitsOnly;
+    return this;
+  }
+
+  /**
+   * With &#x60;comb&#x60;, for string fields: only the value&#39;s digits print, one in each box, and any punctuation is left out, so &#x60;123-45-6789&#x60; fills the 9 boxes of an SSN. The template&#39;s data schema accepts as many digits as the boxes hold, with anything but letters between them. Number and date fields ignore it. Shared by every field with the same &#x60;name&#x60;.
+   * @return printDigitsOnly
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_PRINT_DIGITS_ONLY, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getPrintDigitsOnly() {
+    return printDigitsOnly;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PRINT_DIGITS_ONLY, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setPrintDigitsOnly(@javax.annotation.Nonnull Boolean printDigitsOnly) {
+    this.printDigitsOnly = printDigitsOnly;
   }
 
 
@@ -1967,7 +2138,7 @@ public class Field {
   }
 
   /**
-   * With &#x60;comb&#x60;: how many boxes the field has. The value&#39;s maximum length in the template&#39;s data schema is this plus &#x60;comb_value_offset&#x60;.
+   * With &#x60;comb&#x60;: how many boxes the field has, up to 10,000. The value&#39;s maximum length in the template&#39;s data schema is the furthest that a comb field of its name reaches: its &#x60;comb_value_offset&#x60; plus its boxes. With &#x60;print_digits_only&#x60;, that many digits. A number field is split from its printed form (with &#x60;decimal_places&#x60;), and a number with a digit that no box prints (more digits than the boxes, or a digit where the offsets leave a gap) is a data error.
    * @return combNumberOfCells
    */
   @javax.annotation.Nonnull
@@ -1992,7 +2163,7 @@ public class Field {
   }
 
   /**
-   * With &#x60;comb&#x60;: the position, from 0, of the first character of the value that this field prints. For an SSN printed in boxes of 3, 2 and 4 digits, three fields named &#x60;ssn&#x60; use offsets 0, 3 and 5.
+   * With &#x60;comb&#x60;: how many boxes of the value&#39;s row come before this field, from 0 to 10,000. The comb fields that share a name make one row of boxes, and each prints the row&#39;s characters from its offset. For an SSN printed in boxes of 3, 2 and 4 digits, three fields named &#x60;ssn&#x60; use offsets 0, 3 and 5. The fields that print a number&#39;s whole part (&#x60;number_part&#x60;) make a row of their own, and so do the ones that print its decimal places.
    * @return combValueOffset
    */
   @javax.annotation.Nonnull
@@ -2711,6 +2882,31 @@ public class Field {
   }
 
 
+  public Field numberPart(@javax.annotation.Nonnull NumberPart numberPart) {
+    this.numberPart = numberPart;
+    return this;
+  }
+
+  /**
+   * Number fields with text display: which part of the number this field prints. &#x60;all&#x60; prints the whole number, &#x60;whole&#x60; only the part before the decimal point (with a minus sign) and &#x60;decimals&#x60; only the decimal places. For an amount printed as &#x60;$ ____ . __&#x60;, two fields with the same name: one &#x60;whole&#x60;, and one &#x60;decimals&#x60; with &#x60;decimal_places&#x60; 2. The number is rounded once, to the &#x60;decimals&#x60; field&#39;s decimal places (2 when it sets none).
+   * @return numberPart
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_PART, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public NumberPart getNumberPart() {
+    return numberPart;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_PART, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setNumberPart(@javax.annotation.Nonnull NumberPart numberPart) {
+    this.numberPart = numberPart;
+  }
+
+
   public Field imageScaleType(@javax.annotation.Nonnull ImageScaleType imageScaleType) {
     this.imageScaleType = imageScaleType;
     return this;
@@ -2758,6 +2954,31 @@ public class Field {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setImageGravity(@javax.annotation.Nonnull ImageGravity imageGravity) {
     this.imageGravity = imageGravity;
+  }
+
+
+  public Field signerRole(@javax.annotation.Nullable String signerRole) {
+    this.signerRole = signerRole;
+    return this;
+  }
+
+  /**
+   * Who fills in or signs the field when a submission has signature requests: one of the template&#39;s &#x60;signer_roles&#x60;, by its key, or &#x60;sender&#x60; for a field that submission data fills in, which no signer is asked for. Null when it has no role: a submission&#39;s only signer fills it in when data doesn&#39;t, and with two or more signature requests one of them has to list it in its &#x60;fields&#x60;. In an HTML or Word template, a field whose tag gives it a role (&#x60;{% form_field tenant_name, role: tenant %}&#x60;) has that one, which only the code can change. Shared by every field with the same &#x60;name&#x60;.
+   * @return signerRole
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SIGNER_ROLE, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getSignerRole() {
+    return signerRole;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SIGNER_ROLE, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setSignerRole(@javax.annotation.Nullable String signerRole) {
+    this.signerRole = signerRole;
   }
 
 
@@ -2849,6 +3070,8 @@ public class Field {
         Objects.equals(this.metadata, field.metadata) &&
         Objects.equals(this.required, field.required) &&
         Objects.equals(this.optionList, field.optionList) &&
+        Objects.equals(this.optionLabels, field.optionLabels) &&
+        Objects.equals(this.printOptionLabels, field.printOptionLabels) &&
         Objects.equals(this.combinedFieldNames, field.combinedFieldNames) &&
         Objects.equals(this.combinedFieldType, field.combinedFieldType) &&
         Objects.equals(this.combinedFieldSeparator, field.combinedFieldSeparator) &&
@@ -2862,6 +3085,9 @@ public class Field {
         Objects.equals(this.signatureAllowDraw, field.signatureAllowDraw) &&
         Objects.equals(this.signatureAllowType, field.signatureAllowType) &&
         Objects.equals(this.barcodeSymbology, field.barcodeSymbology) &&
+        Objects.equals(this.combFillFromRight, field.combFillFromRight) &&
+        Objects.equals(this.combPadWithZeros, field.combPadWithZeros) &&
+        Objects.equals(this.printDigitsOnly, field.printDigitsOnly) &&
         Objects.equals(this.hidden, field.hidden) &&
         Objects.equals(this.x, field.x) &&
         Objects.equals(this.y, field.y) &&
@@ -2923,15 +3149,17 @@ public class Field {
         Objects.equals(this.invertBooleanCondition, field.invertBooleanCondition) &&
         Objects.equals(this.currency, field.currency) &&
         Objects.equals(this.decimalPlaces, field.decimalPlaces) &&
+        Objects.equals(this.numberPart, field.numberPart) &&
         Objects.equals(this.imageScaleType, field.imageScaleType) &&
         Objects.equals(this.imageGravity, field.imageGravity) &&
+        Objects.equals(this.signerRole, field.signerRole) &&
         Objects.equals(this.dependencies, field.dependencies)&&
         Objects.equals(this.additionalProperties, field.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, page, acroformName, type, _static, editable, _default, title, description, placeholder, metadata, required, optionList, combinedFieldNames, combinedFieldType, combinedFieldSeparator, combinedFieldFormat, integer, minimum, maximum, exclusiveMinimum, exclusiveMaximum, includeTime, signatureAllowDraw, signatureAllowType, barcodeSymbology, hidden, x, y, width, height, rotation, displayType, opacity, dateTimeFormat, typeface, fontSize, characterSpacing, bold, uppercase, strikethrough, keepLeadingSpaces, overflow, multiline, multilineLines, minLength, maxLength, autoCalculateMaxLength, color, colorFieldName, colorFieldRequired, backgroundColor, backgroundColorFieldName, backgroundColorFieldRequired, alignment, vAlignment, comb, combNumberOfCells, combValueOffset, shapeType, shapeSides, shapeBorderWidth, shapeBorderColor, shapeBorderColorFieldName, shapeBorderColorFieldRequired, shapeFillColor, shapeFillColorFieldName, shapeFillColorFieldRequired, checkCharacter, checkColor, checkColorFieldName, checkColorFieldRequired, qrcodeColor, qrcodeColorFieldName, qrcodeColorFieldRequired, trueText, falseText, condition, stringConditionType, numberConditionType, numberConditionRangeMin, numberConditionRangeMax, numberConditionRangeExclusiveMin, numberConditionRangeExclusiveMax, invertBooleanCondition, currency, decimalPlaces, imageScaleType, imageGravity, dependencies, additionalProperties);
+    return Objects.hash(id, name, page, acroformName, type, _static, editable, _default, title, description, placeholder, metadata, required, optionList, optionLabels, printOptionLabels, combinedFieldNames, combinedFieldType, combinedFieldSeparator, combinedFieldFormat, integer, minimum, maximum, exclusiveMinimum, exclusiveMaximum, includeTime, signatureAllowDraw, signatureAllowType, barcodeSymbology, combFillFromRight, combPadWithZeros, printDigitsOnly, hidden, x, y, width, height, rotation, displayType, opacity, dateTimeFormat, typeface, fontSize, characterSpacing, bold, uppercase, strikethrough, keepLeadingSpaces, overflow, multiline, multilineLines, minLength, maxLength, autoCalculateMaxLength, color, colorFieldName, colorFieldRequired, backgroundColor, backgroundColorFieldName, backgroundColorFieldRequired, alignment, vAlignment, comb, combNumberOfCells, combValueOffset, shapeType, shapeSides, shapeBorderWidth, shapeBorderColor, shapeBorderColorFieldName, shapeBorderColorFieldRequired, shapeFillColor, shapeFillColorFieldName, shapeFillColorFieldRequired, checkCharacter, checkColor, checkColorFieldName, checkColorFieldRequired, qrcodeColor, qrcodeColorFieldName, qrcodeColorFieldRequired, trueText, falseText, condition, stringConditionType, numberConditionType, numberConditionRangeMin, numberConditionRangeMax, numberConditionRangeExclusiveMin, numberConditionRangeExclusiveMax, invertBooleanCondition, currency, decimalPlaces, numberPart, imageScaleType, imageGravity, signerRole, dependencies, additionalProperties);
   }
 
   @Override
@@ -2952,6 +3180,8 @@ public class Field {
     sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     sb.append("    required: ").append(toIndentedString(required)).append("\n");
     sb.append("    optionList: ").append(toIndentedString(optionList)).append("\n");
+    sb.append("    optionLabels: ").append(toIndentedString(optionLabels)).append("\n");
+    sb.append("    printOptionLabels: ").append(toIndentedString(printOptionLabels)).append("\n");
     sb.append("    combinedFieldNames: ").append(toIndentedString(combinedFieldNames)).append("\n");
     sb.append("    combinedFieldType: ").append(toIndentedString(combinedFieldType)).append("\n");
     sb.append("    combinedFieldSeparator: ").append(toIndentedString(combinedFieldSeparator)).append("\n");
@@ -2965,6 +3195,9 @@ public class Field {
     sb.append("    signatureAllowDraw: ").append(toIndentedString(signatureAllowDraw)).append("\n");
     sb.append("    signatureAllowType: ").append(toIndentedString(signatureAllowType)).append("\n");
     sb.append("    barcodeSymbology: ").append(toIndentedString(barcodeSymbology)).append("\n");
+    sb.append("    combFillFromRight: ").append(toIndentedString(combFillFromRight)).append("\n");
+    sb.append("    combPadWithZeros: ").append(toIndentedString(combPadWithZeros)).append("\n");
+    sb.append("    printDigitsOnly: ").append(toIndentedString(printDigitsOnly)).append("\n");
     sb.append("    hidden: ").append(toIndentedString(hidden)).append("\n");
     sb.append("    x: ").append(toIndentedString(x)).append("\n");
     sb.append("    y: ").append(toIndentedString(y)).append("\n");
@@ -3026,8 +3259,10 @@ public class Field {
     sb.append("    invertBooleanCondition: ").append(toIndentedString(invertBooleanCondition)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    decimalPlaces: ").append(toIndentedString(decimalPlaces)).append("\n");
+    sb.append("    numberPart: ").append(toIndentedString(numberPart)).append("\n");
     sb.append("    imageScaleType: ").append(toIndentedString(imageScaleType)).append("\n");
     sb.append("    imageGravity: ").append(toIndentedString(imageGravity)).append("\n");
+    sb.append("    signerRole: ").append(toIndentedString(signerRole)).append("\n");
     sb.append("    dependencies: ").append(toIndentedString(dependencies)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");

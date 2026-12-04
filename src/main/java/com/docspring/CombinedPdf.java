@@ -399,7 +399,7 @@ public class CombinedPdf {
   }
 
   /**
-   * When the combined PDF expires (&#x60;expires_in&#x60; after it&#39;s generated). Null if it&#39;s kept until you delete it.
+   * When the combined PDF expires (&#x60;expires_in&#x60;, or the account&#39;s expiry setting, after it&#39;s generated). Null if it&#39;s kept until you delete it.
    * @return expiresAt
    */
   @javax.annotation.Nullable

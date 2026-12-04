@@ -32,6 +32,10 @@ import com.docspring.TemplateDefaults;
 import com.docspring.TemplateDocument;
 import com.docspring.TemplateFieldDependency;
 import com.docspring.TemplateFormMode;
+import com.docspring.TemplateFormSection;
+import com.docspring.TemplateHTMLEngine;
+import com.docspring.TemplatePageList;
+import com.docspring.TemplateSignerRole;
 import com.docspring.TemplateType;
 import com.docspring.TemplateVersion;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -68,11 +72,13 @@ import com.docspring.JSON;
   Template.JSON_PROPERTY_LAST_CHANGED_AT,
   Template.JSON_PROPERTY_CREATED_AT,
   Template.JSON_PROPERTY_UPDATED_AT,
+  Template.JSON_PROPERTY_PAGE_LIST,
   Template.JSON_PROPERTY_VERSION,
   Template.JSON_PROPERTY_ADD_SIGNATURE_REQUEST_SUBMISSION_ID_FOOTERS,
   Template.JSON_PROPERTY_AI_FIELD_NAMING_LANGUAGE,
   Template.JSON_PROPERTY_ALLOW_ADDITIONAL_PROPERTIES,
   Template.JSON_PROPERTY_ALLOW_SKIPPING_OPTIONAL_FIELDS,
+  Template.JSON_PROPERTY_CONTINUE_BEFORE_OPTIONAL_FIELDS,
   Template.JSON_PROPERTY_DEFAULT_FORM_MODE,
   Template.JSON_PROPERTY_EDITABLE_SUBMISSIONS,
   Template.JSON_PROPERTY_EMBED_DOMAINS,
@@ -96,11 +102,18 @@ import com.docspring.JSON;
   Template.JSON_PROPERTY_SIGNATURE_REQUEST_NOTIFICATION_EMAILS,
   Template.JSON_PROPERTY_SIGNATURE_REQUEST_REPLY_TO,
   Template.JSON_PROPERTY_SIGNATURE_REQUEST_SIGNING_URL,
+  Template.JSON_PROPERTY_SUCCESS_TITLE,
+  Template.JSON_PROPERTY_SUCCESS_MESSAGE,
+  Template.JSON_PROPERTY_SHOW_FILL_AGAIN_BUTTON,
+  Template.JSON_PROPERTY_FORM_SECTIONS_IN_ORDER,
   Template.JSON_PROPERTY_HAS_SLACK_WEBHOOK_URL,
   Template.JSON_PROPERTY_LAST_CHANGED_BY,
   Template.JSON_PROPERTY_DEFAULTS,
   Template.JSON_PROPERTY_FIELD_DEPENDENCIES,
   Template.JSON_PROPERTY_FIELD_GROUPS,
+  Template.JSON_PROPERTY_FORM_SECTIONS,
+  Template.JSON_PROPERTY_SIGNER_ROLES,
+  Template.JSON_PROPERTY_SIGNATURE_REQUEST_CC,
   Template.JSON_PROPERTY_PREDEFINED_FIELDS,
   Template.JSON_PROPERTY_PREDEFINED_FIELDS_SAMPLE_DATA,
   Template.JSON_PROPERTY_HTML,
@@ -109,9 +122,12 @@ import com.docspring.JSON;
   Template.JSON_PROPERTY_FOOTER_HTML,
   Template.JSON_PROPERTY_HTML_ENGINE_OPTIONS,
   Template.JSON_PROPERTY_HTML_ESCAPE_DATA,
+  Template.JSON_PROPERTY_MARKDOWN,
+  Template.JSON_PROPERTY_HTML_ENGINE,
   Template.JSON_PROPERTY_LAYOUT,
   Template.JSON_PROPERTY_EMBED_EDIT_TOKEN,
-  Template.JSON_PROPERTY_VERSIONS
+  Template.JSON_PROPERTY_VERSIONS,
+  Template.JSON_PROPERTY_OVERRIDE_ACCOUNT_EXPIRY
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0-DOCSPRING")
 public class Template {
@@ -175,6 +191,10 @@ public class Template {
   @javax.annotation.Nonnull
   private OffsetDateTime updatedAt;
 
+  public static final String JSON_PROPERTY_PAGE_LIST = "page_list";
+  @javax.annotation.Nullable
+  private TemplatePageList pageList;
+
   public static final String JSON_PROPERTY_VERSION = "version";
   @javax.annotation.Nullable
   private String version;
@@ -194,6 +214,10 @@ public class Template {
   public static final String JSON_PROPERTY_ALLOW_SKIPPING_OPTIONAL_FIELDS = "allow_skipping_optional_fields";
   @javax.annotation.Nonnull
   private Boolean allowSkippingOptionalFields;
+
+  public static final String JSON_PROPERTY_CONTINUE_BEFORE_OPTIONAL_FIELDS = "continue_before_optional_fields";
+  @javax.annotation.Nonnull
+  private Boolean continueBeforeOptionalFields;
 
   public static final String JSON_PROPERTY_DEFAULT_FORM_MODE = "default_form_mode";
   @javax.annotation.Nonnull
@@ -287,6 +311,22 @@ public class Template {
   @javax.annotation.Nullable
   private String signatureRequestSigningUrl;
 
+  public static final String JSON_PROPERTY_SUCCESS_TITLE = "success_title";
+  @javax.annotation.Nullable
+  private String successTitle;
+
+  public static final String JSON_PROPERTY_SUCCESS_MESSAGE = "success_message";
+  @javax.annotation.Nullable
+  private String successMessage;
+
+  public static final String JSON_PROPERTY_SHOW_FILL_AGAIN_BUTTON = "show_fill_again_button";
+  @javax.annotation.Nonnull
+  private Boolean showFillAgainButton;
+
+  public static final String JSON_PROPERTY_FORM_SECTIONS_IN_ORDER = "form_sections_in_order";
+  @javax.annotation.Nonnull
+  private Boolean formSectionsInOrder;
+
   public static final String JSON_PROPERTY_HAS_SLACK_WEBHOOK_URL = "has_slack_webhook_url";
   @javax.annotation.Nonnull
   private Boolean hasSlackWebhookUrl;
@@ -306,6 +346,18 @@ public class Template {
   public static final String JSON_PROPERTY_FIELD_GROUPS = "field_groups";
   @javax.annotation.Nonnull
   private List<FieldGroup> fieldGroups;
+
+  public static final String JSON_PROPERTY_FORM_SECTIONS = "form_sections";
+  @javax.annotation.Nonnull
+  private List<TemplateFormSection> formSections;
+
+  public static final String JSON_PROPERTY_SIGNER_ROLES = "signer_roles";
+  @javax.annotation.Nonnull
+  private List<TemplateSignerRole> signerRoles;
+
+  public static final String JSON_PROPERTY_SIGNATURE_REQUEST_CC = "signature_request_cc";
+  @javax.annotation.Nonnull
+  private List<String> signatureRequestCc;
 
   public static final String JSON_PROPERTY_PREDEFINED_FIELDS = "predefined_fields";
   @javax.annotation.Nonnull
@@ -339,6 +391,14 @@ public class Template {
   @javax.annotation.Nullable
   private Boolean htmlEscapeData;
 
+  public static final String JSON_PROPERTY_MARKDOWN = "markdown";
+  @javax.annotation.Nullable
+  private Boolean markdown;
+
+  public static final String JSON_PROPERTY_HTML_ENGINE = "html_engine";
+  @javax.annotation.Nullable
+  private TemplateHTMLEngine htmlEngine;
+
   public static final String JSON_PROPERTY_LAYOUT = "layout";
   @javax.annotation.Nullable
   private Map<String, Object> layout;
@@ -350,6 +410,10 @@ public class Template {
   public static final String JSON_PROPERTY_VERSIONS = "versions";
   @javax.annotation.Nonnull
   private List<TemplateVersion> versions;
+
+  public static final String JSON_PROPERTY_OVERRIDE_ACCOUNT_EXPIRY = "override_account_expiry";
+  @javax.annotation.Nonnull
+  private Boolean overrideAccountExpiry;
 
   public Template() { 
   }
@@ -729,6 +793,31 @@ public class Template {
   }
 
 
+  public Template pageList(@javax.annotation.Nullable TemplatePageList pageList) {
+    this.pageList = pageList;
+    return this;
+  }
+
+  /**
+   * A PDF template&#39;s pages in the order its generated PDFs have them, when they&#39;ve been reordered or deleted, or blank pages added (the Pages tab in the template editor). Null when generated PDFs have the PDF&#39;s pages in order, and for other templates. Setting it to null puts the PDF&#39;s pages back in order and removes the blank pages. Replacing the PDF resets it. Fields stay on their pages: a deleted page&#39;s fields are kept, and left out of the template&#39;s fields, its schema and generated PDFs until the page is back. A blank page with fields can be deleted (left out of &#x60;pages&#x60;), but not removed from &#x60;blank_pages&#x60;.
+   * @return pageList
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_PAGE_LIST, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public TemplatePageList getPageList() {
+    return pageList;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PAGE_LIST, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setPageList(@javax.annotation.Nullable TemplatePageList pageList) {
+    this.pageList = pageList;
+  }
+
+
   public Template version(@javax.annotation.Nullable String version) {
     this.version = version;
     return this;
@@ -835,7 +924,7 @@ public class Template {
   }
 
   /**
-   * Visual forms and signature request forms show the Continue button as soon as the required fields are filled in, without visiting each optional field. The &#x60;allowSkippingOptionalFields&#x60; embed option overrides it.
+   * Visual Forms JS 2.16.0 to 2.23.0 only: with it on, Continue takes the place of Next once the required fields are filled in. Later versions use &#x60;continue_before_optional_fields&#x60;.
    * @return allowSkippingOptionalFields
    */
   @javax.annotation.Nonnull
@@ -851,6 +940,31 @@ public class Template {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setAllowSkippingOptionalFields(@javax.annotation.Nonnull Boolean allowSkippingOptionalFields) {
     this.allowSkippingOptionalFields = allowSkippingOptionalFields;
+  }
+
+
+  public Template continueBeforeOptionalFields(@javax.annotation.Nonnull Boolean continueBeforeOptionalFields) {
+    this.continueBeforeOptionalFields = continueBeforeOptionalFields;
+    return this;
+  }
+
+  /**
+   * Visual forms and signature request forms show the Continue button next to Next as soon as the required fields are filled in, without visiting each optional field. Turned off, Continue shows in place of Next only once every field has a value or has been visited. The &#x60;allowSkippingOptionalFields&#x60; embed option overrides it.
+   * @return continueBeforeOptionalFields
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_CONTINUE_BEFORE_OPTIONAL_FIELDS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getContinueBeforeOptionalFields() {
+    return continueBeforeOptionalFields;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CONTINUE_BEFORE_OPTIONAL_FIELDS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setContinueBeforeOptionalFields(@javax.annotation.Nonnull Boolean continueBeforeOptionalFields) {
+    this.continueBeforeOptionalFields = continueBeforeOptionalFields;
   }
 
 
@@ -918,7 +1032,7 @@ public class Template {
   }
 
   /**
-   * The sites that can embed the template&#39;s live signature requests and its embedded template editor: a host such as &#x60;app.example.com&#x60;, with an optional leading wildcard (&#x60;*.example.com&#x60;), port (&#x60;localhost:3000&#x60;) or scheme (&#x60;https://app.example.com&#x60;; without one, &#x60;http&#x60; and &#x60;https&#x60; both work), without a path. Browsers open a live signature request in a frame only on these sites (and DocSpring&#39;s), so with an empty list it can&#39;t be embedded anywhere; a test signature request can be embedded on any site. The embedded template editor loads only for a page on one of these sites (by its Referer or Origin header), and on any site when the list is empty. Forms embedded on a page (Visual Forms JS and the simple form) aren&#39;t restricted.
+   * The sites that can embed the template&#39;s live signature requests, its embedded template editor and its visual form: a host such as &#x60;app.example.com&#x60;, with an optional leading wildcard (&#x60;*.example.com&#x60;), port (&#x60;localhost:3000&#x60;) or scheme (&#x60;https://app.example.com&#x60;; without one, &#x60;http&#x60; and &#x60;https&#x60; both work), without a path. Each one is stored in lowercase, without a trailing slash. Browsers open a live signature request in a frame only on these sites (and DocSpring&#39;s), so with an empty list it can&#39;t be embedded anywhere; a test signature request can be embedded on any site. The embedded template editor loads only for a page on one of these sites (by its Referer or Origin header), and on any site when the list is empty. A visual form embedded with Visual Forms JS loads only on these sites, and on any site when the list is empty. Web Forms JS isn&#39;t restricted.
    * @return embedDomains
    */
   @javax.annotation.Nonnull
@@ -1068,7 +1182,7 @@ public class Template {
   }
 
   /**
-   * Delete each submission&#39;s data and PDF after &#x60;expire_after&#x60; &#x60;expiration_interval&#x60;.
+   * Delete each submission&#39;s data and files after &#x60;expire_after&#x60; &#x60;expiration_interval&#x60;, when &#x60;override_account_expiry&#x60; is on.
    * @return expireSubmissions
    */
   @javax.annotation.Nonnull
@@ -1093,7 +1207,7 @@ public class Template {
   }
 
   /**
-   * How many &#x60;expiration_interval&#x60;s a submission&#39;s data and PDF are kept for, when &#x60;expire_submissions&#x60; is on. At most 5256000 (10 years in minutes).
+   * How many &#x60;expiration_interval&#x60;s a submission&#39;s data and PDF are kept for, when &#x60;expire_submissions&#x60; and &#x60;override_account_expiry&#x60; are on. At most 5256000 (10 years in minutes).
    * @return expireAfter
    */
   @javax.annotation.Nonnull
@@ -1243,7 +1357,7 @@ public class Template {
   }
 
   /**
-   * Where the web form sends people after they submit it.
+   * Where the web form sends people after they submit it, instead of showing its success screen. After its &#x60;?&#x60; or &#x60;#&#x60;, it can have variables such as &#x60;{{ data.first_name }}&#x60;, which the form fills in with what they submitted.
    * @return redirectUrl
    */
   @javax.annotation.Nullable
@@ -1268,7 +1382,7 @@ public class Template {
   }
 
   /**
-   * How DocSpring&#39;s completed emails send the signed PDF to your signers and CCs: &#x60;attachment&#x60; (attached, or a download link when it&#39;s too big to attach) or &#x60;link&#x60; (a download link). Null uses your account&#39;s rule: a link if your account has signed a BAA, otherwise attached. PDF templates only. A signature request uses the value it had when the request was created.
+   * How DocSpring&#39;s completed emails send the signed PDF to your signers and CCs: &#x60;attachment&#x60; (attached, or a download link when it&#39;s too big to attach) or &#x60;link&#x60; (a download link). Null uses your account&#39;s rule: a link if your account has signed a BAA, otherwise attached. A signature request uses the value it had when the request was created.
    * @return signatureRequestEmailAttachments
    */
   @javax.annotation.Nullable
@@ -1293,7 +1407,7 @@ public class Template {
   }
 
   /**
-   * The address DocSpring&#39;s emails to your signers come from: an address at one of your verified email domains, on the Growth plan or higher. Null sends them from DocSpring&#39;s shared address, with \&quot;via DocSpring\&quot; after the sender name. PDF templates only.
+   * The address DocSpring&#39;s emails to your signers come from: an address at one of your verified email domains, on the Growth plan or higher. Null sends them from DocSpring&#39;s shared address, with \&quot;via DocSpring\&quot; after the sender name.
    * @return signatureRequestFromAddress
    */
   @javax.annotation.Nullable
@@ -1318,7 +1432,7 @@ public class Template {
   }
 
   /**
-   * Puts a signing token in &#x60;signature_request_signing_url&#x60;, as &#x60;{{ token_id }}&#x60; and &#x60;{{ token_secret }}&#x60;, so your page can open the signing form without creating a token itself. The email then carries a credential: anyone who has it can open the form and sign. PDF templates only.
+   * Puts a signing token in &#x60;signature_request_signing_url&#x60;, as &#x60;{{ token_id }}&#x60; and &#x60;{{ token_secret }}&#x60;, so your page can open the signing form without creating a token itself. The email then carries a credential: anyone who has it can open the form and sign.
    * @return signatureRequestIncludeSigningToken
    */
   @javax.annotation.Nonnull
@@ -1343,7 +1457,7 @@ public class Template {
   }
 
   /**
-   * The sender name on the emails DocSpring sends your signers, as in \&quot;Acme via DocSpring\&quot;. It can&#39;t contain an email address, a website or quotes. Null uses your account&#39;s name. PDF templates only.
+   * The sender name on the emails DocSpring sends your signers, as in \&quot;Acme via DocSpring\&quot;. It can&#39;t contain an email address, a website or quotes. Null uses your account&#39;s name.
    * @return signatureRequestFromName
    */
   @javax.annotation.Nullable
@@ -1376,7 +1490,7 @@ public class Template {
   }
 
   /**
-   * Who DocSpring tells when a signature request&#39;s document is completed or declined, or an email bounces or can&#39;t be sent: members of your DocSpring team or addresses at your verified email domains. Empty means your account&#39;s owner. A submission&#39;s &#x60;notification_emails&#x60; replaces them. PDF templates only.
+   * Who DocSpring tells when a signature request&#39;s document is completed or declined, or an email bounces or can&#39;t be sent: members of your DocSpring team or addresses at your verified email domains. Empty means your account&#39;s owner. A submission&#39;s &#x60;notification_emails&#x60; replaces them.
    * @return signatureRequestNotificationEmails
    */
   @javax.annotation.Nonnull
@@ -1401,7 +1515,7 @@ public class Template {
   }
 
   /**
-   * Where your signers&#39; replies to DocSpring&#39;s emails go: a member of your DocSpring team or an address at one of your verified email domains. Null means your account&#39;s owner. A submission&#39;s &#x60;reply_to&#x60; replaces it. PDF templates only.
+   * Where your signers&#39; replies to DocSpring&#39;s emails go: a member of your DocSpring team or an address at one of your verified email domains. Null means your account&#39;s owner. A submission&#39;s &#x60;reply_to&#x60; replaces it.
    * @return signatureRequestReplyTo
    */
   @javax.annotation.Nullable
@@ -1426,7 +1540,7 @@ public class Template {
   }
 
   /**
-   * A page on your own site that the button in DocSpring&#39;s email to a signer opens, instead of DocSpring&#39;s signing page: an https URL on one of your verified email domains or a subdomain of one, on the Growth plan or higher. It must include &#x60;{{ signature_request_id }}&#x60;. Your page authenticates the signer, creates a token for the signature request, and opens the signing form with it. Null links to DocSpring&#39;s signing page. PDF templates only.
+   * A page on your own site that the button in DocSpring&#39;s email to a signer opens, instead of DocSpring&#39;s signing page: an https URL on one of your verified email domains or a subdomain of one, on the Growth plan or higher. It must include &#x60;{{ signature_request_id }}&#x60;. Your page authenticates the signer, creates a token for the signature request, and opens the signing form with it. Null links to DocSpring&#39;s signing page.
    * @return signatureRequestSigningUrl
    */
   @javax.annotation.Nullable
@@ -1442,6 +1556,106 @@ public class Template {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setSignatureRequestSigningUrl(@javax.annotation.Nullable String signatureRequestSigningUrl) {
     this.signatureRequestSigningUrl = signatureRequestSigningUrl;
+  }
+
+
+  public Template successTitle(@javax.annotation.Nullable String successTitle) {
+    this.successTitle = successTitle;
+    return this;
+  }
+
+  /**
+   * The title of the web form&#39;s success screen. When it&#39;s null or empty, the screen says \&quot;Thanks for filling out\&quot; and the template&#39;s name. It can have variables such as &#x60;{{ data.first_name }}&#x60;.
+   * @return successTitle
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SUCCESS_TITLE, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getSuccessTitle() {
+    return successTitle;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SUCCESS_TITLE, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setSuccessTitle(@javax.annotation.Nullable String successTitle) {
+    this.successTitle = successTitle;
+  }
+
+
+  public Template successMessage(@javax.annotation.Nullable String successMessage) {
+    this.successMessage = successMessage;
+    return this;
+  }
+
+  /**
+   * A message under the title of the web form&#39;s success screen, as plain text. Line breaks show, and web addresses become links. It can have variables such as &#x60;{{ data.first_name }}&#x60;.
+   * @return successMessage
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SUCCESS_MESSAGE, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getSuccessMessage() {
+    return successMessage;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SUCCESS_MESSAGE, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setSuccessMessage(@javax.annotation.Nullable String successMessage) {
+    this.successMessage = successMessage;
+  }
+
+
+  public Template showFillAgainButton(@javax.annotation.Nonnull Boolean showFillAgainButton) {
+    this.showFillAgainButton = showFillAgainButton;
+    return this;
+  }
+
+  /**
+   * Whether the web form&#39;s success screen has a \&quot;Fill out again\&quot; button, which clears the form so someone can fill it in again.
+   * @return showFillAgainButton
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_SHOW_FILL_AGAIN_BUTTON, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getShowFillAgainButton() {
+    return showFillAgainButton;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SHOW_FILL_AGAIN_BUTTON, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setShowFillAgainButton(@javax.annotation.Nonnull Boolean showFillAgainButton) {
+    this.showFillAgainButton = showFillAgainButton;
+  }
+
+
+  public Template formSectionsInOrder(@javax.annotation.Nonnull Boolean formSectionsInOrder) {
+    this.formSectionsInOrder = formSectionsInOrder;
+    return this;
+  }
+
+  /**
+   * Whether a web form with sections makes people fill them out in order. When true, a later section stays locked until they reach it with Next. When false, they can open any section from the list, and Next and Submit still check their answers.
+   * @return formSectionsInOrder
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_FORM_SECTIONS_IN_ORDER, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getFormSectionsInOrder() {
+    return formSectionsInOrder;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_FORM_SECTIONS_IN_ORDER, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setFormSectionsInOrder(@javax.annotation.Nonnull Boolean formSectionsInOrder) {
+    this.formSectionsInOrder = formSectionsInOrder;
   }
 
 
@@ -1583,6 +1797,105 @@ public class Template {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setFieldGroups(@javax.annotation.Nonnull List<FieldGroup> fieldGroups) {
     this.fieldGroups = fieldGroups;
+  }
+
+
+  public Template formSections(@javax.annotation.Nonnull List<TemplateFormSection> formSections) {
+    this.formSections = formSections;
+    return this;
+  }
+
+  public Template addFormSectionsItem(TemplateFormSection formSectionsItem) {
+    if (this.formSections == null) {
+      this.formSections = new ArrayList<>();
+    }
+    this.formSections.add(formSectionsItem);
+    return this;
+  }
+
+  /**
+   * The web form&#39;s sections, in order: Web Forms JS and the hosted web form show one section at a time. Empty when the template has none, and the web form shows all of its fields together, in the order the fields endpoint lists them. A field that no section lists (one added later) goes after the field before it in that order, in that field&#39;s section.
+   * @return formSections
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_FORM_SECTIONS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public List<TemplateFormSection> getFormSections() {
+    return formSections;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_FORM_SECTIONS, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setFormSections(@javax.annotation.Nonnull List<TemplateFormSection> formSections) {
+    this.formSections = formSections;
+  }
+
+
+  public Template signerRoles(@javax.annotation.Nonnull List<TemplateSignerRole> signerRoles) {
+    this.signerRoles = signerRoles;
+    return this;
+  }
+
+  public Template addSignerRolesItem(TemplateSignerRole signerRolesItem) {
+    if (this.signerRoles == null) {
+      this.signerRoles = new ArrayList<>();
+    }
+    this.signerRoles.add(signerRolesItem);
+    return this;
+  }
+
+  /**
+   * The people who sign the template&#39;s submissions, in order. A field&#39;s &#x60;signer_role&#x60; says which signer fills it in or signs it, and a signature request&#39;s &#x60;role&#x60; says which signer it&#39;s for. Role N is also &#x60;Signer N&#x60;. Setting it replaces the whole list: a role left out is deleted, and its fields are left unassigned. Without roles (an empty list), a template&#39;s signers are Signer 1, Signer 2 and so on, and each signature request lists the fields its signer fills in or signs.
+   * @return signerRoles
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_SIGNER_ROLES, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public List<TemplateSignerRole> getSignerRoles() {
+    return signerRoles;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SIGNER_ROLES, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setSignerRoles(@javax.annotation.Nonnull List<TemplateSignerRole> signerRoles) {
+    this.signerRoles = signerRoles;
+  }
+
+
+  public Template signatureRequestCc(@javax.annotation.Nonnull List<String> signatureRequestCc) {
+    this.signatureRequestCc = signatureRequestCc;
+    return this;
+  }
+
+  public Template addSignatureRequestCcItem(String signatureRequestCcItem) {
+    if (this.signatureRequestCc == null) {
+      this.signatureRequestCc = new ArrayList<>();
+    }
+    this.signatureRequestCc.add(signatureRequestCcItem);
+    return this;
+  }
+
+  /**
+   * Who gets a copy of the completed document when DocSpring emails a submission&#39;s signers, with the submission&#39;s &#x60;cc&#x60;: email addresses, or &#x60;{{ variables }}&#x60; that name an address in the submission&#39;s data, such as &#x60;{{ agent.email }}&#x60;. A value the data doesn&#39;t have prints nothing, and an address that comes out blank is left out. The data has to have the value, so it&#39;s one of the template&#39;s fields (one the sender fills in) or the template allows additional properties: setting a variable that isn&#39;t a field is a &#x60;422&#x60; otherwise. They don&#39;t sign. Setting it replaces the whole list.
+   * @return signatureRequestCc
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_SIGNATURE_REQUEST_CC, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public List<String> getSignatureRequestCc() {
+    return signatureRequestCc;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SIGNATURE_REQUEST_CC, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setSignatureRequestCc(@javax.annotation.Nonnull List<String> signatureRequestCc) {
+    this.signatureRequestCc = signatureRequestCc;
   }
 
 
@@ -1783,7 +2096,7 @@ public class Template {
   }
 
   /**
-   * Whether an HTML template HTML-escapes the values it prints. When true, &#x60;{{ value }}&#x60; prints a value as text, so a &#x60;&lt;&#x60; or &#x60;&amp;&#x60; in it is printed as that character, and &#x60;{{ value | raw }}&#x60; prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.
+   * Whether an HTML template HTML-escapes the values it prints. When true, &#x60;{{ value }}&#x60; prints a value as text, so a &#x60;&lt;&#x60; or &#x60;&amp;&#x60; in it is printed as that character, and &#x60;{{ value | raw }}&#x60; prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.
    * @return htmlEscapeData
    */
   @javax.annotation.Nullable
@@ -1799,6 +2112,56 @@ public class Template {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setHtmlEscapeData(@javax.annotation.Nullable Boolean htmlEscapeData) {
     this.htmlEscapeData = htmlEscapeData;
+  }
+
+
+  public Template markdown(@javax.annotation.Nullable Boolean markdown) {
+    this.markdown = markdown;
+    return this;
+  }
+
+  /**
+   * Whether an HTML template&#39;s &#x60;html&#x60; is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without &#x60;scss&#x60; gets DocSpring&#39;s Markdown stylesheet. Defaults to false. Null for other templates.
+   * @return markdown
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_MARKDOWN, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getMarkdown() {
+    return markdown;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_MARKDOWN, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setMarkdown(@javax.annotation.Nullable Boolean markdown) {
+    this.markdown = markdown;
+  }
+
+
+  public Template htmlEngine(@javax.annotation.Nullable TemplateHTMLEngine htmlEngine) {
+    this.htmlEngine = htmlEngine;
+    return this;
+  }
+
+  /**
+   * What renders an HTML template&#39;s PDFs: &#x60;standard&#x60; (DocSpring&#39;s own renderer, much faster, and its previews follow your changes in the template editor) or &#x60;chromium&#x60; (headless Chrome, for JavaScript and the CSS that &#x60;standard&#x60; doesn&#39;t support). New HTML templates use your account&#39;s default for new templates of their kind, Markdown or not (&#x60;standard&#x60; unless your account chose &#x60;chromium&#x60;). Null for other templates.
+   * @return htmlEngine
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_HTML_ENGINE, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public TemplateHTMLEngine getHtmlEngine() {
+    return htmlEngine;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_HTML_ENGINE, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setHtmlEngine(@javax.annotation.Nullable TemplateHTMLEngine htmlEngine) {
+    this.htmlEngine = htmlEngine;
   }
 
 
@@ -1892,6 +2255,31 @@ public class Template {
     this.versions = versions;
   }
 
+
+  public Template overrideAccountExpiry(@javax.annotation.Nonnull Boolean overrideAccountExpiry) {
+    this.overrideAccountExpiry = overrideAccountExpiry;
+    return this;
+  }
+
+  /**
+   * Whether the template&#39;s own expiry (&#x60;expire_submissions&#x60;, &#x60;expire_after&#x60; and &#x60;expiration_interval&#x60;) decides when all its submissions are deleted, with or without signature requests, including keeping them until you delete them. When false, the account&#39;s expiry settings do. Turning &#x60;expire_submissions&#x60; on also turns this on, unless the same request sets it, and so does creating a template with &#x60;expire_submissions&#x60; on or off.
+   * @return overrideAccountExpiry
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_OVERRIDE_ACCOUNT_EXPIRY, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getOverrideAccountExpiry() {
+    return overrideAccountExpiry;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_OVERRIDE_ACCOUNT_EXPIRY, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setOverrideAccountExpiry(@javax.annotation.Nonnull Boolean overrideAccountExpiry) {
+    this.overrideAccountExpiry = overrideAccountExpiry;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -1957,11 +2345,13 @@ public class Template {
         Objects.equals(this.lastChangedAt, template.lastChangedAt) &&
         Objects.equals(this.createdAt, template.createdAt) &&
         Objects.equals(this.updatedAt, template.updatedAt) &&
+        Objects.equals(this.pageList, template.pageList) &&
         Objects.equals(this.version, template.version) &&
         Objects.equals(this.addSignatureRequestSubmissionIdFooters, template.addSignatureRequestSubmissionIdFooters) &&
         Objects.equals(this.aiFieldNamingLanguage, template.aiFieldNamingLanguage) &&
         Objects.equals(this.allowAdditionalProperties, template.allowAdditionalProperties) &&
         Objects.equals(this.allowSkippingOptionalFields, template.allowSkippingOptionalFields) &&
+        Objects.equals(this.continueBeforeOptionalFields, template.continueBeforeOptionalFields) &&
         Objects.equals(this.defaultFormMode, template.defaultFormMode) &&
         Objects.equals(this.editableSubmissions, template.editableSubmissions) &&
         Objects.equals(this.embedDomains, template.embedDomains) &&
@@ -1985,11 +2375,18 @@ public class Template {
         Objects.equals(this.signatureRequestNotificationEmails, template.signatureRequestNotificationEmails) &&
         Objects.equals(this.signatureRequestReplyTo, template.signatureRequestReplyTo) &&
         Objects.equals(this.signatureRequestSigningUrl, template.signatureRequestSigningUrl) &&
+        Objects.equals(this.successTitle, template.successTitle) &&
+        Objects.equals(this.successMessage, template.successMessage) &&
+        Objects.equals(this.showFillAgainButton, template.showFillAgainButton) &&
+        Objects.equals(this.formSectionsInOrder, template.formSectionsInOrder) &&
         Objects.equals(this.hasSlackWebhookUrl, template.hasSlackWebhookUrl) &&
         Objects.equals(this.lastChangedBy, template.lastChangedBy) &&
         Objects.equals(this.defaults, template.defaults) &&
         Objects.equals(this.fieldDependencies, template.fieldDependencies) &&
         Objects.equals(this.fieldGroups, template.fieldGroups) &&
+        Objects.equals(this.formSections, template.formSections) &&
+        Objects.equals(this.signerRoles, template.signerRoles) &&
+        Objects.equals(this.signatureRequestCc, template.signatureRequestCc) &&
         Objects.equals(this.predefinedFields, template.predefinedFields) &&
         Objects.equals(this.predefinedFieldsSampleData, template.predefinedFieldsSampleData) &&
         Objects.equals(this.html, template.html) &&
@@ -1998,15 +2395,18 @@ public class Template {
         Objects.equals(this.footerHtml, template.footerHtml) &&
         Objects.equals(this.htmlEngineOptions, template.htmlEngineOptions) &&
         Objects.equals(this.htmlEscapeData, template.htmlEscapeData) &&
+        Objects.equals(this.markdown, template.markdown) &&
+        Objects.equals(this.htmlEngine, template.htmlEngine) &&
         Objects.equals(this.layout, template.layout) &&
         Objects.equals(this.embedEditToken, template.embedEditToken) &&
-        Objects.equals(this.versions, template.versions)&&
+        Objects.equals(this.versions, template.versions) &&
+        Objects.equals(this.overrideAccountExpiry, template.overrideAccountExpiry)&&
         Objects.equals(this.additionalProperties, template.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, description, templateType, outputFormat, ready, document, parentFolderId, path, latestVersion, versionPublishedAt, locked, lastChangedAt, createdAt, updatedAt, version, addSignatureRequestSubmissionIdFooters, aiFieldNamingLanguage, allowAdditionalProperties, allowSkippingOptionalFields, defaultFormMode, editableSubmissions, embedDomains, embedEditAllowSettings, embedEditAllowVersioning, embedEditAllowDocumentReplacement, encryptPdfs, hasEncryptPdfsPassword, expireSubmissions, expireAfter, expirationInterval, mergeAuditTrailPdf, parseDatesUsingTemplateDateFormat, publicSubmissions, publicWebForm, redirectUrl, signatureRequestEmailAttachments, signatureRequestFromAddress, signatureRequestIncludeSigningToken, signatureRequestFromName, signatureRequestNotificationEmails, signatureRequestReplyTo, signatureRequestSigningUrl, hasSlackWebhookUrl, lastChangedBy, defaults, fieldDependencies, fieldGroups, predefinedFields, predefinedFieldsSampleData, html, scss, headerHtml, footerHtml, htmlEngineOptions, htmlEscapeData, layout, embedEditToken, versions, additionalProperties);
+    return Objects.hash(id, name, description, templateType, outputFormat, ready, document, parentFolderId, path, latestVersion, versionPublishedAt, locked, lastChangedAt, createdAt, updatedAt, pageList, version, addSignatureRequestSubmissionIdFooters, aiFieldNamingLanguage, allowAdditionalProperties, allowSkippingOptionalFields, continueBeforeOptionalFields, defaultFormMode, editableSubmissions, embedDomains, embedEditAllowSettings, embedEditAllowVersioning, embedEditAllowDocumentReplacement, encryptPdfs, hasEncryptPdfsPassword, expireSubmissions, expireAfter, expirationInterval, mergeAuditTrailPdf, parseDatesUsingTemplateDateFormat, publicSubmissions, publicWebForm, redirectUrl, signatureRequestEmailAttachments, signatureRequestFromAddress, signatureRequestIncludeSigningToken, signatureRequestFromName, signatureRequestNotificationEmails, signatureRequestReplyTo, signatureRequestSigningUrl, successTitle, successMessage, showFillAgainButton, formSectionsInOrder, hasSlackWebhookUrl, lastChangedBy, defaults, fieldDependencies, fieldGroups, formSections, signerRoles, signatureRequestCc, predefinedFields, predefinedFieldsSampleData, html, scss, headerHtml, footerHtml, htmlEngineOptions, htmlEscapeData, markdown, htmlEngine, layout, embedEditToken, versions, overrideAccountExpiry, additionalProperties);
   }
 
   @Override
@@ -2028,11 +2428,13 @@ public class Template {
     sb.append("    lastChangedAt: ").append(toIndentedString(lastChangedAt)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
     sb.append("    updatedAt: ").append(toIndentedString(updatedAt)).append("\n");
+    sb.append("    pageList: ").append(toIndentedString(pageList)).append("\n");
     sb.append("    version: ").append(toIndentedString(version)).append("\n");
     sb.append("    addSignatureRequestSubmissionIdFooters: ").append(toIndentedString(addSignatureRequestSubmissionIdFooters)).append("\n");
     sb.append("    aiFieldNamingLanguage: ").append(toIndentedString(aiFieldNamingLanguage)).append("\n");
     sb.append("    allowAdditionalProperties: ").append(toIndentedString(allowAdditionalProperties)).append("\n");
     sb.append("    allowSkippingOptionalFields: ").append(toIndentedString(allowSkippingOptionalFields)).append("\n");
+    sb.append("    continueBeforeOptionalFields: ").append(toIndentedString(continueBeforeOptionalFields)).append("\n");
     sb.append("    defaultFormMode: ").append(toIndentedString(defaultFormMode)).append("\n");
     sb.append("    editableSubmissions: ").append(toIndentedString(editableSubmissions)).append("\n");
     sb.append("    embedDomains: ").append(toIndentedString(embedDomains)).append("\n");
@@ -2056,11 +2458,18 @@ public class Template {
     sb.append("    signatureRequestNotificationEmails: ").append(toIndentedString(signatureRequestNotificationEmails)).append("\n");
     sb.append("    signatureRequestReplyTo: ").append(toIndentedString(signatureRequestReplyTo)).append("\n");
     sb.append("    signatureRequestSigningUrl: ").append(toIndentedString(signatureRequestSigningUrl)).append("\n");
+    sb.append("    successTitle: ").append(toIndentedString(successTitle)).append("\n");
+    sb.append("    successMessage: ").append(toIndentedString(successMessage)).append("\n");
+    sb.append("    showFillAgainButton: ").append(toIndentedString(showFillAgainButton)).append("\n");
+    sb.append("    formSectionsInOrder: ").append(toIndentedString(formSectionsInOrder)).append("\n");
     sb.append("    hasSlackWebhookUrl: ").append(toIndentedString(hasSlackWebhookUrl)).append("\n");
     sb.append("    lastChangedBy: ").append(toIndentedString(lastChangedBy)).append("\n");
     sb.append("    defaults: ").append(toIndentedString(defaults)).append("\n");
     sb.append("    fieldDependencies: ").append(toIndentedString(fieldDependencies)).append("\n");
     sb.append("    fieldGroups: ").append(toIndentedString(fieldGroups)).append("\n");
+    sb.append("    formSections: ").append(toIndentedString(formSections)).append("\n");
+    sb.append("    signerRoles: ").append(toIndentedString(signerRoles)).append("\n");
+    sb.append("    signatureRequestCc: ").append(toIndentedString(signatureRequestCc)).append("\n");
     sb.append("    predefinedFields: ").append(toIndentedString(predefinedFields)).append("\n");
     sb.append("    predefinedFieldsSampleData: ").append(toIndentedString(predefinedFieldsSampleData)).append("\n");
     sb.append("    html: ").append(toIndentedString(html)).append("\n");
@@ -2069,9 +2478,12 @@ public class Template {
     sb.append("    footerHtml: ").append(toIndentedString(footerHtml)).append("\n");
     sb.append("    htmlEngineOptions: ").append(toIndentedString(htmlEngineOptions)).append("\n");
     sb.append("    htmlEscapeData: ").append(toIndentedString(htmlEscapeData)).append("\n");
+    sb.append("    markdown: ").append(toIndentedString(markdown)).append("\n");
+    sb.append("    htmlEngine: ").append(toIndentedString(htmlEngine)).append("\n");
     sb.append("    layout: ").append(toIndentedString(layout)).append("\n");
     sb.append("    embedEditToken: ").append(toIndentedString(embedEditToken)).append("\n");
     sb.append("    versions: ").append(toIndentedString(versions)).append("\n");
+    sb.append("    overrideAccountExpiry: ").append(toIndentedString(overrideAccountExpiry)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();

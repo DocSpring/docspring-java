@@ -34,7 +34,7 @@ import com.docspring.JSON;
 
 
 /**
- * A JPEG image of each page of a PDF template&#39;s PDF, at 140 DPI (a US Letter page is 1190 x 1540 pixels), to see the pages that fields are placed on. The template&#39;s &#x60;document.page_dimensions&#x60; gives each page&#39;s size in PDF points. Fields are placed in units where every page is 2480 wide: to place a field at a point on an image, multiply the point&#39;s pixel coordinates by 2480 and divide them by the image&#39;s &#x60;width&#x60;.
+ * A JPEG image of each page of a PDF template, at 140 DPI (a US Letter page is 1190 x 1540 pixels), to see the pages that fields are placed on. They&#39;re the pages its generated PDFs have, in their order: a template with a &#x60;page_list&#x60; leaves out its deleted pages, and a blank page that was added has no image file (its &#x60;download_url&#x60; is null, and the page is white, &#x60;width&#x60; by &#x60;height&#x60; pixels). Fields are placed in units where every page is 2480 wide: to place a field at a point on an image, multiply the point&#39;s pixel coordinates by 2480 and divide them by the image&#39;s &#x60;width&#x60;.
  */
 @JsonPropertyOrder({
   TemplatePageImages.JSON_PROPERTY_TEMPLATE_ID,
@@ -119,7 +119,7 @@ public class TemplatePageImages {
   }
 
   /**
-   * How many pages the PDF has.
+   * How many pages the template&#39;s generated PDFs have. With a &#x60;page_list&#x60;, this can differ from the PDF&#39;s own &#x60;document.page_count&#x60;.
    * @return pageCount
    */
   @javax.annotation.Nonnull
@@ -152,7 +152,7 @@ public class TemplatePageImages {
   }
 
   /**
-   * An image of each page, in order: &#x60;pages[0]&#x60; is page 1. Their &#x60;download_url&#x60;s expire, so get them again when you need them.
+   * An image of each page, in order: &#x60;pages[0]&#x60; is page 1, the page a field&#39;s &#x60;page&#x60; 1 is. Their &#x60;download_url&#x60;s expire, so get them again when you need them.
    * @return pages
    */
   @javax.annotation.Nonnull

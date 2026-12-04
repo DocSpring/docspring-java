@@ -78,6 +78,14 @@ public class TemplatePageProcessingStatusTest {
     }
 
     /**
+     * Test the property 'aiDailyPool'
+     */
+    @Test
+    public void aiDailyPoolTest() {
+        // TODO: test aiDailyPool
+    }
+
+    /**
      * Test the property 'detectedBoxes'
      */
     @Test

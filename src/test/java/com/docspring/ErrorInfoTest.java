@@ -99,6 +99,14 @@ public class ErrorInfoTest {
     }
 
     /**
+     * Test the property 'supportHelpId'
+     */
+    @Test
+    public void supportHelpIdTest() {
+        // TODO: test supportHelpId
+    }
+
+    /**
      * Test the property 'templateId'
      */
     @Test
@@ -128,6 +136,30 @@ public class ErrorInfoTest {
     @Test
     public void webhookIdTest() {
         // TODO: test webhookId
+    }
+
+    /**
+     * Test the property 'emailActionId'
+     */
+    @Test
+    public void emailActionIdTest() {
+        // TODO: test emailActionId
+    }
+
+    /**
+     * Test the property 'emailDomainId'
+     */
+    @Test
+    public void emailDomainIdTest() {
+        // TODO: test emailDomainId
+    }
+
+    /**
+     * Test the property 'jobId'
+     */
+    @Test
+    public void jobIdTest() {
+        // TODO: test jobId
     }
 
 }

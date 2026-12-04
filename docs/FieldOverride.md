@@ -14,6 +14,8 @@ Changes to one field's settings for this submission only. Settings left out keep
 |**title** | **String** | The field's label on the signing form. |  [optional] |
 |**required** | **Boolean** | Whether `data` must have a value for the field. |  [optional] |
 |**optionList** | **String** | The values the field can take, separated by commas, such as `Yes,No`. Null allows any value. |  [optional] |
+|**optionLabels** | **Map&lt;String, String&gt;** | The label forms show for each option, keyed by its value, such as `{"no": "No, I don't"}`. Each key must be one of the options. |  [optional] |
+|**printOptionLabels** | **Boolean** | Print the chosen option's label instead of its value. |  [optional] |
 |**combinedFieldNames** | **String** | The names of the fields a combined field joins, separated by commas. |  [optional] |
 |**combinedFieldType** | **CombinedFieldType** | How a combined field joins its fields' values. |  [optional] |
 |**combinedFieldSeparator** | **String** | The text between the values of a combined field, such as `, `. |  [optional] |
@@ -23,6 +25,8 @@ Changes to one field's settings for this submission only. Settings left out keep
 |**signatureAllowDraw** | **Boolean** | Let the person draw their signature or initials on the signing form. |  [optional] |
 |**signatureAllowType** | **Boolean** | Let the person type their signature or initials on the signing form. |  [optional] |
 |**barcodeSymbology** | **BarcodeSymbology** | The kind of barcode a field with display_type `barcode` prints. |  [optional] |
+|**combFillFromRight** | **Boolean** | Fill the last boxes of the field's comb fields, padding the value on the left, as amounts are written on paper forms. |  [optional] |
+|**combPadWithZeros** | **Boolean** | With `comb_fill_from_right`, pad the value with zeros instead of spaces. |  [optional] |
 |**hidden** | **Boolean** | Leave the field off the PDF. Its value is still in the data, and combined fields can use it. |  [optional] |
 |**x** | **BigDecimal** | The distance from the left edge of the page, in the template editor's page units. |  [optional] |
 |**y** | **BigDecimal** | The distance from the top of the page, in the template editor's page units. |  [optional] |
@@ -49,7 +53,7 @@ Changes to one field's settings for this submission only. Settings left out keep
 |**vAlignment** | **TextVerticalAlignment** | How text is aligned vertically in its field. |  [optional] |
 |**comb** | **Boolean** | Print one character in each of the field's equally spaced boxes (combs). |  [optional] |
 |**combNumberOfCells** | **Integer** | The number of boxes in a comb field. |  [optional] |
-|**combValueOffset** | **Integer** | The character of the value that the first box starts from, for a value split over several comb fields (such as the parts of a Social Security number). |  [optional] |
+|**combValueOffset** | **Integer** | How many boxes of the value's row come before this field, for a value split over several comb fields (such as the parts of a Social Security number). |  [optional] |
 |**shapeType** | **ShapeType** | The shape a field with display_type `shape` draws. |  [optional] |
 |**shapeSides** | **Integer** | The number of sides of a `polygon` shape. |  [optional] |
 |**shapeBorderWidth** | **Integer** | The width of a shape's border, in points, a whole number. |  [optional] |
@@ -69,6 +73,7 @@ Changes to one field's settings for this submission only. Settings left out keep
 |**numberConditionRangeExclusiveMax** | **Boolean** | Leave the upper end itself out of a `range` condition. |  [optional] |
 |**invertBooleanCondition** | **Boolean** | Draw a boolean field's check mark or shape for `false` instead of `true`. |  [optional] |
 |**decimalPlaces** | **Integer** | The number of decimal places a number field prints. Null prints the value as it was sent. |  [optional] |
+|**numberPart** | **NumberPart** | Which part of a number field's number this field prints: the whole number, only the part before the decimal point, or only the decimal places. |  [optional] |
 |**imageScaleType** | **ImageScaleType** | How an image is resized to its field. |  [optional] |
 |**imageGravity** | **ImageGravity** | Where an image sits in its field when it doesn't fill it, or which part is kept when it's cropped. |  [optional] |
 

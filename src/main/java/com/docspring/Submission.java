@@ -539,7 +539,7 @@ public class Submission {
   }
 
   /**
-   * The generated files: &#x60;pdf&#x60;, &#x60;docx&#x60; and &#x60;odt&#x60; (by &#x60;output_formats&#x60;) once the submission has been processed, &#x60;png&#x60; (the images of the PDF&#39;s pages, when &#x60;output_formats&#x60; has it: &#x60;files.png.pages[0]&#x60; is page 1), &#x60;audit_trail&#x60; once its signature requests are completed, and &#x60;preview&#x60; once a preview PDF has been generated. Empty once the submission has expired.
+   * The generated files: &#x60;pdf&#x60;, &#x60;docx&#x60; and &#x60;odt&#x60; (by &#x60;output_formats&#x60;) once the submission has been processed, &#x60;png&#x60; (the images of the PDF&#39;s pages, when &#x60;output_formats&#x60; has it: &#x60;files.png.pages[0]&#x60; is page 1), &#x60;audit_trail&#x60; and &#x60;signing_manifest&#x60; once its signature requests are completed, and &#x60;preview&#x60; once a preview PDF has been generated. Empty once the submission has expired.
    * @return files
    */
   @javax.annotation.Nonnull
@@ -564,7 +564,7 @@ public class Submission {
   }
 
   /**
-   * An expired submission&#39;s data, metadata, password and PDF have been deleted.
+   * An expired submission&#39;s data, metadata, password and files have been deleted, along with its signature requests and audit trail.
    * @return expired
    */
   @javax.annotation.Nonnull
@@ -846,7 +846,7 @@ public class Submission {
   }
 
   /**
-   * What the submission makes: &#x60;pdf&#x60;, &#x60;docx&#x60; (a Word document, from a Word template), &#x60;odt&#x60; (an OpenDocument file, the format LibreOffice uses, converted from a Word template&#39;s Word document), and &#x60;png&#x60; (an image of each page of the PDF, up to 100 pages, which adds &#x60;pdf&#x60;) when you ask for it. Default &#x60;[\&quot;pdf\&quot;]&#x60;, or a Word template&#39;s &#x60;output_format&#x60;. POST /submissions/{submission_id}/generate_files adds &#x60;png&#x60;, and a Word template&#39;s submission&#39;s &#x60;pdf&#x60;, &#x60;docx&#x60; or &#x60;odt&#x60;, to a processed submission.
+   * What the submission makes: &#x60;pdf&#x60;, &#x60;docx&#x60; (a Word document, from a Word template), &#x60;odt&#x60; (an OpenDocument file, the format LibreOffice uses, converted from a Word template&#39;s Word document), and &#x60;png&#x60; (an image of each page of the PDF, up to 100 pages, which adds &#x60;pdf&#x60;) when you ask for it. Default &#x60;[\&quot;pdf\&quot;]&#x60;, or a Word template&#39;s &#x60;output_format&#x60;. A Word template&#39;s submission with signature requests makes only &#x60;pdf&#x60;, which its signers sign. POST /submissions/{submission_id}/generate_files adds &#x60;png&#x60;, and a Word template&#39;s submission&#39;s &#x60;pdf&#x60;, &#x60;docx&#x60; or &#x60;odt&#x60;, to a processed submission.
    * @return outputFormats
    */
   @javax.annotation.Nonnull

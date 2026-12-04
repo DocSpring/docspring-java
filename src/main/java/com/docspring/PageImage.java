@@ -31,7 +31,7 @@ import com.docspring.JSON;
 
 
 /**
- * An image of one page of a PDF, a PNG of a submission&#39;s page or a JPEG of a template&#39;s.
+ * An image of one page of a PDF, a PNG of a submission&#39;s page or a JPEG of a template&#39;s. A blank page that was added to a template (its &#x60;page_list&#x60;) has no image file: it&#39;s a white page of this &#x60;width&#x60; and &#x60;height&#x60;.
  */
 @JsonPropertyOrder({
   PageImage.JSON_PROPERTY_PAGE,
@@ -166,7 +166,7 @@ public class PageImage {
   }
 
   /**
-   * A temporary link to download the image. A submission&#39;s is null when your account turns off download links for submissions.
+   * A temporary link to download the image. A submission&#39;s is null when your account turns off download links for submissions, and so is a template&#39;s blank page&#39;s, which has no image file.
    * @return downloadUrl
    */
   @javax.annotation.Nullable
@@ -266,7 +266,7 @@ public class PageImage {
   }
 
   /**
-   * The image&#39;s size in bytes.
+   * The image&#39;s size in bytes. 0 for a template&#39;s blank page.
    * @return size
    */
   @javax.annotation.Nonnull

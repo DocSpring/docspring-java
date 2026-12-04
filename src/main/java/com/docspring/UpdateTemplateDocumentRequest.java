@@ -34,7 +34,8 @@ import com.docspring.JSON;
   UpdateTemplateDocumentRequest.JSON_PROPERTY_DOCUMENT_URL,
   UpdateTemplateDocumentRequest.JSON_PROPERTY_DOCUMENT_BASE64,
   UpdateTemplateDocumentRequest.JSON_PROPERTY_FILENAME,
-  UpdateTemplateDocumentRequest.JSON_PROPERTY_REIMPORT_FIELDS
+  UpdateTemplateDocumentRequest.JSON_PROPERTY_REIMPORT_FIELDS,
+  UpdateTemplateDocumentRequest.JSON_PROPERTY_SYNC_FIELDS
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0-DOCSPRING")
 public class UpdateTemplateDocumentRequest {
@@ -57,6 +58,10 @@ public class UpdateTemplateDocumentRequest {
   public static final String JSON_PROPERTY_REIMPORT_FIELDS = "reimport_fields";
   @javax.annotation.Nullable
   private Boolean reimportFields;
+
+  public static final String JSON_PROPERTY_SYNC_FIELDS = "sync_fields";
+  @javax.annotation.Nullable
+  private Boolean syncFields;
 
   public UpdateTemplateDocumentRequest() { 
   }
@@ -186,6 +191,31 @@ public class UpdateTemplateDocumentRequest {
   }
 
 
+  public UpdateTemplateDocumentRequest syncFields(@javax.annotation.Nullable Boolean syncFields) {
+    this.syncFields = syncFields;
+    return this;
+  }
+
+  /**
+   * Add a field for each value the template&#39;s code, Word document or layout reads for the first time, with a type worked out from how it&#39;s used. Existing fields keep their settings, and a field you deleted while the code still read the value stays deleted. Default true. Set it to false to manage the fields yourself with the fields endpoints: a form field whose field isn&#39;t on the template then fails its submissions and previews. Only for HTML templates, Word templates and page designs.
+   * @return syncFields
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SYNC_FIELDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getSyncFields() {
+    return syncFields;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SYNC_FIELDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSyncFields(@javax.annotation.Nullable Boolean syncFields) {
+    this.syncFields = syncFields;
+  }
+
+
   /**
    * Return true if this UpdateTemplateDocumentRequest object is equal to o.
    */
@@ -202,12 +232,13 @@ public class UpdateTemplateDocumentRequest {
         Objects.equals(this.documentUrl, updateTemplateDocumentRequest.documentUrl) &&
         Objects.equals(this.documentBase64, updateTemplateDocumentRequest.documentBase64) &&
         Objects.equals(this.filename, updateTemplateDocumentRequest.filename) &&
-        Objects.equals(this.reimportFields, updateTemplateDocumentRequest.reimportFields);
+        Objects.equals(this.reimportFields, updateTemplateDocumentRequest.reimportFields) &&
+        Objects.equals(this.syncFields, updateTemplateDocumentRequest.syncFields);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(cacheId, documentUrl, documentBase64, filename, reimportFields);
+    return Objects.hash(cacheId, documentUrl, documentBase64, filename, reimportFields, syncFields);
   }
 
   @Override
@@ -219,6 +250,7 @@ public class UpdateTemplateDocumentRequest {
     sb.append("    documentBase64: ").append(toIndentedString(documentBase64)).append("\n");
     sb.append("    filename: ").append(toIndentedString(filename)).append("\n");
     sb.append("    reimportFields: ").append(toIndentedString(reimportFields)).append("\n");
+    sb.append("    syncFields: ").append(toIndentedString(syncFields)).append("\n");
     sb.append("}");
     return sb.toString();
   }

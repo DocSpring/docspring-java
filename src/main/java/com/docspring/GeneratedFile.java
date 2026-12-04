@@ -162,7 +162,7 @@ public class GeneratedFile {
   }
 
   /**
-   * A link to download the file that doesn&#39;t expire: it redirects to a new temporary link. It needs your API token or a signed-in session, except for a submission of a template that makes its submissions public. Null until the file has been made.
+   * A link to download the file that doesn&#39;t expire: it redirects to a new temporary link. It needs your API token or a signed-in session, except for a submission of a template that makes its submissions public (a signing manifest&#39;s link always needs one). Null until the file has been made.
    * @return permanentUrl
    */
   @javax.annotation.Nullable
@@ -212,7 +212,7 @@ public class GeneratedFile {
   }
 
   /**
-   * The file&#39;s media type: &#x60;application/pdf&#x60;, &#x60;application/vnd.openxmlformats-officedocument.wordprocessingml.document&#x60; for a Word document, or &#x60;application/vnd.oasis.opendocument.text&#x60; for an OpenDocument file.
+   * The file&#39;s media type: &#x60;application/pdf&#x60;, &#x60;application/vnd.openxmlformats-officedocument.wordprocessingml.document&#x60; for a Word document, or &#x60;application/vnd.oasis.opendocument.text&#x60; for an OpenDocument file, or &#x60;application/json&#x60; for a signing manifest.
    * @return contentType
    */
   @javax.annotation.Nonnull

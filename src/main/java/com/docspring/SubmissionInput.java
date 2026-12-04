@@ -258,7 +258,7 @@ public class SubmissionInput {
   }
 
   /**
-   * What the submission makes: &#x60;pdf&#x60;, &#x60;docx&#x60; (a Word document, from a Word template), &#x60;odt&#x60; (an OpenDocument file, the format LibreOffice uses, converted from a Word template&#39;s Word document), and &#x60;png&#x60; (an image of each page of the PDF, up to 100 pages, which adds &#x60;pdf&#x60;) when you ask for it. Default &#x60;[\&quot;pdf\&quot;]&#x60;, or a Word template&#39;s &#x60;output_format&#x60;. POST /submissions/{submission_id}/generate_files adds &#x60;png&#x60;, and a Word template&#39;s submission&#39;s &#x60;pdf&#x60;, &#x60;docx&#x60; or &#x60;odt&#x60;, to a processed submission.
+   * What the submission makes: &#x60;pdf&#x60;, &#x60;docx&#x60; (a Word document, from a Word template), &#x60;odt&#x60; (an OpenDocument file, the format LibreOffice uses, converted from a Word template&#39;s Word document), and &#x60;png&#x60; (an image of each page of the PDF, up to 100 pages, which adds &#x60;pdf&#x60;) when you ask for it. Default &#x60;[\&quot;pdf\&quot;]&#x60;, or a Word template&#39;s &#x60;output_format&#x60;. A Word template&#39;s submission with signature requests makes only &#x60;pdf&#x60;, which its signers sign. POST /submissions/{submission_id}/generate_files adds &#x60;png&#x60;, and a Word template&#39;s submission&#39;s &#x60;pdf&#x60;, &#x60;docx&#x60; or &#x60;odt&#x60;, to a processed submission.
    * @return outputFormats
    */
   @javax.annotation.Nullable
@@ -284,7 +284,7 @@ public class SubmissionInput {
   }
 
   /**
-   * Seconds after the PDF is generated until the submission expires, up to 10 years (315360000). Default the template&#39;s expiration setting. A submission that isn&#39;t processed, such as one with invalid data, is kept for at least 48 hours. The demo API token&#39;s submissions expire within an hour: up to 3600, and that&#39;s their default.
+   * Seconds after the submission is processed until it expires, up to 10 years (315360000), sooner or later than the template&#39;s or the account&#39;s expiry setting. Defaults to the template&#39;s expiry when it overrides the account&#39;s (&#x60;override_account_expiry&#x60;), and otherwise to the account&#39;s expiry setting. A submission that isn&#39;t processed, such as one with invalid data, is kept for at least 48 hours. The demo API token&#39;s submissions expire within an hour: up to 3600, and that&#39;s their default.
    * @return expiresIn
    */
   @javax.annotation.Nullable
@@ -317,7 +317,7 @@ public class SubmissionInput {
   }
 
   /**
-   * Changes to field settings for this submission only, by field name, such as &#x60;{\&quot;name\&quot;: {\&quot;required\&quot;: false, \&quot;font_size\&quot;: 9}}&#x60;. A setting that identifies the field (&#x60;id&#x60;, &#x60;name&#x60;, &#x60;type&#x60;), that only the template sets (such as &#x60;description&#x60;), or that doesn&#39;t apply to the field&#39;s type and display type (such as &#x60;check_character&#x60; on a field displayed as text) is a 422. With &#x60;signature_requests&#x60;, &#x60;editable: true&#x60; is a 422, and a &#x60;default&#x60; for a signature or initials field makes the submission &#x60;invalid_data&#x60;.
+   * Changes to field settings for this submission only, by field name, such as &#x60;{\&quot;name\&quot;: {\&quot;required\&quot;: false, \&quot;font_size\&quot;: 9}}&#x60;. A setting that identifies the field (&#x60;id&#x60;, &#x60;name&#x60;, &#x60;type&#x60;), that only the template sets (such as &#x60;description&#x60;), or that doesn&#39;t apply to the field&#39;s type and display type (such as &#x60;check_character&#x60; on a field displayed as text) is a 422. A &#x60;default&#x60; for a signature or initials field makes the submission &#x60;invalid_data&#x60;. With &#x60;signature_requests&#x60;, &#x60;editable: true&#x60; is a 422.
    * @return fieldOverrides
    */
   @javax.annotation.Nullable

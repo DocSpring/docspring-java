@@ -3,9 +3,9 @@
 #
 # Builds the package on every push and pull request. A v* tag (pushed by the monorepo's api_clients/scripts/release)
 # also signs it and publishes it to Maven Central, in the release environment, and waits until Maven Central serves
-# it. Maven Central has no trusted publishing: the release environment's secrets hold a Central Portal user token
+# it. scripts/release stops waiting once the publish job has uploaded it: GitHub emails a failure of the verify job.
+# Maven Central has no trusted publishing: the release environment's secrets hold a Central Portal user token
 # (MAVEN_CENTRAL_USERNAME, MAVEN_CENTRAL_PASSWORD) and the signing key (MAVEN_GPG_PRIVATE_KEY, MAVEN_GPG_PASSPHRASE).
-# OpenAPI Generator's maven.yml runs the package's tests.
 name: Release
 
 on:
@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
         with:
           distribution: temurin
           java-version: '17'
@@ -46,6 +46,21 @@ jobs:
             exit 1
           fi
       - run: mvn -B -ntp -DskipTests -DskipITs package
+      - name: Install shiplist
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/shiplist.tar.gz" https://github.com/DocSpring/shiplist/releases/download/v0.1.0/shiplist-v0.1.0-x86_64-unknown-linux-musl.tar.gz
+          echo "800f0f149aefe68df1302d50a268f5f13fc9af6ba530d48fb49da8df76bbf5ac  $RUNNER_TEMP/shiplist.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/shiplist.tar.gz" -C "$RUNNER_TEMP" --strip-components=1
+      # The publish job builds the jars again, from the same commit, so they hold the same files. The javadoc jar is
+      # Maven's HTML.
+      - name: Check the jars hold only the files .shiplist.yml keeps
+        run: |
+          for jar in target/DocSpring-*.jar; do
+            case "$jar" in
+              *-javadoc.jar) ;;
+              *) "$RUNNER_TEMP/shiplist" verify package --archive "$jar" ;;
+            esac
+          done
 
   publish:
     needs: build
@@ -57,15 +72,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
         with:
           distribution: temurin
           java-version: '17'
           server-id: central
-          server-username: MAVEN_CENTRAL_USERNAME
-          server-password: MAVEN_CENTRAL_PASSWORD
+          server-username-env-var: MAVEN_CENTRAL_USERNAME
+          server-password-env-var: MAVEN_CENTRAL_PASSWORD
           gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
-          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+          gpg-passphrase-env-var: MAVEN_GPG_PASSPHRASE
       # The runner's Maven is 3.10, which puts maven-metadata-local.xml and _remote.repositories in the bundle the
       # Central publishing plugin (0.10.0) uploads, and Central rejects it. Maven 3.9 doesn't.
       - name: Install Maven 3.9.16

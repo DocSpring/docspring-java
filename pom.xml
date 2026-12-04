@@ -5,7 +5,7 @@
     <artifactId>DocSpring</artifactId>
     <packaging>jar</packaging>
     <name>DocSpring</name>
-    <version>4.4.0</version>
+    <version>4.5.0</version>
     <url>https://github.com/DocSpring/docspring-java</url>
     <description>Java API client for DocSpring: fill PDF forms, generate PDFs and Word documents, and collect e-signatures</description>
     <scm>
@@ -92,20 +92,6 @@
                 </executions>
             </plugin>
             <!-- attach test jar -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-jar-plugin</artifactId>
-                <version>3.2.2</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>test-jar</goal>
-                        </goals>
-                    </execution>
-                </executions>
-                <configuration>
-                </configuration>
-            </plugin>
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
@@ -261,7 +247,8 @@
                 <arg>--pinentry-mode</arg>
                 <arg>loopback</arg>
               </gpgArguments>
-              <passphrase>${env.MAVEN_GPG_PASSPHRASE}</passphrase>
+              <!-- The passphrase comes from MAVEN_GPG_PASSPHRASE only: the build fails if a file sets one -->
+              <bestPractices>true</bestPractices>
             </configuration>
           </execution>
         </executions>

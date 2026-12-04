@@ -22,6 +22,7 @@ import com.docspring.FieldType;
 import com.docspring.ImageGravity;
 import com.docspring.ImageScaleType;
 import com.docspring.NumberConditionType;
+import com.docspring.NumberPart;
 import com.docspring.ShapeType;
 import com.docspring.StringConditionType;
 import com.docspring.TextAlignment;
@@ -35,6 +36,8 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.math.BigDecimal;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -155,6 +158,22 @@ public class FieldInputTest {
     }
 
     /**
+     * Test the property 'optionLabels'
+     */
+    @Test
+    public void optionLabelsTest() {
+        // TODO: test optionLabels
+    }
+
+    /**
+     * Test the property 'printOptionLabels'
+     */
+    @Test
+    public void printOptionLabelsTest() {
+        // TODO: test printOptionLabels
+    }
+
+    /**
      * Test the property 'combinedFieldNames'
      */
     @Test
@@ -256,6 +275,30 @@ public class FieldInputTest {
     @Test
     public void barcodeSymbologyTest() {
         // TODO: test barcodeSymbology
+    }
+
+    /**
+     * Test the property 'combFillFromRight'
+     */
+    @Test
+    public void combFillFromRightTest() {
+        // TODO: test combFillFromRight
+    }
+
+    /**
+     * Test the property 'combPadWithZeros'
+     */
+    @Test
+    public void combPadWithZerosTest() {
+        // TODO: test combPadWithZeros
+    }
+
+    /**
+     * Test the property 'printDigitsOnly'
+     */
+    @Test
+    public void printDigitsOnlyTest() {
+        // TODO: test printDigitsOnly
     }
 
     /**
@@ -747,6 +790,14 @@ public class FieldInputTest {
     }
 
     /**
+     * Test the property 'numberPart'
+     */
+    @Test
+    public void numberPartTest() {
+        // TODO: test numberPart
+    }
+
+    /**
      * Test the property 'imageScaleType'
      */
     @Test
@@ -760,6 +811,14 @@ public class FieldInputTest {
     @Test
     public void imageGravityTest() {
         // TODO: test imageGravity
+    }
+
+    /**
+     * Test the property 'signerRole'
+     */
+    @Test
+    public void signerRoleTest() {
+        // TODO: test signerRole
     }
 
     /**

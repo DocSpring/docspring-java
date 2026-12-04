@@ -18,7 +18,7 @@ The default style of the template's fields. Each field can override it.
 |**alignment** | **TextAlignment** | How text is aligned in its field. `justify` lines up both edges of every line of multiline text except the last of each paragraph. |  [optional] |
 |**opacity** | **BigDecimal** | The opacity of the field's content, from 0 (invisible) to 1. |  [optional] |
 |**dateFormat** | **String** | How date fields are printed, as a strftime format such as `%m/%d/%Y`. |  [optional] |
-|**dateTimeFormat** | **String** | How date-time fields are printed, as a strftime format such as `%m/%d/%Y %H:%M:%S`. |  [optional] |
+|**dateTimeFormat** | **String** | How date-time fields are printed, as a strftime format such as `%m/%d/%Y %H:%M`. |  [optional] |
 |**checkColor** | **String** | The color of check marks, as 6 hex digits. |  [optional] |
 |**checkCharacter** | **CheckCharacter** | The character that a ticked check box prints. |  [optional] |
 |**checkBackgroundColor** | **String** | The check box's background color, as 6 hex digits. |  [optional] |

@@ -18,7 +18,7 @@ A PDF made by merging other PDFs: submissions, other combined PDFs, templates, c
 |**files** | **CombinedPdfFiles** | The generated files, by format. Empty until the PDF has been generated, and once it has expired. |  |
 |**actions** | **List&lt;SubmissionAction&gt;** | The uploads of the PDF to your storage (account integrations). |  |
 |**expired** | **Boolean** | An expired combined PDF's PDF, metadata, password and source URLs have been deleted. |  |
-|**expiresAt** | **OffsetDateTime** | When the combined PDF expires (`expires_in` after it's generated). Null if it's kept until you delete it. |  |
+|**expiresAt** | **OffsetDateTime** | When the combined PDF expires (`expires_in`, or the account's expiry setting, after it's generated). Null if it's kept until you delete it. |  |
 |**processedAt** | **OffsetDateTime** | When the PDF was generated. Null until then. |  |
 |**createdAt** | **OffsetDateTime** | When the combined PDF was created. |  |
 |**updatedAt** | **OffsetDateTime** | When the combined PDF was last updated. |  |

@@ -41,6 +41,7 @@ import com.docspring.JSON;
   TemplatePageProcessingStatus.JSON_PROPERTY_FIELDS,
   TemplatePageProcessingStatus.JSON_PROPERTY_AI_NAMING,
   TemplatePageProcessingStatus.JSON_PROPERTY_AI_ERROR,
+  TemplatePageProcessingStatus.JSON_PROPERTY_AI_DAILY_POOL,
   TemplatePageProcessingStatus.JSON_PROPERTY_DETECTED_BOXES
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0-DOCSPRING")
@@ -60,6 +61,10 @@ public class TemplatePageProcessingStatus {
   public static final String JSON_PROPERTY_AI_ERROR = "ai_error";
   @javax.annotation.Nullable
   private TemplatePageAiError aiError;
+
+  public static final String JSON_PROPERTY_AI_DAILY_POOL = "ai_daily_pool";
+  @javax.annotation.Nonnull
+  private Boolean aiDailyPool;
 
   public static final String JSON_PROPERTY_DETECTED_BOXES = "detected_boxes";
   @javax.annotation.Nullable
@@ -168,6 +173,31 @@ public class TemplatePageProcessingStatus {
   }
 
 
+  public TemplatePageProcessingStatus aiDailyPool(@javax.annotation.Nonnull Boolean aiDailyPool) {
+    this.aiDailyPool = aiDailyPool;
+    return this;
+  }
+
+  /**
+   * True when &#x60;ai_error&#x60; is &#x60;credits&#x60; only because today&#39;s pool of free AI pages, which free accounts share, ran short: the account still has free AI pages this month, and setting up the fields again after midnight UTC names them. False otherwise.
+   * @return aiDailyPool
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_AI_DAILY_POOL, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getAiDailyPool() {
+    return aiDailyPool;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_AI_DAILY_POOL, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setAiDailyPool(@javax.annotation.Nonnull Boolean aiDailyPool) {
+    this.aiDailyPool = aiDailyPool;
+  }
+
+
   public TemplatePageProcessingStatus detectedBoxes(@javax.annotation.Nullable List<List<BigDecimal>> detectedBoxes) {
     this.detectedBoxes = detectedBoxes;
     return this;
@@ -217,12 +247,13 @@ public class TemplatePageProcessingStatus {
         Objects.equals(this.fields, templatePageProcessingStatus.fields) &&
         Objects.equals(this.aiNaming, templatePageProcessingStatus.aiNaming) &&
         Objects.equals(this.aiError, templatePageProcessingStatus.aiError) &&
+        Objects.equals(this.aiDailyPool, templatePageProcessingStatus.aiDailyPool) &&
         Objects.equals(this.detectedBoxes, templatePageProcessingStatus.detectedBoxes);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(image, fields, aiNaming, aiError, detectedBoxes);
+    return Objects.hash(image, fields, aiNaming, aiError, aiDailyPool, detectedBoxes);
   }
 
   @Override
@@ -233,6 +264,7 @@ public class TemplatePageProcessingStatus {
     sb.append("    fields: ").append(toIndentedString(fields)).append("\n");
     sb.append("    aiNaming: ").append(toIndentedString(aiNaming)).append("\n");
     sb.append("    aiError: ").append(toIndentedString(aiError)).append("\n");
+    sb.append("    aiDailyPool: ").append(toIndentedString(aiDailyPool)).append("\n");
     sb.append("    detectedBoxes: ").append(toIndentedString(detectedBoxes)).append("\n");
     sb.append("}");
     return sb.toString();

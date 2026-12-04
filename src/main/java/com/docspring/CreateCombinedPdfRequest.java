@@ -188,7 +188,7 @@ public class CreateCombinedPdfRequest {
   }
 
   /**
-   * Seconds after the PDF is generated until the combined PDF expires, up to 10 years (315360000). One that fails is kept for at least 48 hours. Without it, the combined PDF is kept until you delete it.
+   * Seconds after the PDF is generated until the combined PDF expires, up to 10 years (315360000), sooner or later than the account&#39;s expiry setting. Defaults to the account&#39;s expiry setting, which keeps it until you delete it when it&#39;s off. One that fails is kept for at least 48 hours.
    * @return expiresIn
    */
   @javax.annotation.Nullable

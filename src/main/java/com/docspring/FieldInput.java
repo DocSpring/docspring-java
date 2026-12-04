@@ -25,6 +25,7 @@ import com.docspring.FieldType;
 import com.docspring.ImageGravity;
 import com.docspring.ImageScaleType;
 import com.docspring.NumberConditionType;
+import com.docspring.NumberPart;
 import com.docspring.ShapeType;
 import com.docspring.StringConditionType;
 import com.docspring.TextAlignment;
@@ -38,6 +39,8 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.math.BigDecimal;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -62,6 +65,8 @@ import com.docspring.JSON;
   FieldInput.JSON_PROPERTY_METADATA,
   FieldInput.JSON_PROPERTY_REQUIRED,
   FieldInput.JSON_PROPERTY_OPTION_LIST,
+  FieldInput.JSON_PROPERTY_OPTION_LABELS,
+  FieldInput.JSON_PROPERTY_PRINT_OPTION_LABELS,
   FieldInput.JSON_PROPERTY_COMBINED_FIELD_NAMES,
   FieldInput.JSON_PROPERTY_COMBINED_FIELD_TYPE,
   FieldInput.JSON_PROPERTY_COMBINED_FIELD_SEPARATOR,
@@ -75,6 +80,9 @@ import com.docspring.JSON;
   FieldInput.JSON_PROPERTY_SIGNATURE_ALLOW_DRAW,
   FieldInput.JSON_PROPERTY_SIGNATURE_ALLOW_TYPE,
   FieldInput.JSON_PROPERTY_BARCODE_SYMBOLOGY,
+  FieldInput.JSON_PROPERTY_COMB_FILL_FROM_RIGHT,
+  FieldInput.JSON_PROPERTY_COMB_PAD_WITH_ZEROS,
+  FieldInput.JSON_PROPERTY_PRINT_DIGITS_ONLY,
   FieldInput.JSON_PROPERTY_HIDDEN,
   FieldInput.JSON_PROPERTY_X,
   FieldInput.JSON_PROPERTY_Y,
@@ -136,8 +144,10 @@ import com.docspring.JSON;
   FieldInput.JSON_PROPERTY_INVERT_BOOLEAN_CONDITION,
   FieldInput.JSON_PROPERTY_CURRENCY,
   FieldInput.JSON_PROPERTY_DECIMAL_PLACES,
+  FieldInput.JSON_PROPERTY_NUMBER_PART,
   FieldInput.JSON_PROPERTY_IMAGE_SCALE_TYPE,
   FieldInput.JSON_PROPERTY_IMAGE_GRAVITY,
+  FieldInput.JSON_PROPERTY_SIGNER_ROLE,
   FieldInput.JSON_PROPERTY_DEPENDENCIES,
   FieldInput.JSON_PROPERTY_ID
 })
@@ -188,6 +198,13 @@ public class FieldInput {
   public static final String JSON_PROPERTY_OPTION_LIST = "option_list";
   private JsonNullable<String> optionList = JsonNullable.<String>undefined();
 
+  public static final String JSON_PROPERTY_OPTION_LABELS = "option_labels";
+  private JsonNullable<Map<String, String>> optionLabels = JsonNullable.<Map<String, String>>undefined();
+
+  public static final String JSON_PROPERTY_PRINT_OPTION_LABELS = "print_option_labels";
+  @javax.annotation.Nullable
+  private Boolean printOptionLabels;
+
   public static final String JSON_PROPERTY_COMBINED_FIELD_NAMES = "combined_field_names";
   @javax.annotation.Nullable
   private String combinedFieldNames;
@@ -236,6 +253,18 @@ public class FieldInput {
   public static final String JSON_PROPERTY_BARCODE_SYMBOLOGY = "barcode_symbology";
   @javax.annotation.Nullable
   private BarcodeSymbology barcodeSymbology;
+
+  public static final String JSON_PROPERTY_COMB_FILL_FROM_RIGHT = "comb_fill_from_right";
+  @javax.annotation.Nullable
+  private Boolean combFillFromRight;
+
+  public static final String JSON_PROPERTY_COMB_PAD_WITH_ZEROS = "comb_pad_with_zeros";
+  @javax.annotation.Nullable
+  private Boolean combPadWithZeros;
+
+  public static final String JSON_PROPERTY_PRINT_DIGITS_ONLY = "print_digits_only";
+  @javax.annotation.Nullable
+  private Boolean printDigitsOnly;
 
   public static final String JSON_PROPERTY_HIDDEN = "hidden";
   @javax.annotation.Nullable
@@ -459,6 +488,10 @@ public class FieldInput {
   public static final String JSON_PROPERTY_DECIMAL_PLACES = "decimal_places";
   private JsonNullable<Integer> decimalPlaces = JsonNullable.<Integer>undefined();
 
+  public static final String JSON_PROPERTY_NUMBER_PART = "number_part";
+  @javax.annotation.Nullable
+  private NumberPart numberPart;
+
   public static final String JSON_PROPERTY_IMAGE_SCALE_TYPE = "image_scale_type";
   @javax.annotation.Nullable
   private ImageScaleType imageScaleType;
@@ -466,6 +499,9 @@ public class FieldInput {
   public static final String JSON_PROPERTY_IMAGE_GRAVITY = "image_gravity";
   @javax.annotation.Nullable
   private ImageGravity imageGravity;
+
+  public static final String JSON_PROPERTY_SIGNER_ROLE = "signer_role";
+  private JsonNullable<String> signerRole = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_DEPENDENCIES = "dependencies";
   private JsonNullable<FieldDependencyInput> dependencies = JsonNullable.<FieldDependencyInput>undefined();
@@ -516,7 +552,7 @@ public class FieldInput {
   }
 
   /**
-   * The number of the page the field is on, starting at 1. A field added without one goes on page 1, and a field moved to another page without a new &#x60;y&#x60; keeps its place on the page.
+   * The number of the page the field is on, starting at 1. A field added without one goes on page 1, and a field moved to another page without a new &#x60;y&#x60; keeps its place on the page. Pages are counted as generated PDFs have them: with a &#x60;page_list&#x60; on the template, page 1 is the page &#x60;page_list.pages[0]&#x60; names, and the fields on deleted pages aren&#39;t listed.
    * @return page
    */
   @javax.annotation.Nullable
@@ -798,6 +834,76 @@ public class FieldInput {
 
   public void setOptionList(@javax.annotation.Nullable String optionList) {
     this.optionList = JsonNullable.<String>of(optionList);
+  }
+
+
+  public FieldInput optionLabels(@javax.annotation.Nullable Map<String, String> optionLabels) {
+    this.optionLabels = JsonNullable.<Map<String, String>>of(optionLabels);
+    return this;
+  }
+
+  public FieldInput putOptionLabelsItem(String key, String optionLabelsItem) {
+    if (this.optionLabels == null || !this.optionLabels.isPresent() || this.optionLabels.get() == null) {
+      this.optionLabels = JsonNullable.<Map<String, String>>of(new HashMap<>());
+    }
+    try {
+      this.optionLabels.get().put(key, optionLabelsItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * With &#x60;option_list&#x60;: the label forms show for each option, keyed by its value, such as &#x60;{\&quot;head_of_household\&quot;: \&quot;Head of household\&quot;}&#x60;. The data, the API and webhooks keep the value, and the PDF prints it unless &#x60;print_option_labels&#x60; is set. An option without a label shows its value, or its sentence case when the options are lowercase words joined by underscores (&#x60;head_of_household&#x60; shows as \&quot;Head of household\&quot;). The template&#39;s data schema has them as &#x60;x-option-labels&#x60;. Each key must be one of the options, and each label must have some text. Shared by every field with the same &#x60;name&#x60;.
+   * @return optionLabels
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+
+  public Map<String, String> getOptionLabels() {
+        return optionLabels.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_OPTION_LABELS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Map<String, String>> getOptionLabels_JsonNullable() {
+    return optionLabels;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_OPTION_LABELS)
+  public void setOptionLabels_JsonNullable(JsonNullable<Map<String, String>> optionLabels) {
+    this.optionLabels = optionLabels;
+  }
+
+  public void setOptionLabels(@javax.annotation.Nullable Map<String, String> optionLabels) {
+    this.optionLabels = JsonNullable.<Map<String, String>>of(optionLabels);
+  }
+
+
+  public FieldInput printOptionLabels(@javax.annotation.Nullable Boolean printOptionLabels) {
+    this.printOptionLabels = printOptionLabels;
+    return this;
+  }
+
+  /**
+   * Text display, with &#x60;option_labels&#x60;: the PDF prints the chosen option&#39;s label instead of its value, and an &#x60;editable&#x60; field&#39;s dropdown lists the labels. Shared by every field with the same &#x60;name&#x60;.
+   * @return printOptionLabels
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_PRINT_OPTION_LABELS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getPrintOptionLabels() {
+    return printOptionLabels;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PRINT_OPTION_LABELS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPrintOptionLabels(@javax.annotation.Nullable Boolean printOptionLabels) {
+    this.printOptionLabels = printOptionLabels;
   }
 
 
@@ -1147,6 +1253,81 @@ public class FieldInput {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setBarcodeSymbology(@javax.annotation.Nullable BarcodeSymbology barcodeSymbology) {
     this.barcodeSymbology = barcodeSymbology;
+  }
+
+
+  public FieldInput combFillFromRight(@javax.annotation.Nullable Boolean combFillFromRight) {
+    this.combFillFromRight = combFillFromRight;
+    return this;
+  }
+
+  /**
+   * With &#x60;comb&#x60;: the value fills the last boxes of the comb fields with this name, padded on the left with spaces, or with zeros with &#x60;comb_pad_with_zeros&#x60;, as amounts are written on paper forms. A number with &#x60;decimal_places&#x60; in one row of boxes lines up on its decimal point, which takes no box: the decimal places fill the last boxes. Date fields ignore it: a date prints in its format. Shared by every field with the same &#x60;name&#x60;.
+   * @return combFillFromRight
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_COMB_FILL_FROM_RIGHT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getCombFillFromRight() {
+    return combFillFromRight;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_COMB_FILL_FROM_RIGHT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setCombFillFromRight(@javax.annotation.Nullable Boolean combFillFromRight) {
+    this.combFillFromRight = combFillFromRight;
+  }
+
+
+  public FieldInput combPadWithZeros(@javax.annotation.Nullable Boolean combPadWithZeros) {
+    this.combPadWithZeros = combPadWithZeros;
+    return this;
+  }
+
+  /**
+   * With &#x60;comb_fill_from_right&#x60;: pads the value on the left with zeros instead of spaces, such as &#x60;000123&#x60;. A negative number keeps its minus sign in the first box. Shared by every field with the same &#x60;name&#x60;.
+   * @return combPadWithZeros
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_COMB_PAD_WITH_ZEROS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getCombPadWithZeros() {
+    return combPadWithZeros;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_COMB_PAD_WITH_ZEROS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setCombPadWithZeros(@javax.annotation.Nullable Boolean combPadWithZeros) {
+    this.combPadWithZeros = combPadWithZeros;
+  }
+
+
+  public FieldInput printDigitsOnly(@javax.annotation.Nullable Boolean printDigitsOnly) {
+    this.printDigitsOnly = printDigitsOnly;
+    return this;
+  }
+
+  /**
+   * With &#x60;comb&#x60;, for string fields: only the value&#39;s digits print, one in each box, and any punctuation is left out, so &#x60;123-45-6789&#x60; fills the 9 boxes of an SSN. The template&#39;s data schema accepts as many digits as the boxes hold, with anything but letters between them. Number and date fields ignore it. Shared by every field with the same &#x60;name&#x60;.
+   * @return printDigitsOnly
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_PRINT_DIGITS_ONLY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getPrintDigitsOnly() {
+    return printDigitsOnly;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PRINT_DIGITS_ONLY, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPrintDigitsOnly(@javax.annotation.Nullable Boolean printDigitsOnly) {
+    this.printDigitsOnly = printDigitsOnly;
   }
 
 
@@ -2003,7 +2184,7 @@ public class FieldInput {
   }
 
   /**
-   * With &#x60;comb&#x60;: how many boxes the field has. The value&#39;s maximum length in the template&#39;s data schema is this plus &#x60;comb_value_offset&#x60;.
+   * With &#x60;comb&#x60;: how many boxes the field has, up to 10,000. The value&#39;s maximum length in the template&#39;s data schema is the furthest that a comb field of its name reaches: its &#x60;comb_value_offset&#x60; plus its boxes. With &#x60;print_digits_only&#x60;, that many digits. A number field is split from its printed form (with &#x60;decimal_places&#x60;), and a number with a digit that no box prints (more digits than the boxes, or a digit where the offsets leave a gap) is a data error.
    * @return combNumberOfCells
    */
   @javax.annotation.Nullable
@@ -2028,7 +2209,7 @@ public class FieldInput {
   }
 
   /**
-   * With &#x60;comb&#x60;: the position, from 0, of the first character of the value that this field prints. For an SSN printed in boxes of 3, 2 and 4 digits, three fields named &#x60;ssn&#x60; use offsets 0, 3 and 5.
+   * With &#x60;comb&#x60;: how many boxes of the value&#39;s row come before this field, from 0 to 10,000. The comb fields that share a name make one row of boxes, and each prints the row&#39;s characters from its offset. For an SSN printed in boxes of 3, 2 and 4 digits, three fields named &#x60;ssn&#x60; use offsets 0, 3 and 5. The fields that print a number&#39;s whole part (&#x60;number_part&#x60;) make a row of their own, and so do the ones that print its decimal places.
    * @return combValueOffset
    */
   @javax.annotation.Nullable
@@ -2851,6 +3032,31 @@ public class FieldInput {
   }
 
 
+  public FieldInput numberPart(@javax.annotation.Nullable NumberPart numberPart) {
+    this.numberPart = numberPart;
+    return this;
+  }
+
+  /**
+   * Number fields with text display: which part of the number this field prints. &#x60;all&#x60; prints the whole number, &#x60;whole&#x60; only the part before the decimal point (with a minus sign) and &#x60;decimals&#x60; only the decimal places. For an amount printed as &#x60;$ ____ . __&#x60;, two fields with the same name: one &#x60;whole&#x60;, and one &#x60;decimals&#x60; with &#x60;decimal_places&#x60; 2. The number is rounded once, to the &#x60;decimals&#x60; field&#39;s decimal places (2 when it sets none).
+   * @return numberPart
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_PART, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public NumberPart getNumberPart() {
+    return numberPart;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_PART, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setNumberPart(@javax.annotation.Nullable NumberPart numberPart) {
+    this.numberPart = numberPart;
+  }
+
+
   public FieldInput imageScaleType(@javax.annotation.Nullable ImageScaleType imageScaleType) {
     this.imageScaleType = imageScaleType;
     return this;
@@ -2898,6 +3104,39 @@ public class FieldInput {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setImageGravity(@javax.annotation.Nullable ImageGravity imageGravity) {
     this.imageGravity = imageGravity;
+  }
+
+
+  public FieldInput signerRole(@javax.annotation.Nullable String signerRole) {
+    this.signerRole = JsonNullable.<String>of(signerRole);
+    return this;
+  }
+
+  /**
+   * Who fills in or signs the field when a submission has signature requests: one of the template&#39;s &#x60;signer_roles&#x60;, by its key, or &#x60;sender&#x60; for a field that submission data fills in, which no signer is asked for. Null when it has no role: a submission&#39;s only signer fills it in when data doesn&#39;t, and with two or more signature requests one of them has to list it in its &#x60;fields&#x60;. In an HTML or Word template, a field whose tag gives it a role (&#x60;{% form_field tenant_name, role: tenant %}&#x60;) has that one, which only the code can change. Shared by every field with the same &#x60;name&#x60;.
+   * @return signerRole
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+
+  public String getSignerRole() {
+        return signerRole.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_SIGNER_ROLE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getSignerRole_JsonNullable() {
+    return signerRole;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_SIGNER_ROLE)
+  public void setSignerRole_JsonNullable(JsonNullable<String> signerRole) {
+    this.signerRole = signerRole;
+  }
+
+  public void setSignerRole(@javax.annotation.Nullable String signerRole) {
+    this.signerRole = JsonNullable.<String>of(signerRole);
   }
 
 
@@ -2983,6 +3222,8 @@ public class FieldInput {
         Objects.equals(this.metadata, fieldInput.metadata) &&
         Objects.equals(this.required, fieldInput.required) &&
         equalsNullable(this.optionList, fieldInput.optionList) &&
+        equalsNullable(this.optionLabels, fieldInput.optionLabels) &&
+        Objects.equals(this.printOptionLabels, fieldInput.printOptionLabels) &&
         Objects.equals(this.combinedFieldNames, fieldInput.combinedFieldNames) &&
         Objects.equals(this.combinedFieldType, fieldInput.combinedFieldType) &&
         Objects.equals(this.combinedFieldSeparator, fieldInput.combinedFieldSeparator) &&
@@ -2996,6 +3237,9 @@ public class FieldInput {
         Objects.equals(this.signatureAllowDraw, fieldInput.signatureAllowDraw) &&
         Objects.equals(this.signatureAllowType, fieldInput.signatureAllowType) &&
         Objects.equals(this.barcodeSymbology, fieldInput.barcodeSymbology) &&
+        Objects.equals(this.combFillFromRight, fieldInput.combFillFromRight) &&
+        Objects.equals(this.combPadWithZeros, fieldInput.combPadWithZeros) &&
+        Objects.equals(this.printDigitsOnly, fieldInput.printDigitsOnly) &&
         Objects.equals(this.hidden, fieldInput.hidden) &&
         Objects.equals(this.x, fieldInput.x) &&
         Objects.equals(this.y, fieldInput.y) &&
@@ -3057,8 +3301,10 @@ public class FieldInput {
         Objects.equals(this.invertBooleanCondition, fieldInput.invertBooleanCondition) &&
         Objects.equals(this.currency, fieldInput.currency) &&
         equalsNullable(this.decimalPlaces, fieldInput.decimalPlaces) &&
+        Objects.equals(this.numberPart, fieldInput.numberPart) &&
         Objects.equals(this.imageScaleType, fieldInput.imageScaleType) &&
         Objects.equals(this.imageGravity, fieldInput.imageGravity) &&
+        equalsNullable(this.signerRole, fieldInput.signerRole) &&
         equalsNullable(this.dependencies, fieldInput.dependencies) &&
         Objects.equals(this.id, fieldInput.id);
   }
@@ -3069,7 +3315,7 @@ public class FieldInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(name), page, type, _static, editable, hashCodeNullable(_default), title, description, placeholder, metadata, required, hashCodeNullable(optionList), combinedFieldNames, combinedFieldType, combinedFieldSeparator, combinedFieldFormat, integer, hashCodeNullable(minimum), hashCodeNullable(maximum), exclusiveMinimum, exclusiveMaximum, hashCodeNullable(includeTime), signatureAllowDraw, signatureAllowType, barcodeSymbology, hidden, x, y, width, height, rotation, displayType, opacity, hashCodeNullable(dateTimeFormat), hashCodeNullable(typeface), hashCodeNullable(fontSize), characterSpacing, bold, uppercase, strikethrough, keepLeadingSpaces, overflow, multiline, hashCodeNullable(multilineLines), minLength, hashCodeNullable(maxLength), autoCalculateMaxLength, hashCodeNullable(color), hashCodeNullable(colorFieldName), colorFieldRequired, hashCodeNullable(backgroundColor), hashCodeNullable(backgroundColorFieldName), backgroundColorFieldRequired, alignment, vAlignment, comb, combNumberOfCells, combValueOffset, shapeType, shapeSides, shapeBorderWidth, shapeBorderColor, hashCodeNullable(shapeBorderColorFieldName), shapeBorderColorFieldRequired, hashCodeNullable(shapeFillColor), hashCodeNullable(shapeFillColorFieldName), shapeFillColorFieldRequired, checkCharacter, hashCodeNullable(checkColor), hashCodeNullable(checkColorFieldName), checkColorFieldRequired, hashCodeNullable(qrcodeColor), hashCodeNullable(qrcodeColorFieldName), qrcodeColorFieldRequired, hashCodeNullable(trueText), hashCodeNullable(falseText), hashCodeNullable(condition), stringConditionType, numberConditionType, hashCodeNullable(numberConditionRangeMin), hashCodeNullable(numberConditionRangeMax), numberConditionRangeExclusiveMin, numberConditionRangeExclusiveMax, invertBooleanCondition, currency, hashCodeNullable(decimalPlaces), imageScaleType, imageGravity, hashCodeNullable(dependencies), id);
+    return Objects.hash(hashCodeNullable(name), page, type, _static, editable, hashCodeNullable(_default), title, description, placeholder, metadata, required, hashCodeNullable(optionList), hashCodeNullable(optionLabels), printOptionLabels, combinedFieldNames, combinedFieldType, combinedFieldSeparator, combinedFieldFormat, integer, hashCodeNullable(minimum), hashCodeNullable(maximum), exclusiveMinimum, exclusiveMaximum, hashCodeNullable(includeTime), signatureAllowDraw, signatureAllowType, barcodeSymbology, combFillFromRight, combPadWithZeros, printDigitsOnly, hidden, x, y, width, height, rotation, displayType, opacity, hashCodeNullable(dateTimeFormat), hashCodeNullable(typeface), hashCodeNullable(fontSize), characterSpacing, bold, uppercase, strikethrough, keepLeadingSpaces, overflow, multiline, hashCodeNullable(multilineLines), minLength, hashCodeNullable(maxLength), autoCalculateMaxLength, hashCodeNullable(color), hashCodeNullable(colorFieldName), colorFieldRequired, hashCodeNullable(backgroundColor), hashCodeNullable(backgroundColorFieldName), backgroundColorFieldRequired, alignment, vAlignment, comb, combNumberOfCells, combValueOffset, shapeType, shapeSides, shapeBorderWidth, shapeBorderColor, hashCodeNullable(shapeBorderColorFieldName), shapeBorderColorFieldRequired, hashCodeNullable(shapeFillColor), hashCodeNullable(shapeFillColorFieldName), shapeFillColorFieldRequired, checkCharacter, hashCodeNullable(checkColor), hashCodeNullable(checkColorFieldName), checkColorFieldRequired, hashCodeNullable(qrcodeColor), hashCodeNullable(qrcodeColorFieldName), qrcodeColorFieldRequired, hashCodeNullable(trueText), hashCodeNullable(falseText), hashCodeNullable(condition), stringConditionType, numberConditionType, hashCodeNullable(numberConditionRangeMin), hashCodeNullable(numberConditionRangeMax), numberConditionRangeExclusiveMin, numberConditionRangeExclusiveMax, invertBooleanCondition, currency, hashCodeNullable(decimalPlaces), numberPart, imageScaleType, imageGravity, hashCodeNullable(signerRole), hashCodeNullable(dependencies), id);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -3095,6 +3341,8 @@ public class FieldInput {
     sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     sb.append("    required: ").append(toIndentedString(required)).append("\n");
     sb.append("    optionList: ").append(toIndentedString(optionList)).append("\n");
+    sb.append("    optionLabels: ").append(toIndentedString(optionLabels)).append("\n");
+    sb.append("    printOptionLabels: ").append(toIndentedString(printOptionLabels)).append("\n");
     sb.append("    combinedFieldNames: ").append(toIndentedString(combinedFieldNames)).append("\n");
     sb.append("    combinedFieldType: ").append(toIndentedString(combinedFieldType)).append("\n");
     sb.append("    combinedFieldSeparator: ").append(toIndentedString(combinedFieldSeparator)).append("\n");
@@ -3108,6 +3356,9 @@ public class FieldInput {
     sb.append("    signatureAllowDraw: ").append(toIndentedString(signatureAllowDraw)).append("\n");
     sb.append("    signatureAllowType: ").append(toIndentedString(signatureAllowType)).append("\n");
     sb.append("    barcodeSymbology: ").append(toIndentedString(barcodeSymbology)).append("\n");
+    sb.append("    combFillFromRight: ").append(toIndentedString(combFillFromRight)).append("\n");
+    sb.append("    combPadWithZeros: ").append(toIndentedString(combPadWithZeros)).append("\n");
+    sb.append("    printDigitsOnly: ").append(toIndentedString(printDigitsOnly)).append("\n");
     sb.append("    hidden: ").append(toIndentedString(hidden)).append("\n");
     sb.append("    x: ").append(toIndentedString(x)).append("\n");
     sb.append("    y: ").append(toIndentedString(y)).append("\n");
@@ -3169,8 +3420,10 @@ public class FieldInput {
     sb.append("    invertBooleanCondition: ").append(toIndentedString(invertBooleanCondition)).append("\n");
     sb.append("    currency: ").append(toIndentedString(currency)).append("\n");
     sb.append("    decimalPlaces: ").append(toIndentedString(decimalPlaces)).append("\n");
+    sb.append("    numberPart: ").append(toIndentedString(numberPart)).append("\n");
     sb.append("    imageScaleType: ").append(toIndentedString(imageScaleType)).append("\n");
     sb.append("    imageGravity: ").append(toIndentedString(imageGravity)).append("\n");
+    sb.append("    signerRole: ").append(toIndentedString(signerRole)).append("\n");
     sb.append("    dependencies: ").append(toIndentedString(dependencies)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("}");

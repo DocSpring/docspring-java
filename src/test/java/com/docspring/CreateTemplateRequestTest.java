@@ -25,6 +25,8 @@ import com.docspring.SignatureRequestEmailAttachments;
 import com.docspring.TemplateDefaultsInput;
 import com.docspring.TemplateFieldDependencyInput;
 import com.docspring.TemplateFormMode;
+import com.docspring.TemplateHTMLEngine;
+import com.docspring.TemplateSignerRoleInput;
 import com.docspring.TemplateType;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -140,6 +142,14 @@ public class CreateTemplateRequestTest {
     @Test
     public void allowSkippingOptionalFieldsTest() {
         // TODO: test allowSkippingOptionalFields
+    }
+
+    /**
+     * Test the property 'continueBeforeOptionalFields'
+     */
+    @Test
+    public void continueBeforeOptionalFieldsTest() {
+        // TODO: test continueBeforeOptionalFields
     }
 
     /**
@@ -327,6 +337,38 @@ public class CreateTemplateRequestTest {
     }
 
     /**
+     * Test the property 'successTitle'
+     */
+    @Test
+    public void successTitleTest() {
+        // TODO: test successTitle
+    }
+
+    /**
+     * Test the property 'successMessage'
+     */
+    @Test
+    public void successMessageTest() {
+        // TODO: test successMessage
+    }
+
+    /**
+     * Test the property 'showFillAgainButton'
+     */
+    @Test
+    public void showFillAgainButtonTest() {
+        // TODO: test showFillAgainButton
+    }
+
+    /**
+     * Test the property 'formSectionsInOrder'
+     */
+    @Test
+    public void formSectionsInOrderTest() {
+        // TODO: test formSectionsInOrder
+    }
+
+    /**
      * Test the property 'slackWebhookUrl'
      */
     @Test
@@ -348,6 +390,22 @@ public class CreateTemplateRequestTest {
     @Test
     public void fieldDependenciesTest() {
         // TODO: test fieldDependencies
+    }
+
+    /**
+     * Test the property 'signerRoles'
+     */
+    @Test
+    public void signerRolesTest() {
+        // TODO: test signerRoles
+    }
+
+    /**
+     * Test the property 'signatureRequestCc'
+     */
+    @Test
+    public void signatureRequestCcTest() {
+        // TODO: test signatureRequestCc
     }
 
     /**
@@ -415,11 +473,43 @@ public class CreateTemplateRequestTest {
     }
 
     /**
+     * Test the property 'markdown'
+     */
+    @Test
+    public void markdownTest() {
+        // TODO: test markdown
+    }
+
+    /**
+     * Test the property 'htmlEngine'
+     */
+    @Test
+    public void htmlEngineTest() {
+        // TODO: test htmlEngine
+    }
+
+    /**
      * Test the property 'layout'
      */
     @Test
     public void layoutTest() {
         // TODO: test layout
+    }
+
+    /**
+     * Test the property 'overrideAccountExpiry'
+     */
+    @Test
+    public void overrideAccountExpiryTest() {
+        // TODO: test overrideAccountExpiry
+    }
+
+    /**
+     * Test the property 'syncFields'
+     */
+    @Test
+    public void syncFieldsTest() {
+        // TODO: test syncFields
     }
 
     /**
@@ -484,6 +574,14 @@ public class CreateTemplateRequestTest {
     @Test
     public void fieldLogicTest() {
         // TODO: test fieldLogic
+    }
+
+    /**
+     * Test the property 'includeOfficeUseFields'
+     */
+    @Test
+    public void includeOfficeUseFieldsTest() {
+        // TODO: test includeOfficeUseFields
     }
 
 }

@@ -433,7 +433,7 @@ public class TemplateDefaultsInput {
   }
 
   /**
-   * How date-time fields are printed, as a strftime format such as &#x60;%m/%d/%Y %H:%M:%S&#x60;.
+   * How date-time fields are printed, as a strftime format such as &#x60;%m/%d/%Y %H:%M&#x60;.
    * @return dateTimeFormat
    */
   @javax.annotation.Nullable

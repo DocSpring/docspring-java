@@ -25,6 +25,10 @@ import com.docspring.TemplateDefaults;
 import com.docspring.TemplateDocument;
 import com.docspring.TemplateFieldDependency;
 import com.docspring.TemplateFormMode;
+import com.docspring.TemplateFormSection;
+import com.docspring.TemplateHTMLEngine;
+import com.docspring.TemplatePageList;
+import com.docspring.TemplateSignerRole;
 import com.docspring.TemplateType;
 import com.docspring.TemplateVersion;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -178,6 +182,14 @@ public class TemplateTest {
     }
 
     /**
+     * Test the property 'pageList'
+     */
+    @Test
+    public void pageListTest() {
+        // TODO: test pageList
+    }
+
+    /**
      * Test the property 'version'
      */
     @Test
@@ -215,6 +227,14 @@ public class TemplateTest {
     @Test
     public void allowSkippingOptionalFieldsTest() {
         // TODO: test allowSkippingOptionalFields
+    }
+
+    /**
+     * Test the property 'continueBeforeOptionalFields'
+     */
+    @Test
+    public void continueBeforeOptionalFieldsTest() {
+        // TODO: test continueBeforeOptionalFields
     }
 
     /**
@@ -402,6 +422,38 @@ public class TemplateTest {
     }
 
     /**
+     * Test the property 'successTitle'
+     */
+    @Test
+    public void successTitleTest() {
+        // TODO: test successTitle
+    }
+
+    /**
+     * Test the property 'successMessage'
+     */
+    @Test
+    public void successMessageTest() {
+        // TODO: test successMessage
+    }
+
+    /**
+     * Test the property 'showFillAgainButton'
+     */
+    @Test
+    public void showFillAgainButtonTest() {
+        // TODO: test showFillAgainButton
+    }
+
+    /**
+     * Test the property 'formSectionsInOrder'
+     */
+    @Test
+    public void formSectionsInOrderTest() {
+        // TODO: test formSectionsInOrder
+    }
+
+    /**
      * Test the property 'hasSlackWebhookUrl'
      */
     @Test
@@ -439,6 +491,30 @@ public class TemplateTest {
     @Test
     public void fieldGroupsTest() {
         // TODO: test fieldGroups
+    }
+
+    /**
+     * Test the property 'formSections'
+     */
+    @Test
+    public void formSectionsTest() {
+        // TODO: test formSections
+    }
+
+    /**
+     * Test the property 'signerRoles'
+     */
+    @Test
+    public void signerRolesTest() {
+        // TODO: test signerRoles
+    }
+
+    /**
+     * Test the property 'signatureRequestCc'
+     */
+    @Test
+    public void signatureRequestCcTest() {
+        // TODO: test signatureRequestCc
     }
 
     /**
@@ -506,6 +582,22 @@ public class TemplateTest {
     }
 
     /**
+     * Test the property 'markdown'
+     */
+    @Test
+    public void markdownTest() {
+        // TODO: test markdown
+    }
+
+    /**
+     * Test the property 'htmlEngine'
+     */
+    @Test
+    public void htmlEngineTest() {
+        // TODO: test htmlEngine
+    }
+
+    /**
      * Test the property 'layout'
      */
     @Test
@@ -527,6 +619,14 @@ public class TemplateTest {
     @Test
     public void versionsTest() {
         // TODO: test versions
+    }
+
+    /**
+     * Test the property 'overrideAccountExpiry'
+     */
+    @Test
+    public void overrideAccountExpiryTest() {
+        // TODO: test overrideAccountExpiry
     }
 
 }

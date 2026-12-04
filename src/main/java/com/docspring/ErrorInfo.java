@@ -45,10 +45,14 @@ import com.docspring.JSON;
   ErrorInfo.JSON_PROPERTY_SUBMISSION_ID,
   ErrorInfo.JSON_PROPERTY_SUBMISSION_BATCH_ID,
   ErrorInfo.JSON_PROPERTY_COMBINED_PDF_ID,
+  ErrorInfo.JSON_PROPERTY_SUPPORT_HELP_ID,
   ErrorInfo.JSON_PROPERTY_TEMPLATE_ID,
   ErrorInfo.JSON_PROPERTY_FOLDER_ID,
   ErrorInfo.JSON_PROPERTY_CUSTOM_FILE_ID,
-  ErrorInfo.JSON_PROPERTY_WEBHOOK_ID
+  ErrorInfo.JSON_PROPERTY_WEBHOOK_ID,
+  ErrorInfo.JSON_PROPERTY_EMAIL_ACTION_ID,
+  ErrorInfo.JSON_PROPERTY_EMAIL_DOMAIN_ID,
+  ErrorInfo.JSON_PROPERTY_JOB_ID
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0-DOCSPRING")
 public class ErrorInfo {
@@ -80,6 +84,10 @@ public class ErrorInfo {
   @javax.annotation.Nullable
   private String combinedPdfId;
 
+  public static final String JSON_PROPERTY_SUPPORT_HELP_ID = "support_help_id";
+  @javax.annotation.Nullable
+  private String supportHelpId;
+
   public static final String JSON_PROPERTY_TEMPLATE_ID = "template_id";
   @javax.annotation.Nullable
   private String templateId;
@@ -96,6 +104,18 @@ public class ErrorInfo {
   @javax.annotation.Nullable
   private String webhookId;
 
+  public static final String JSON_PROPERTY_EMAIL_ACTION_ID = "email_action_id";
+  @javax.annotation.Nullable
+  private String emailActionId;
+
+  public static final String JSON_PROPERTY_EMAIL_DOMAIN_ID = "email_domain_id";
+  @javax.annotation.Nullable
+  private String emailDomainId;
+
+  public static final String JSON_PROPERTY_JOB_ID = "job_id";
+  @javax.annotation.Nullable
+  private String jobId;
+
   public ErrorInfo() { 
   }
 
@@ -105,7 +125,7 @@ public class ErrorInfo {
   }
 
   /**
-   * A machine-readable error code. Clients should handle codes they don&#39;t know: new codes can be added. &#x60;invalid_data&#x60;: a submission&#39;s data doesn&#39;t match its template&#39;s fields. The submission is still recorded. &#x60;insufficient_credits&#x60; (402): your credit balance can&#39;t cover a live PDF. The record was saved and waits for credits in the &#x60;insufficient_credits&#x60; state: its ID is in &#x60;submission_id&#x60;, &#x60;submission_batch_id&#x60; or &#x60;combined_pdf_id&#x60;. &#x60;insufficient_credits_to_send&#x60; (402): your credit balance can&#39;t cover a live signature request that DocSpring would email, so nothing was saved. Add credits and send the request again. &#x60;upgrade_required&#x60; (403): your plan doesn&#39;t include this, such as more templates, another active integration (webhooks count), the embedded template editor, email actions, or live signature requests before your account&#39;s first payment. &#x60;account_suspended&#x60; (403): the account is suspended, so it can&#39;t create submissions. &#x60;polling_timeout&#x60;: on a sync.api host, the files weren&#39;t ready in time. The record was created and is still being processed: its ID is in &#x60;submission_id&#x60;, &#x60;submission_batch_id&#x60;, &#x60;combined_pdf_id&#x60; or &#x60;template_id&#x60;. Without one of these IDs, the request itself got no answer in time, and the record may or may not have been created. &#x60;idempotency_key_in_use&#x60; (409): the first request with the same Idempotency-Key is still being processed, and the response has a &#x60;Retry-After&#x60; header: send the request again then. Without the header, the first request was processed but its response is no longer kept. When the first request created a record, its ID is in &#x60;submission_id&#x60;, &#x60;submission_batch_id&#x60;, &#x60;combined_pdf_id&#x60;, &#x60;template_id&#x60;, &#x60;folder_id&#x60;, &#x60;custom_file_id&#x60; or &#x60;webhook_id&#x60;. &#x60;idempotency_key_reused&#x60; (422): the Idempotency-Key was already used for a different request. &#x60;rate_limited&#x60; (429): too many API requests. Wait for the &#x60;Retry-After&#x60; header&#39;s seconds. &#x60;daily_email_limit_reached&#x60; (429): a submission that DocSpring would email would take your account over its daily email limit, so nothing was saved. Send it again after the &#x60;Retry-After&#x60; header&#39;s seconds (midnight UTC), or send the signing links yourself (&#x60;send_email: false&#x60;).
+   * A machine-readable error code. Clients should handle codes they don&#39;t know: new codes can be added. &#x60;invalid_data&#x60;: a submission&#39;s data doesn&#39;t match its template&#39;s fields. The submission is still recorded. &#x60;insufficient_credits&#x60; (402): your credit balance can&#39;t cover a live PDF. The record was saved and waits for credits in the &#x60;insufficient_credits&#x60; state: its ID is in &#x60;submission_id&#x60;, &#x60;submission_batch_id&#x60; or &#x60;combined_pdf_id&#x60;. &#x60;insufficient_credits_to_send&#x60; (402): your credit balance can&#39;t cover a live signature request that DocSpring would email, so nothing was saved. Add credits and send the request again. &#x60;upgrade_required&#x60; (403): your plan doesn&#39;t include this, such as more templates, another active integration (webhooks count), the embedded template editor, email actions, the PDF tools on a legacy plan, or live signature requests before your account&#39;s first payment. &#x60;account_suspended&#x60; (403): the account is suspended, so it can&#39;t create submissions, or it&#39;s scheduled for deletion, so every request is refused until one of its users signs in to cancel that. &#x60;polling_timeout&#x60;: on a sync.api host, the files weren&#39;t ready in time. The record was created and is still being processed: its ID is in &#x60;submission_id&#x60;, &#x60;submission_batch_id&#x60;, &#x60;combined_pdf_id&#x60;, &#x60;template_id&#x60; or &#x60;job_id&#x60; (&#x60;support_help_id&#x60; for a question to the AI help that wasn&#39;t answered in time). Without one of these IDs, the request itself got no answer in time, and the record may or may not have been created. &#x60;idempotency_key_in_use&#x60; (409): the first request with the same Idempotency-Key is still being processed, and the response has a &#x60;Retry-After&#x60; header: send the request again then. Without the header, the first request was processed but its response is no longer kept, or it failed after creating or changing a record, and the message says which. When the first request created a record, or changed a template&#39;s fields or published a version of it, the message names it, and its ID is in &#x60;submission_id&#x60;, &#x60;submission_batch_id&#x60;, &#x60;combined_pdf_id&#x60;, &#x60;template_id&#x60;, &#x60;folder_id&#x60;, &#x60;custom_file_id&#x60;, &#x60;webhook_id&#x60;, &#x60;email_action_id&#x60;, &#x60;email_domain_id&#x60; or &#x60;job_id&#x60; (a signature request&#39;s events and tokens have no member). &#x60;idempotency_key_reused&#x60; (422): the Idempotency-Key was already used for a different request. &#x60;rate_limited&#x60; (429): too many API requests. Wait for the &#x60;Retry-After&#x60; header&#39;s seconds. &#x60;daily_email_limit_reached&#x60; (429): a submission that DocSpring would email would take your account over its daily email limit, so nothing was saved. Send it again after the &#x60;Retry-After&#x60; header&#39;s seconds (midnight UTC), or send the signing links yourself (&#x60;send_email: false&#x60;). &#x60;support_feedback_limit_reached&#x60; and &#x60;support_ticket_limit_reached&#x60; (429): the account has sent its 50 pieces of feedback or opened its 20 support tickets in 24 hours. Send it again after the &#x60;Retry-After&#x60; header&#39;s seconds. &#x60;support_help_limit_reached&#x60; (429): the caller has asked DocSpring&#39;s AI help its questions for 24 hours. The message says how to ask more.
    * @return code
    */
   @javax.annotation.Nonnull
@@ -282,13 +302,38 @@ public class ErrorInfo {
   }
 
 
+  public ErrorInfo supportHelpId(@javax.annotation.Nullable String supportHelpId) {
+    this.supportHelpId = supportHelpId;
+    return this;
+  }
+
+  /**
+   * With &#x60;polling_timeout&#x60;, the help request that&#39;s still waiting for its answer.
+   * @return supportHelpId
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SUPPORT_HELP_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getSupportHelpId() {
+    return supportHelpId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SUPPORT_HELP_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSupportHelpId(@javax.annotation.Nullable String supportHelpId) {
+    this.supportHelpId = supportHelpId;
+  }
+
+
   public ErrorInfo templateId(@javax.annotation.Nullable String templateId) {
     this.templateId = templateId;
     return this;
   }
 
   /**
-   * With &#x60;polling_timeout&#x60;, the template whose PDF is still being processed. With &#x60;idempotency_key_in_use&#x60;, the template the first request with the key created.
+   * With &#x60;polling_timeout&#x60;, the template whose PDF is still being processed. With &#x60;idempotency_key_in_use&#x60;, the template the first request with the key created, or whose fields it changed or whose version it published.
    * @return templateId
    */
   @javax.annotation.Nullable
@@ -381,6 +426,81 @@ public class ErrorInfo {
     this.webhookId = webhookId;
   }
 
+
+  public ErrorInfo emailActionId(@javax.annotation.Nullable String emailActionId) {
+    this.emailActionId = emailActionId;
+    return this;
+  }
+
+  /**
+   * With &#x60;idempotency_key_in_use&#x60;, the email action the first request with the key created.
+   * @return emailActionId
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_EMAIL_ACTION_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getEmailActionId() {
+    return emailActionId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_EMAIL_ACTION_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setEmailActionId(@javax.annotation.Nullable String emailActionId) {
+    this.emailActionId = emailActionId;
+  }
+
+
+  public ErrorInfo emailDomainId(@javax.annotation.Nullable String emailDomainId) {
+    this.emailDomainId = emailDomainId;
+    return this;
+  }
+
+  /**
+   * With &#x60;idempotency_key_in_use&#x60;, the email domain the first request with the key created.
+   * @return emailDomainId
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_EMAIL_DOMAIN_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getEmailDomainId() {
+    return emailDomainId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_EMAIL_DOMAIN_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setEmailDomainId(@javax.annotation.Nullable String emailDomainId) {
+    this.emailDomainId = emailDomainId;
+  }
+
+
+  public ErrorInfo jobId(@javax.annotation.Nullable String jobId) {
+    this.jobId = jobId;
+    return this;
+  }
+
+  /**
+   * With &#x60;polling_timeout&#x60;, the job that&#39;s still running. With &#x60;idempotency_key_in_use&#x60;, the job the first request with the key created.
+   * @return jobId
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_JOB_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public String getJobId() {
+    return jobId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_JOB_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setJobId(@javax.annotation.Nullable String jobId) {
+    this.jobId = jobId;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -438,16 +558,20 @@ public class ErrorInfo {
         Objects.equals(this.submissionId, errorInfo.submissionId) &&
         Objects.equals(this.submissionBatchId, errorInfo.submissionBatchId) &&
         Objects.equals(this.combinedPdfId, errorInfo.combinedPdfId) &&
+        Objects.equals(this.supportHelpId, errorInfo.supportHelpId) &&
         Objects.equals(this.templateId, errorInfo.templateId) &&
         Objects.equals(this.folderId, errorInfo.folderId) &&
         Objects.equals(this.customFileId, errorInfo.customFileId) &&
-        Objects.equals(this.webhookId, errorInfo.webhookId)&&
+        Objects.equals(this.webhookId, errorInfo.webhookId) &&
+        Objects.equals(this.emailActionId, errorInfo.emailActionId) &&
+        Objects.equals(this.emailDomainId, errorInfo.emailDomainId) &&
+        Objects.equals(this.jobId, errorInfo.jobId)&&
         Objects.equals(this.additionalProperties, errorInfo.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(code, message, details, requestId, submissionId, submissionBatchId, combinedPdfId, templateId, folderId, customFileId, webhookId, additionalProperties);
+    return Objects.hash(code, message, details, requestId, submissionId, submissionBatchId, combinedPdfId, supportHelpId, templateId, folderId, customFileId, webhookId, emailActionId, emailDomainId, jobId, additionalProperties);
   }
 
   @Override
@@ -461,10 +585,14 @@ public class ErrorInfo {
     sb.append("    submissionId: ").append(toIndentedString(submissionId)).append("\n");
     sb.append("    submissionBatchId: ").append(toIndentedString(submissionBatchId)).append("\n");
     sb.append("    combinedPdfId: ").append(toIndentedString(combinedPdfId)).append("\n");
+    sb.append("    supportHelpId: ").append(toIndentedString(supportHelpId)).append("\n");
     sb.append("    templateId: ").append(toIndentedString(templateId)).append("\n");
     sb.append("    folderId: ").append(toIndentedString(folderId)).append("\n");
     sb.append("    customFileId: ").append(toIndentedString(customFileId)).append("\n");
     sb.append("    webhookId: ").append(toIndentedString(webhookId)).append("\n");
+    sb.append("    emailActionId: ").append(toIndentedString(emailActionId)).append("\n");
+    sb.append("    emailDomainId: ").append(toIndentedString(emailDomainId)).append("\n");
+    sb.append("    jobId: ").append(toIndentedString(jobId)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();

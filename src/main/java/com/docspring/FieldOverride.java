@@ -23,6 +23,7 @@ import com.docspring.FieldDisplayType;
 import com.docspring.ImageGravity;
 import com.docspring.ImageScaleType;
 import com.docspring.NumberConditionType;
+import com.docspring.NumberPart;
 import com.docspring.ShapeType;
 import com.docspring.StringConditionType;
 import com.docspring.TextAlignment;
@@ -36,6 +37,8 @@ import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fasterxml.jackson.annotation.JsonValue;
 import java.math.BigDecimal;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import org.openapitools.jackson.nullable.JsonNullable;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -54,6 +57,8 @@ import com.docspring.JSON;
   FieldOverride.JSON_PROPERTY_TITLE,
   FieldOverride.JSON_PROPERTY_REQUIRED,
   FieldOverride.JSON_PROPERTY_OPTION_LIST,
+  FieldOverride.JSON_PROPERTY_OPTION_LABELS,
+  FieldOverride.JSON_PROPERTY_PRINT_OPTION_LABELS,
   FieldOverride.JSON_PROPERTY_COMBINED_FIELD_NAMES,
   FieldOverride.JSON_PROPERTY_COMBINED_FIELD_TYPE,
   FieldOverride.JSON_PROPERTY_COMBINED_FIELD_SEPARATOR,
@@ -63,6 +68,8 @@ import com.docspring.JSON;
   FieldOverride.JSON_PROPERTY_SIGNATURE_ALLOW_DRAW,
   FieldOverride.JSON_PROPERTY_SIGNATURE_ALLOW_TYPE,
   FieldOverride.JSON_PROPERTY_BARCODE_SYMBOLOGY,
+  FieldOverride.JSON_PROPERTY_COMB_FILL_FROM_RIGHT,
+  FieldOverride.JSON_PROPERTY_COMB_PAD_WITH_ZEROS,
   FieldOverride.JSON_PROPERTY_HIDDEN,
   FieldOverride.JSON_PROPERTY_X,
   FieldOverride.JSON_PROPERTY_Y,
@@ -109,6 +116,7 @@ import com.docspring.JSON;
   FieldOverride.JSON_PROPERTY_NUMBER_CONDITION_RANGE_EXCLUSIVE_MAX,
   FieldOverride.JSON_PROPERTY_INVERT_BOOLEAN_CONDITION,
   FieldOverride.JSON_PROPERTY_DECIMAL_PLACES,
+  FieldOverride.JSON_PROPERTY_NUMBER_PART,
   FieldOverride.JSON_PROPERTY_IMAGE_SCALE_TYPE,
   FieldOverride.JSON_PROPERTY_IMAGE_GRAVITY
 })
@@ -135,6 +143,13 @@ public class FieldOverride {
 
   public static final String JSON_PROPERTY_OPTION_LIST = "option_list";
   private JsonNullable<String> optionList = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_OPTION_LABELS = "option_labels";
+  private JsonNullable<Map<String, String>> optionLabels = JsonNullable.<Map<String, String>>undefined();
+
+  public static final String JSON_PROPERTY_PRINT_OPTION_LABELS = "print_option_labels";
+  @javax.annotation.Nullable
+  private Boolean printOptionLabels;
 
   public static final String JSON_PROPERTY_COMBINED_FIELD_NAMES = "combined_field_names";
   @javax.annotation.Nullable
@@ -170,6 +185,14 @@ public class FieldOverride {
   public static final String JSON_PROPERTY_BARCODE_SYMBOLOGY = "barcode_symbology";
   @javax.annotation.Nullable
   private BarcodeSymbology barcodeSymbology;
+
+  public static final String JSON_PROPERTY_COMB_FILL_FROM_RIGHT = "comb_fill_from_right";
+  @javax.annotation.Nullable
+  private Boolean combFillFromRight;
+
+  public static final String JSON_PROPERTY_COMB_PAD_WITH_ZEROS = "comb_pad_with_zeros";
+  @javax.annotation.Nullable
+  private Boolean combPadWithZeros;
 
   public static final String JSON_PROPERTY_HIDDEN = "hidden";
   @javax.annotation.Nullable
@@ -338,6 +361,10 @@ public class FieldOverride {
 
   public static final String JSON_PROPERTY_DECIMAL_PLACES = "decimal_places";
   private JsonNullable<Integer> decimalPlaces = JsonNullable.<Integer>undefined();
+
+  public static final String JSON_PROPERTY_NUMBER_PART = "number_part";
+  @javax.annotation.Nullable
+  private NumberPart numberPart;
 
   public static final String JSON_PROPERTY_IMAGE_SCALE_TYPE = "image_scale_type";
   @javax.annotation.Nullable
@@ -513,6 +540,76 @@ public class FieldOverride {
 
   public void setOptionList(@javax.annotation.Nullable String optionList) {
     this.optionList = JsonNullable.<String>of(optionList);
+  }
+
+
+  public FieldOverride optionLabels(@javax.annotation.Nullable Map<String, String> optionLabels) {
+    this.optionLabels = JsonNullable.<Map<String, String>>of(optionLabels);
+    return this;
+  }
+
+  public FieldOverride putOptionLabelsItem(String key, String optionLabelsItem) {
+    if (this.optionLabels == null || !this.optionLabels.isPresent() || this.optionLabels.get() == null) {
+      this.optionLabels = JsonNullable.<Map<String, String>>of(new HashMap<>());
+    }
+    try {
+      this.optionLabels.get().put(key, optionLabelsItem);
+    } catch (java.util.NoSuchElementException e) {
+      // this can never happen, as we make sure above that the value is present
+    }
+    return this;
+  }
+
+  /**
+   * The label forms show for each option, keyed by its value, such as &#x60;{\&quot;no\&quot;: \&quot;No, I don&#39;t\&quot;}&#x60;. Each key must be one of the options.
+   * @return optionLabels
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+
+  public Map<String, String> getOptionLabels() {
+        return optionLabels.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_OPTION_LABELS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<Map<String, String>> getOptionLabels_JsonNullable() {
+    return optionLabels;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_OPTION_LABELS)
+  public void setOptionLabels_JsonNullable(JsonNullable<Map<String, String>> optionLabels) {
+    this.optionLabels = optionLabels;
+  }
+
+  public void setOptionLabels(@javax.annotation.Nullable Map<String, String> optionLabels) {
+    this.optionLabels = JsonNullable.<Map<String, String>>of(optionLabels);
+  }
+
+
+  public FieldOverride printOptionLabels(@javax.annotation.Nullable Boolean printOptionLabels) {
+    this.printOptionLabels = printOptionLabels;
+    return this;
+  }
+
+  /**
+   * Print the chosen option&#39;s label instead of its value.
+   * @return printOptionLabels
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_PRINT_OPTION_LABELS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getPrintOptionLabels() {
+    return printOptionLabels;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_PRINT_OPTION_LABELS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setPrintOptionLabels(@javax.annotation.Nullable Boolean printOptionLabels) {
+    this.printOptionLabels = printOptionLabels;
   }
 
 
@@ -746,6 +843,56 @@ public class FieldOverride {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setBarcodeSymbology(@javax.annotation.Nullable BarcodeSymbology barcodeSymbology) {
     this.barcodeSymbology = barcodeSymbology;
+  }
+
+
+  public FieldOverride combFillFromRight(@javax.annotation.Nullable Boolean combFillFromRight) {
+    this.combFillFromRight = combFillFromRight;
+    return this;
+  }
+
+  /**
+   * Fill the last boxes of the field&#39;s comb fields, padding the value on the left, as amounts are written on paper forms.
+   * @return combFillFromRight
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_COMB_FILL_FROM_RIGHT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getCombFillFromRight() {
+    return combFillFromRight;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_COMB_FILL_FROM_RIGHT, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setCombFillFromRight(@javax.annotation.Nullable Boolean combFillFromRight) {
+    this.combFillFromRight = combFillFromRight;
+  }
+
+
+  public FieldOverride combPadWithZeros(@javax.annotation.Nullable Boolean combPadWithZeros) {
+    this.combPadWithZeros = combPadWithZeros;
+    return this;
+  }
+
+  /**
+   * With &#x60;comb_fill_from_right&#x60;, pad the value with zeros instead of spaces.
+   * @return combPadWithZeros
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_COMB_PAD_WITH_ZEROS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public Boolean getCombPadWithZeros() {
+    return combPadWithZeros;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_COMB_PAD_WITH_ZEROS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setCombPadWithZeros(@javax.annotation.Nullable Boolean combPadWithZeros) {
+    this.combPadWithZeros = combPadWithZeros;
   }
 
 
@@ -1461,7 +1608,7 @@ public class FieldOverride {
   }
 
   /**
-   * The character of the value that the first box starts from, for a value split over several comb fields (such as the parts of a Social Security number).
+   * How many boxes of the value&#39;s row come before this field, for a value split over several comb fields (such as the parts of a Social Security number).
    * @return combValueOffset
    */
   @javax.annotation.Nullable
@@ -2027,6 +2174,31 @@ public class FieldOverride {
   }
 
 
+  public FieldOverride numberPart(@javax.annotation.Nullable NumberPart numberPart) {
+    this.numberPart = numberPart;
+    return this;
+  }
+
+  /**
+   * Which part of a number field&#39;s number this field prints: the whole number, only the part before the decimal point, or only the decimal places.
+   * @return numberPart
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_PART, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public NumberPart getNumberPart() {
+    return numberPart;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_NUMBER_PART, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setNumberPart(@javax.annotation.Nullable NumberPart numberPart) {
+    this.numberPart = numberPart;
+  }
+
+
   public FieldOverride imageScaleType(@javax.annotation.Nullable ImageScaleType imageScaleType) {
     this.imageScaleType = imageScaleType;
     return this;
@@ -2095,6 +2267,8 @@ public class FieldOverride {
         Objects.equals(this.title, fieldOverride.title) &&
         Objects.equals(this.required, fieldOverride.required) &&
         equalsNullable(this.optionList, fieldOverride.optionList) &&
+        equalsNullable(this.optionLabels, fieldOverride.optionLabels) &&
+        Objects.equals(this.printOptionLabels, fieldOverride.printOptionLabels) &&
         Objects.equals(this.combinedFieldNames, fieldOverride.combinedFieldNames) &&
         Objects.equals(this.combinedFieldType, fieldOverride.combinedFieldType) &&
         Objects.equals(this.combinedFieldSeparator, fieldOverride.combinedFieldSeparator) &&
@@ -2104,6 +2278,8 @@ public class FieldOverride {
         Objects.equals(this.signatureAllowDraw, fieldOverride.signatureAllowDraw) &&
         Objects.equals(this.signatureAllowType, fieldOverride.signatureAllowType) &&
         Objects.equals(this.barcodeSymbology, fieldOverride.barcodeSymbology) &&
+        Objects.equals(this.combFillFromRight, fieldOverride.combFillFromRight) &&
+        Objects.equals(this.combPadWithZeros, fieldOverride.combPadWithZeros) &&
         Objects.equals(this.hidden, fieldOverride.hidden) &&
         Objects.equals(this.x, fieldOverride.x) &&
         Objects.equals(this.y, fieldOverride.y) &&
@@ -2150,6 +2326,7 @@ public class FieldOverride {
         Objects.equals(this.numberConditionRangeExclusiveMax, fieldOverride.numberConditionRangeExclusiveMax) &&
         Objects.equals(this.invertBooleanCondition, fieldOverride.invertBooleanCondition) &&
         equalsNullable(this.decimalPlaces, fieldOverride.decimalPlaces) &&
+        Objects.equals(this.numberPart, fieldOverride.numberPart) &&
         Objects.equals(this.imageScaleType, fieldOverride.imageScaleType) &&
         Objects.equals(this.imageGravity, fieldOverride.imageGravity);
   }
@@ -2160,7 +2337,7 @@ public class FieldOverride {
 
   @Override
   public int hashCode() {
-    return Objects.hash(_static, editable, hashCodeNullable(_default), title, required, hashCodeNullable(optionList), combinedFieldNames, combinedFieldType, combinedFieldSeparator, combinedFieldFormat, integer, hashCodeNullable(includeTime), signatureAllowDraw, signatureAllowType, barcodeSymbology, hidden, x, y, width, height, rotation, displayType, opacity, hashCodeNullable(dateTimeFormat), hashCodeNullable(typeface), hashCodeNullable(fontSize), characterSpacing, bold, uppercase, strikethrough, keepLeadingSpaces, overflow, multiline, hashCodeNullable(multilineLines), hashCodeNullable(maxLength), hashCodeNullable(color), hashCodeNullable(backgroundColor), alignment, vAlignment, comb, combNumberOfCells, combValueOffset, shapeType, shapeSides, shapeBorderWidth, shapeBorderColor, hashCodeNullable(shapeFillColor), checkCharacter, hashCodeNullable(checkColor), hashCodeNullable(qrcodeColor), hashCodeNullable(trueText), hashCodeNullable(falseText), hashCodeNullable(condition), stringConditionType, numberConditionType, hashCodeNullable(numberConditionRangeMin), hashCodeNullable(numberConditionRangeMax), numberConditionRangeExclusiveMin, numberConditionRangeExclusiveMax, invertBooleanCondition, hashCodeNullable(decimalPlaces), imageScaleType, imageGravity);
+    return Objects.hash(_static, editable, hashCodeNullable(_default), title, required, hashCodeNullable(optionList), hashCodeNullable(optionLabels), printOptionLabels, combinedFieldNames, combinedFieldType, combinedFieldSeparator, combinedFieldFormat, integer, hashCodeNullable(includeTime), signatureAllowDraw, signatureAllowType, barcodeSymbology, combFillFromRight, combPadWithZeros, hidden, x, y, width, height, rotation, displayType, opacity, hashCodeNullable(dateTimeFormat), hashCodeNullable(typeface), hashCodeNullable(fontSize), characterSpacing, bold, uppercase, strikethrough, keepLeadingSpaces, overflow, multiline, hashCodeNullable(multilineLines), hashCodeNullable(maxLength), hashCodeNullable(color), hashCodeNullable(backgroundColor), alignment, vAlignment, comb, combNumberOfCells, combValueOffset, shapeType, shapeSides, shapeBorderWidth, shapeBorderColor, hashCodeNullable(shapeFillColor), checkCharacter, hashCodeNullable(checkColor), hashCodeNullable(qrcodeColor), hashCodeNullable(trueText), hashCodeNullable(falseText), hashCodeNullable(condition), stringConditionType, numberConditionType, hashCodeNullable(numberConditionRangeMin), hashCodeNullable(numberConditionRangeMax), numberConditionRangeExclusiveMin, numberConditionRangeExclusiveMax, invertBooleanCondition, hashCodeNullable(decimalPlaces), numberPart, imageScaleType, imageGravity);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -2180,6 +2357,8 @@ public class FieldOverride {
     sb.append("    title: ").append(toIndentedString(title)).append("\n");
     sb.append("    required: ").append(toIndentedString(required)).append("\n");
     sb.append("    optionList: ").append(toIndentedString(optionList)).append("\n");
+    sb.append("    optionLabels: ").append(toIndentedString(optionLabels)).append("\n");
+    sb.append("    printOptionLabels: ").append(toIndentedString(printOptionLabels)).append("\n");
     sb.append("    combinedFieldNames: ").append(toIndentedString(combinedFieldNames)).append("\n");
     sb.append("    combinedFieldType: ").append(toIndentedString(combinedFieldType)).append("\n");
     sb.append("    combinedFieldSeparator: ").append(toIndentedString(combinedFieldSeparator)).append("\n");
@@ -2189,6 +2368,8 @@ public class FieldOverride {
     sb.append("    signatureAllowDraw: ").append(toIndentedString(signatureAllowDraw)).append("\n");
     sb.append("    signatureAllowType: ").append(toIndentedString(signatureAllowType)).append("\n");
     sb.append("    barcodeSymbology: ").append(toIndentedString(barcodeSymbology)).append("\n");
+    sb.append("    combFillFromRight: ").append(toIndentedString(combFillFromRight)).append("\n");
+    sb.append("    combPadWithZeros: ").append(toIndentedString(combPadWithZeros)).append("\n");
     sb.append("    hidden: ").append(toIndentedString(hidden)).append("\n");
     sb.append("    x: ").append(toIndentedString(x)).append("\n");
     sb.append("    y: ").append(toIndentedString(y)).append("\n");
@@ -2235,6 +2416,7 @@ public class FieldOverride {
     sb.append("    numberConditionRangeExclusiveMax: ").append(toIndentedString(numberConditionRangeExclusiveMax)).append("\n");
     sb.append("    invertBooleanCondition: ").append(toIndentedString(invertBooleanCondition)).append("\n");
     sb.append("    decimalPlaces: ").append(toIndentedString(decimalPlaces)).append("\n");
+    sb.append("    numberPart: ").append(toIndentedString(numberPart)).append("\n");
     sb.append("    imageScaleType: ").append(toIndentedString(imageScaleType)).append("\n");
     sb.append("    imageGravity: ").append(toIndentedString(imageGravity)).append("\n");
     sb.append("}");

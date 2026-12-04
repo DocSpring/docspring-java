@@ -119,7 +119,7 @@ public class HtmlEngineOptionsInput {
   }
 
   /**
-   * The page width for the &#x60;Custom&#x60; format, with a unit (&#x60;8.5in&#x60;, &#x60;210mm&#x60;).
+   * The page width for the &#x60;Custom&#x60; format, with a unit (&#x60;8.5in&#x60;, &#x60;210mm&#x60;), from 0.05in to 200in.
    * @return width
    */
   @javax.annotation.Nullable
@@ -144,7 +144,7 @@ public class HtmlEngineOptionsInput {
   }
 
   /**
-   * The page height for the &#x60;Custom&#x60; format, with a unit.
+   * The page height for the &#x60;Custom&#x60; format, with a unit, from 0.05in to 200in.
    * @return height
    */
   @javax.annotation.Nullable
@@ -219,7 +219,7 @@ public class HtmlEngineOptionsInput {
   }
 
   /**
-   * Print background colors and images.
+   * Print the background the template&#39;s CSS gives the whole page (on &#x60;html&#x60; or &#x60;body&#x60;), inside the page margins. Other elements&#39; backgrounds always print.
    * @return printBackground
    */
   @javax.annotation.Nullable
@@ -244,7 +244,7 @@ public class HtmlEngineOptionsInput {
   }
 
   /**
-   * The top margin, with a unit, such as &#x60;1in&#x60; or &#x60;20mm&#x60;.
+   * The top margin, with a unit, such as &#x60;1in&#x60; or &#x60;20mm&#x60;. The top and bottom margins together must be less than the page&#39;s height.
    * @return marginTop
    */
   @javax.annotation.Nullable
@@ -294,7 +294,7 @@ public class HtmlEngineOptionsInput {
   }
 
   /**
-   * The left margin, with a unit.
+   * The left margin, with a unit. The left and right margins together must be less than the page&#39;s width.
    * @return marginLeft
    */
   @javax.annotation.Nullable

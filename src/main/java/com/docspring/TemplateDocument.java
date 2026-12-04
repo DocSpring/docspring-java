@@ -267,7 +267,7 @@ public class TemplateDocument {
   }
 
   /**
-   * Each page&#39;s width and height in PDF points. Null until the PDF has been processed.
+   * The width and height in PDF points of each page of the PDF, in the PDF&#39;s own order: with a &#x60;page_list&#x60;, page 1 of the generated PDFs is the page &#x60;page_list.pages[0]&#x60; names. Null until the PDF has been processed.
    * @return pageDimensions
    */
   @javax.annotation.Nullable

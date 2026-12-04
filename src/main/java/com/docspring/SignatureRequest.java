@@ -308,7 +308,7 @@ public class SignatureRequest {
   }
 
   /**
-   * The fields this person fills in. Null for a signature request created with API v1 without a field list: it asks for every field the submission&#39;s data doesn&#39;t have.
+   * The fields this person fills in or signs: the ones the template gives their role that data didn&#39;t fill in, and the ones their signature request listed. A submission&#39;s only signature request without a list also has every field without a role that data didn&#39;t fill in. Null for a signature request created with API v1 without a field list, on a PDF template without roles: it asks for every field the submission&#39;s data doesn&#39;t have.
    * @return fields
    */
   @javax.annotation.Nullable
@@ -366,7 +366,7 @@ public class SignatureRequest {
   }
 
   /**
-   * Which of the template&#39;s signers the person is. Until templates have roles of their own, a template&#39;s signers are &#x60;Signer 1&#x60;, &#x60;Signer 2&#x60; and so on, up to &#x60;Signer 100&#x60;: &#x60;Signer 1&#x60; is the one whose details the template&#39;s &#x60;@@signature_requests/0&#x60; fields print.
+   * Which of the template&#39;s signers the person is: their role&#39;s key (&#x60;tenant&#x60;) when the template has roles, otherwise &#x60;Signer 1&#x60;, &#x60;Signer 2&#x60; and so on, up to &#x60;Signer 100&#x60;. &#x60;Signer 1&#x60;, or the template&#39;s first role, is the one whose details the template&#39;s &#x60;@@signature_requests/0&#x60; fields print, and a role&#39;s details are in its &#x60;@@signature_requests/&lt;key&gt;&#x60; fields too (&#x60;@@signature_requests/tenant/completed_at&#x60;).
    * @return role
    */
   @javax.annotation.Nonnull
@@ -391,7 +391,7 @@ public class SignatureRequest {
   }
 
   /**
-   * The signer&#39;s position, from 0: &#x60;Signer 1&#x60; is 0. The template&#39;s &#x60;@@signature_requests/&lt;sort_order&gt;&#x60; fields print this signature request&#39;s details.
+   * The signer&#39;s position, from 0: &#x60;Signer 1&#x60; is 0, as is the template&#39;s first role. The template&#39;s &#x60;@@signature_requests/&lt;sort_order&gt;&#x60; fields, and its role&#39;s &#x60;@@signature_requests/&lt;key&gt;&#x60; fields, print this signature request&#39;s details.
    * @return sortOrder
    */
   @javax.annotation.Nonnull

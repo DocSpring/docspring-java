@@ -38,6 +38,7 @@ import com.docspring.JSON;
 @JsonPropertyOrder({
   SubmissionFiles.JSON_PROPERTY_PDF,
   SubmissionFiles.JSON_PROPERTY_AUDIT_TRAIL,
+  SubmissionFiles.JSON_PROPERTY_SIGNING_MANIFEST,
   SubmissionFiles.JSON_PROPERTY_PREVIEW,
   SubmissionFiles.JSON_PROPERTY_DOCX,
   SubmissionFiles.JSON_PROPERTY_ODT,
@@ -52,6 +53,10 @@ public class SubmissionFiles {
   public static final String JSON_PROPERTY_AUDIT_TRAIL = "audit_trail";
   @javax.annotation.Nullable
   private GeneratedFile auditTrail;
+
+  public static final String JSON_PROPERTY_SIGNING_MANIFEST = "signing_manifest";
+  @javax.annotation.Nullable
+  private GeneratedFile signingManifest;
 
   public static final String JSON_PROPERTY_PREVIEW = "preview";
   @javax.annotation.Nullable
@@ -119,6 +124,31 @@ public class SubmissionFiles {
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
   public void setAuditTrail(@javax.annotation.Nullable GeneratedFile auditTrail) {
     this.auditTrail = auditTrail;
+  }
+
+
+  public SubmissionFiles signingManifest(@javax.annotation.Nullable GeneratedFile signingManifest) {
+    this.signingManifest = signingManifest;
+    return this;
+  }
+
+  /**
+   * The audit data behind the audit trail of a submission with signature requests, as JSON: the hashes of the document and the audit trail, and each signing event with the salt and hash that DocSpring&#39;s signing record holds for it. It has who signed, like the audit trail, and goes when the submission expires, so keep it with the PDF and the audit trail.
+   * @return signingManifest
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SIGNING_MANIFEST, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public GeneratedFile getSigningManifest() {
+    return signingManifest;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SIGNING_MANIFEST, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setSigningManifest(@javax.annotation.Nullable GeneratedFile signingManifest) {
+    this.signingManifest = signingManifest;
   }
 
 
@@ -273,6 +303,7 @@ public class SubmissionFiles {
     SubmissionFiles submissionFiles = (SubmissionFiles) o;
     return Objects.equals(this.pdf, submissionFiles.pdf) &&
         Objects.equals(this.auditTrail, submissionFiles.auditTrail) &&
+        Objects.equals(this.signingManifest, submissionFiles.signingManifest) &&
         Objects.equals(this.preview, submissionFiles.preview) &&
         Objects.equals(this.docx, submissionFiles.docx) &&
         Objects.equals(this.odt, submissionFiles.odt) &&
@@ -282,7 +313,7 @@ public class SubmissionFiles {
 
   @Override
   public int hashCode() {
-    return Objects.hash(pdf, auditTrail, preview, docx, odt, png, additionalProperties);
+    return Objects.hash(pdf, auditTrail, signingManifest, preview, docx, odt, png, additionalProperties);
   }
 
   @Override
@@ -291,6 +322,7 @@ public class SubmissionFiles {
     sb.append("class SubmissionFiles {\n");
     sb.append("    pdf: ").append(toIndentedString(pdf)).append("\n");
     sb.append("    auditTrail: ").append(toIndentedString(auditTrail)).append("\n");
+    sb.append("    signingManifest: ").append(toIndentedString(signingManifest)).append("\n");
     sb.append("    preview: ").append(toIndentedString(preview)).append("\n");
     sb.append("    docx: ").append(toIndentedString(docx)).append("\n");
     sb.append("    odt: ").append(toIndentedString(odt)).append("\n");

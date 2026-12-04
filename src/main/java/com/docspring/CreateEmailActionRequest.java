@@ -509,7 +509,7 @@ public class CreateEmailActionRequest {
   }
 
   /**
-   * &#x60;attachment&#x60; attaches the files, or sends a download link when together they&#39;re larger than &#x60;max_attachment_mb&#x60;. &#x60;link&#x60; sends a download link, which works for 7 days. Accounts with a BAA start with &#x60;link&#x60;.
+   * &#x60;attachment&#x60; attaches the files, or sends a download link when together they&#39;re larger than &#x60;max_attachment_mb&#x60;. &#x60;link&#x60; sends a download link, which works for 7 days, or until the submission expires if that&#39;s sooner. Accounts with a BAA start with &#x60;link&#x60;.
    * @return delivery
    */
   @javax.annotation.Nullable

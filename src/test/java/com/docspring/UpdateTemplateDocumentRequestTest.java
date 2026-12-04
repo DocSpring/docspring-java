@@ -78,4 +78,12 @@ public class UpdateTemplateDocumentRequestTest {
         // TODO: test reimportFields
     }
 
+    /**
+     * Test the property 'syncFields'
+     */
+    @Test
+    public void syncFieldsTest() {
+        // TODO: test syncFields
+    }
+
 }

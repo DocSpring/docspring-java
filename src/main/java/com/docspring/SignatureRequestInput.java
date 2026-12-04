@@ -69,7 +69,7 @@ public class SignatureRequestInput {
   private JsonNullable<String> email = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_FIELDS = "fields";
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Set<String> fields;
 
   public static final String JSON_PROPERTY_METADATA = "metadata";
@@ -191,7 +191,7 @@ public class SignatureRequestInput {
   }
 
 
-  public SignatureRequestInput fields(@javax.annotation.Nonnull Set<String> fields) {
+  public SignatureRequestInput fields(@javax.annotation.Nullable Set<String> fields) {
     this.fields = fields;
     return this;
   }
@@ -205,12 +205,12 @@ public class SignatureRequestInput {
   }
 
   /**
-   * The fields this person fills in. Each field can only be in one signature request, and a field that &#x60;data&#x60; fills in needs &#x60;prefilled_values_editable&#x60;.
+   * The fields this person fills in or signs, besides the ones the template gives their role. A submission&#39;s only signature request can leave it out: the person gets every field without a role that &#x60;data&#x60; doesn&#39;t fill in. With two or more signature requests, every required field that &#x60;data&#x60; doesn&#39;t fill in needs a signer, from its role in the template or from a signature request&#39;s &#x60;fields&#x60; (an optional one that nobody is given stays empty). Each field can only be in one signature request, can&#39;t be another role&#39;s or the sender&#39;s, and needs &#x60;prefilled_values_editable&#x60; when &#x60;data&#x60; fills it in. A field that the Liquid of an HTML template, a Word template or a page design uses outside its form fields (&#x60;{{ name }}&#x60;) can only be filled in by the signer who signs first (the only signer, or the only one in the first &#x60;signing_step&#x60;): their signing page asks them for it before the document is made.
    * @return fields
    */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
 
   public Set<String> getFields() {
     return fields;
@@ -218,9 +218,9 @@ public class SignatureRequestInput {
 
 
   @JsonDeserialize(as = LinkedHashSet.class)
-  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setFields(@javax.annotation.Nonnull Set<String> fields) {
+  @JsonProperty(value = JSON_PROPERTY_FIELDS, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  public void setFields(@javax.annotation.Nullable Set<String> fields) {
     this.fields = fields;
   }
 
@@ -264,7 +264,7 @@ public class SignatureRequestInput {
   }
 
   /**
-   * Which of the template&#39;s signers the person is: &#x60;Signer 1&#x60;, &#x60;Signer 2&#x60; and so on, up to &#x60;Signer 100&#x60;, until templates have roles of their own. Either every signature request has a &#x60;role&#x60; or none does, and each role can only have one.
+   * Which of the template&#39;s signers the person is: one of its roles, by key (&#x60;tenant&#x60;), or by place (&#x60;Signer 1&#x60; is the first role). A template without roles has &#x60;Signer 1&#x60;, &#x60;Signer 2&#x60; and so on, up to &#x60;Signer 100&#x60;. Either every signature request has a &#x60;role&#x60; or none does, and each role can only have one. Without any &#x60;role&#x60;, the first signature request is the template&#39;s first signer, the second its second, and so on. When the template gives its roles names of their own (&#x60;Tenant&#x60;, not &#x60;Signer 1&#x60;), two or more signature requests each need a &#x60;role&#x60;.
    * @return role
    */
   @javax.annotation.Nullable
@@ -562,7 +562,7 @@ public class SignatureRequestInput {
   }
 
   /**
-   * Let the person change the values that &#x60;data&#x60; already has for fields in &#x60;fields&#x60;. Without it, those fields are a 422.
+   * Let the person change the values that &#x60;data&#x60; already has for their fields. Without it, a field in &#x60;fields&#x60; that &#x60;data&#x60; fills in is a 422, and a field of their role that &#x60;data&#x60; fills in is the sender&#39;s.
    * @return prefilledValuesEditable
    */
   @javax.annotation.Nullable
