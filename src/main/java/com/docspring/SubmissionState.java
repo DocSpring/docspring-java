@@ -70,6 +70,9 @@ public final class SubmissionState {
   public static final SubmissionState DECLINED = known("declined");
 
 
+  public static final SubmissionState CANCELLED = known("cancelled");
+
+
   private final String value;
 
   private SubmissionState(String value) {

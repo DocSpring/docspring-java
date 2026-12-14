@@ -82,6 +82,9 @@ public final class WebhookEventType {
   public static final WebhookEventType SUBMISSION_EXPIRED = known("submission.expired");
 
 
+  public static final WebhookEventType SUBMISSION_CANCELLED = known("submission.cancelled");
+
+
   public static final WebhookEventType SIGNATURE_REQUEST_UPDATED = known("signature_request.updated");
 
 

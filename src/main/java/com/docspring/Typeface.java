@@ -79,7 +79,7 @@ public final class Typeface {
   public static final Typeface DANCING_SCRIPT = known("Dancing Script");
 
 
-  public static final Typeface LOVTONY_SCRIPT = known("Lovtony Script");
+  public static final Typeface MRS_SAINT_DELAFIELD = known("Mrs Saint Delafield");
 
 
   private final String value;

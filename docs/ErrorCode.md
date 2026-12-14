@@ -41,6 +41,8 @@
 
 * `DAILY_EMAIL_LIMIT_REACHED` (value: `"daily_email_limit_reached"`)
 
+* `SENT_RECENTLY` (value: `"sent_recently"`)
+
 * `SUPPORT_FEEDBACK_LIMIT_REACHED` (value: `"support_feedback_limit_reached"`)
 
 * `SUPPORT_HELP_LIMIT_REACHED` (value: `"support_help_limit_reached"`)

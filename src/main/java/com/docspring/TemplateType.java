@@ -43,6 +43,9 @@ public final class TemplateType {
   public static final TemplateType PAGE_DESIGNER = known("page_designer");
 
 
+  public static final TemplateType XFA_FORM = known("xfa_form");
+
+
   private final String value;
 
   private TemplateType(String value) {

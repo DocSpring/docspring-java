@@ -13,7 +13,7 @@ pull requests are welcome.
 Outside Java code, the [DocSpring CLI](https://docspring.com/docs/cli/) calls the same API from a terminal or a
 shell script, and the [MCP server](https://docspring.com/docs/mcp/) connects AI assistants to your account.
 
-Version 4.5.0. Requires Java 8 or later.
+Version 4.6.0. Requires Java 8 or later.
 
 ## Install and configure
 
@@ -23,14 +23,14 @@ Version 4.5.0. Requires Java 8 or later.
 <dependency>
   <groupId>com.docspring</groupId>
   <artifactId>DocSpring</artifactId>
-  <version>4.5.0</version>
+  <version>4.6.0</version>
 </dependency>
 ```
 
 **Gradle**: add to your `build.gradle`:
 
 ```groovy
-implementation 'com.docspring:DocSpring:4.5.0'
+implementation 'com.docspring:DocSpring:4.6.0'
 ```
 
 Configure authentication via environment variables:
@@ -66,7 +66,7 @@ Pass a host or region too. A `null` host or region falls back to its environment
 com.docspring.Client api = new com.docspring.Client("API_TOKEN_ID", "API_TOKEN_SECRET", null, "EU");
 ```
 
-## Generate a PDF
+## Create a submission
 
 Fill a template with data (use your template's ID in place of `tpl_1234567890abcdef01`):
 
@@ -116,9 +116,11 @@ Java code for every method.
 | [`addPageNumbers`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#addpagenumbers) | Add page numbers |
 | [`addTemplateFields`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#addtemplatefields) | Add fields to a template |
 | [`askSupportHelp`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#asksupporthelp) | Ask for help |
+| [`cancelSubmission`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#cancelsubmission) | Cancel a submission's signature requests |
 | [`compressPdf`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#compresspdf) | Compress a PDF |
 | [`copyTemplate`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#copytemplate) | Copy a template |
 | [`createAccountEmailAction`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createaccountemailaction) | Create an account email action |
+| [`createAccountSlackNotification`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createaccountslacknotification) | Create an account Slack notification |
 | [`createCombinedPdf`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createcombinedpdf) | Combine PDFs |
 | [`createCustomFileFromUpload`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createcustomfilefromupload) | Create a custom file from an upload |
 | [`createEmailAction`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createemailaction) | Create an email action |
@@ -126,19 +128,23 @@ Java code for every method.
 | [`createFolder`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createfolder) | Create a folder |
 | [`createSignatureRequestEvent`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createsignaturerequestevent) | Record a signature request event |
 | [`createSignatureRequestToken`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createsignaturerequesttoken) | Create a signature request token |
-| [`createSubmission`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createsubmission) | Generate a PDF |
-| [`createSubmissionBatch`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createsubmissionbatch) | Generate PDFs in a batch |
+| [`createSlackNotification`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createslacknotification) | Create a Slack notification |
+| [`createSubmission`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createsubmission) | Create a submission |
+| [`createSubmissionBatch`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createsubmissionbatch) | Create a submission batch |
 | [`createTemplate`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createtemplate) | Create a template |
 | [`createTemplatePreview`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createtemplatepreview) | Preview a template with data |
 | [`createWebhook`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#createwebhook) | Create a webhook |
 | [`decryptPdf`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#decryptpdf) | Decrypt a PDF |
 | [`deleteAccountEmailAction`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#deleteaccountemailaction) | Delete an account email action |
+| [`deleteAccountSlackNotification`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#deleteaccountslacknotification) | Delete an account Slack notification |
 | [`deleteCustomFile`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#deletecustomfile) | Delete a custom file |
 | [`deleteEmailAction`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#deleteemailaction) | Delete an email action |
 | [`deleteEmailActionCustomization`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#deleteemailactioncustomization) | Reset an account email action's customization |
 | [`deleteEmailDomain`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#deleteemaildomain) | Remove an email domain |
 | [`deleteFolder`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#deletefolder) | Delete a folder |
 | [`deleteJob`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#deletejob) | Delete a job |
+| [`deleteSlackNotification`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#deleteslacknotification) | Delete a Slack notification |
+| [`deleteSlackNotificationCustomization`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#deleteslacknotificationcustomization) | Reset an account Slack notification's customization |
 | [`deleteTemplate`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#deletetemplate) | Delete a template |
 | [`deleteWebhook`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#deletewebhook) | Delete a webhook |
 | [`encryptPdf`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#encryptpdf) | Encrypt a PDF |
@@ -149,6 +155,7 @@ Java code for every method.
 | [`generateSubmissionFiles`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#generatesubmissionfiles) | Generate more files |
 | [`generateSubmissionPreview`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#generatesubmissionpreview) | Generate a preview PDF |
 | [`getAccountEmailAction`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#getaccountemailaction) | Get an account email action |
+| [`getAccountSlackNotification`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#getaccountslacknotification) | Get an account Slack notification |
 | [`getCombinedPdf`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#getcombinedpdf) | Get a combined PDF |
 | [`getCustomFile`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#getcustomfile) | Get a custom file |
 | [`getEmailAction`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#getemailaction) | Get an email action |
@@ -157,6 +164,7 @@ Java code for every method.
 | [`getJob`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#getjob) | Get a job |
 | [`getPresignUrl`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#getpresignurl) | Get a presigned URL to upload a file |
 | [`getSignatureRequest`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#getsignaturerequest) | Get a signature request |
+| [`getSlackNotification`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#getslacknotification) | Get a Slack notification |
 | [`getSubmission`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#getsubmission) | Get a submission |
 | [`getSubmissionBatch`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#getsubmissionbatch) | Get a batch |
 | [`getSupportHelp`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#getsupporthelp) | Get a help request |
@@ -171,12 +179,14 @@ Java code for every method.
 | [`htmlToPdf`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#htmltopdf) | Convert HTML to a PDF |
 | [`imagesToPdf`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#imagestopdf) | Convert images to a PDF |
 | [`listAccountEmailActions`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#listaccountemailactions) | List account email actions |
+| [`listAccountSlackNotifications`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#listaccountslacknotifications) | List account Slack notifications |
 | [`listCombinedPdfs`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#listcombinedpdfs) | List combined PDFs |
 | [`listCustomFiles`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#listcustomfiles) | List custom files |
 | [`listEmailActions`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#listemailactions) | List email actions |
 | [`listEmailDomains`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#listemaildomains) | List email domains |
 | [`listFolders`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#listfolders) | List folders |
 | [`listJobs`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#listjobs) | List jobs |
+| [`listSlackNotifications`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#listslacknotifications) | List Slack notifications |
 | [`listSubmissions`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#listsubmissions) | List submissions |
 | [`listSupportTickets`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#listsupporttickets) | List support tickets |
 | [`listTemplateFields`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#listtemplatefields) | List a template's fields |
@@ -197,14 +207,20 @@ Java code for every method.
 | [`restoreTemplateVersion`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#restoretemplateversion) | Restore a template version |
 | [`rotatePages`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#rotatepages) | Rotate pages |
 | [`sendAccountEmailActionTestEmail`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#sendaccountemailactiontestemail) | Send a test email for an account email action |
+| [`sendAccountSlackNotificationTestMessage`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#sendaccountslacknotificationtestmessage) | Send a test message for an account Slack notification |
 | [`sendEmailActionTestEmail`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#sendemailactiontestemail) | Send a test email |
+| [`sendSignatureRequest`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#sendsignaturerequest) | Send a signature request |
+| [`sendSlackNotificationTestMessage`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#sendslacknotificationtestmessage) | Send a test Slack message |
 | [`sendSupportFeedback`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#sendsupportfeedback) | Send feedback |
 | [`splitPdf`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#splitpdf) | Split a PDF |
 | [`testAuthentication`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#testauthentication) | Test authentication |
 | [`updateAccountEmailAction`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#updateaccountemailaction) | Update an account email action |
+| [`updateAccountSlackNotification`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#updateaccountslacknotification) | Update an account Slack notification |
 | [`updateEmailAction`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#updateemailaction) | Update an email action |
 | [`updateEmailActionCustomization`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#updateemailactioncustomization) | Customize an account email action for a template |
 | [`updateSignatureRequest`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#updatesignaturerequest) | Update a signature request |
+| [`updateSlackNotification`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#updateslacknotification) | Update a Slack notification |
+| [`updateSlackNotificationCustomization`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#updateslacknotificationcustomization) | Customize an account Slack notification for a template |
 | [`updateTemplate`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#updatetemplate) | Update a template |
 | [`updateTemplateDocument`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#updatetemplatedocument) | Replace a template's document |
 | [`updateTemplateFields`](https://github.com/DocSpring/docspring-java/blob/main/docs/Client.md#updatetemplatefields) | Update a template's fields |

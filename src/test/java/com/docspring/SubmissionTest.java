@@ -260,4 +260,20 @@ public class SubmissionTest {
         // TODO: test previewGeneratedAt
     }
 
+    /**
+     * Test the property 'cancelledAt'
+     */
+    @Test
+    public void cancelledAtTest() {
+        // TODO: test cancelledAt
+    }
+
+    /**
+     * Test the property 'cancellationReason'
+     */
+    @Test
+    public void cancellationReasonTest() {
+        // TODO: test cancellationReason
+    }
+
 }

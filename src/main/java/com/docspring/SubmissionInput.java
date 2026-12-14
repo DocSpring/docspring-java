@@ -134,7 +134,7 @@ public class SubmissionInput {
   }
 
   /**
-   * &#x60;true&#x60; keeps the PDF&#39;s text and check fields fillable, and &#x60;false&#x60; flattens every field. Left out, the template decides: its &#x60;editable_submissions&#x60; setting, or each field&#39;s own Editable option. A response shows the template&#39;s setting when the request left this out. Can&#39;t be &#x60;true&#x60; with &#x60;signature_requests&#x60;.
+   * &#x60;true&#x60; keeps the PDF&#39;s text and check fields fillable and leaves an empty signature field where a signature or initials field has no signature, and &#x60;false&#x60; flattens every field. Left out, the template decides: its &#x60;editable_submissions&#x60; setting, or each field&#39;s own Editable option. A response shows the template&#39;s setting when the request left this out. Can&#39;t be &#x60;true&#x60; with &#x60;signature_requests&#x60;.
    * @return editable
    */
   @javax.annotation.Nullable

@@ -427,7 +427,7 @@ public class Field {
   private Integer shapeBorderWidth;
 
   public static final String JSON_PROPERTY_SHAPE_BORDER_COLOR = "shape_border_color";
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String shapeBorderColor;
 
   public static final String JSON_PROPERTY_SHAPE_BORDER_COLOR_FIELD_NAME = "shape_border_color_field_name";
@@ -705,7 +705,7 @@ public class Field {
   }
 
   /**
-   * Text and check display only: prints the field as a fillable PDF form field instead of flat content (a text field with an &#x60;option_list&#x60; becomes a dropdown). A submission&#39;s &#x60;editable&#x60; option, when set, overrides this for every field. Shared by every field with the same &#x60;name&#x60;.
+   * Text and check display, and signature and initials fields: prints the field as a fillable PDF form field instead of flat content (a text field with an &#x60;option_list&#x60; becomes a dropdown, and a signature or initials field without a signature becomes an empty signature field). A submission&#39;s &#x60;editable&#x60; option, when set, overrides this for every field. Shared by every field with the same &#x60;name&#x60;.
    * @return editable
    */
   @javax.annotation.Nonnull
@@ -1588,7 +1588,7 @@ public class Field {
   }
 
   /**
-   * Text display only: the font, one of &#x60;Helvetica&#x60;, &#x60;Arial&#x60;, &#x60;Calibri&#x60;, &#x60;Open Sans&#x60;, &#x60;Roboto&#x60;, &#x60;Lato&#x60;, &#x60;Poppins&#x60;, &#x60;Public Sans&#x60;, &#x60;Questrial&#x60;, &#x60;Times New Roman&#x60;, &#x60;Dancing Script&#x60;, &#x60;Lovtony Script&#x60;, or the monospace &#x60;Courier&#x60;, &#x60;Inconsolata&#x60;, &#x60;Menlo&#x60;, &#x60;Roboto Mono&#x60; and &#x60;Ubuntu Mono&#x60;. Empty uses the template&#39;s default typeface.
+   * Text display only: the font, one of &#x60;Helvetica&#x60;, &#x60;Arial&#x60;, &#x60;Calibri&#x60;, &#x60;Open Sans&#x60;, &#x60;Roboto&#x60;, &#x60;Lato&#x60;, &#x60;Poppins&#x60;, &#x60;Public Sans&#x60;, &#x60;Questrial&#x60;, &#x60;Times New Roman&#x60;, &#x60;Dancing Script&#x60;, &#x60;Mrs Saint Delafield&#x60;, or the monospace &#x60;Courier&#x60;, &#x60;Inconsolata&#x60;, &#x60;Menlo&#x60;, &#x60;Roboto Mono&#x60; and &#x60;Ubuntu Mono&#x60;. Empty uses the template&#39;s default typeface.
    * @return typeface
    */
   @javax.annotation.Nullable
@@ -2257,17 +2257,17 @@ public class Field {
   }
 
 
-  public Field shapeBorderColor(@javax.annotation.Nonnull String shapeBorderColor) {
+  public Field shapeBorderColor(@javax.annotation.Nullable String shapeBorderColor) {
     this.shapeBorderColor = shapeBorderColor;
     return this;
   }
 
   /**
-   * Shape display only: the shape&#39;s border color, as a hex code. Null draws no border.
+   * Shape display only: the shape&#39;s border color, as a hex code. Null: a shape with a fill color has no border.
    * @return shapeBorderColor
    */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_SHAPE_BORDER_COLOR, required = true)
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SHAPE_BORDER_COLOR, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
 
   public String getShapeBorderColor() {
@@ -2275,9 +2275,9 @@ public class Field {
   }
 
 
-  @JsonProperty(value = JSON_PROPERTY_SHAPE_BORDER_COLOR, required = true)
+  @JsonProperty(value = JSON_PROPERTY_SHAPE_BORDER_COLOR, required = false)
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setShapeBorderColor(@javax.annotation.Nonnull String shapeBorderColor) {
+  public void setShapeBorderColor(@javax.annotation.Nullable String shapeBorderColor) {
     this.shapeBorderColor = shapeBorderColor;
   }
 

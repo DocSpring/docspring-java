@@ -402,8 +402,7 @@ public class FieldInput {
   private Integer shapeBorderWidth;
 
   public static final String JSON_PROPERTY_SHAPE_BORDER_COLOR = "shape_border_color";
-  @javax.annotation.Nullable
-  private String shapeBorderColor;
+  private JsonNullable<String> shapeBorderColor = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_SHAPE_BORDER_COLOR_FIELD_NAME = "shape_border_color_field_name";
   private JsonNullable<String> shapeBorderColorFieldName = JsonNullable.<String>undefined();
@@ -627,7 +626,7 @@ public class FieldInput {
   }
 
   /**
-   * Text and check display only: prints the field as a fillable PDF form field instead of flat content (a text field with an &#x60;option_list&#x60; becomes a dropdown). A submission&#39;s &#x60;editable&#x60; option, when set, overrides this for every field. Shared by every field with the same &#x60;name&#x60;.
+   * Text and check display, and signature and initials fields: prints the field as a fillable PDF form field instead of flat content (a text field with an &#x60;option_list&#x60; becomes a dropdown, and a signature or initials field without a signature becomes an empty signature field). A submission&#39;s &#x60;editable&#x60; option, when set, overrides this for every field. Shared by every field with the same &#x60;name&#x60;.
    * @return editable
    */
   @javax.annotation.Nullable
@@ -1570,7 +1569,7 @@ public class FieldInput {
   }
 
   /**
-   * Text display only: the font, one of &#x60;Helvetica&#x60;, &#x60;Arial&#x60;, &#x60;Calibri&#x60;, &#x60;Open Sans&#x60;, &#x60;Roboto&#x60;, &#x60;Lato&#x60;, &#x60;Poppins&#x60;, &#x60;Public Sans&#x60;, &#x60;Questrial&#x60;, &#x60;Times New Roman&#x60;, &#x60;Dancing Script&#x60;, &#x60;Lovtony Script&#x60;, or the monospace &#x60;Courier&#x60;, &#x60;Inconsolata&#x60;, &#x60;Menlo&#x60;, &#x60;Roboto Mono&#x60; and &#x60;Ubuntu Mono&#x60;. Empty uses the template&#39;s default typeface.
+   * Text display only: the font, one of &#x60;Helvetica&#x60;, &#x60;Arial&#x60;, &#x60;Calibri&#x60;, &#x60;Open Sans&#x60;, &#x60;Roboto&#x60;, &#x60;Lato&#x60;, &#x60;Poppins&#x60;, &#x60;Public Sans&#x60;, &#x60;Questrial&#x60;, &#x60;Times New Roman&#x60;, &#x60;Dancing Script&#x60;, &#x60;Mrs Saint Delafield&#x60;, or the monospace &#x60;Courier&#x60;, &#x60;Inconsolata&#x60;, &#x60;Menlo&#x60;, &#x60;Roboto Mono&#x60; and &#x60;Ubuntu Mono&#x60;. Empty uses the template&#39;s default typeface.
    * @return typeface
    */
   @javax.annotation.Nullable
@@ -2304,27 +2303,35 @@ public class FieldInput {
 
 
   public FieldInput shapeBorderColor(@javax.annotation.Nullable String shapeBorderColor) {
-    this.shapeBorderColor = shapeBorderColor;
+    this.shapeBorderColor = JsonNullable.<String>of(shapeBorderColor);
     return this;
   }
 
   /**
-   * Shape display only: the shape&#39;s border color, as a hex code. Null draws no border.
+   * Shape display only: the shape&#39;s border color, as a hex code. Null: a shape with a fill color has no border.
    * @return shapeBorderColor
    */
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_SHAPE_BORDER_COLOR, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonIgnore
 
   public String getShapeBorderColor() {
-    return shapeBorderColor;
+        return shapeBorderColor.orElse(null);
   }
-
 
   @JsonProperty(value = JSON_PROPERTY_SHAPE_BORDER_COLOR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setShapeBorderColor(@javax.annotation.Nullable String shapeBorderColor) {
+
+  public JsonNullable<String> getShapeBorderColor_JsonNullable() {
+    return shapeBorderColor;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_SHAPE_BORDER_COLOR)
+  public void setShapeBorderColor_JsonNullable(JsonNullable<String> shapeBorderColor) {
     this.shapeBorderColor = shapeBorderColor;
+  }
+
+  public void setShapeBorderColor(@javax.annotation.Nullable String shapeBorderColor) {
+    this.shapeBorderColor = JsonNullable.<String>of(shapeBorderColor);
   }
 
 
@@ -3276,7 +3283,7 @@ public class FieldInput {
         Objects.equals(this.shapeType, fieldInput.shapeType) &&
         Objects.equals(this.shapeSides, fieldInput.shapeSides) &&
         Objects.equals(this.shapeBorderWidth, fieldInput.shapeBorderWidth) &&
-        Objects.equals(this.shapeBorderColor, fieldInput.shapeBorderColor) &&
+        equalsNullable(this.shapeBorderColor, fieldInput.shapeBorderColor) &&
         equalsNullable(this.shapeBorderColorFieldName, fieldInput.shapeBorderColorFieldName) &&
         Objects.equals(this.shapeBorderColorFieldRequired, fieldInput.shapeBorderColorFieldRequired) &&
         equalsNullable(this.shapeFillColor, fieldInput.shapeFillColor) &&
@@ -3315,7 +3322,7 @@ public class FieldInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(name), page, type, _static, editable, hashCodeNullable(_default), title, description, placeholder, metadata, required, hashCodeNullable(optionList), hashCodeNullable(optionLabels), printOptionLabels, combinedFieldNames, combinedFieldType, combinedFieldSeparator, combinedFieldFormat, integer, hashCodeNullable(minimum), hashCodeNullable(maximum), exclusiveMinimum, exclusiveMaximum, hashCodeNullable(includeTime), signatureAllowDraw, signatureAllowType, barcodeSymbology, combFillFromRight, combPadWithZeros, printDigitsOnly, hidden, x, y, width, height, rotation, displayType, opacity, hashCodeNullable(dateTimeFormat), hashCodeNullable(typeface), hashCodeNullable(fontSize), characterSpacing, bold, uppercase, strikethrough, keepLeadingSpaces, overflow, multiline, hashCodeNullable(multilineLines), minLength, hashCodeNullable(maxLength), autoCalculateMaxLength, hashCodeNullable(color), hashCodeNullable(colorFieldName), colorFieldRequired, hashCodeNullable(backgroundColor), hashCodeNullable(backgroundColorFieldName), backgroundColorFieldRequired, alignment, vAlignment, comb, combNumberOfCells, combValueOffset, shapeType, shapeSides, shapeBorderWidth, shapeBorderColor, hashCodeNullable(shapeBorderColorFieldName), shapeBorderColorFieldRequired, hashCodeNullable(shapeFillColor), hashCodeNullable(shapeFillColorFieldName), shapeFillColorFieldRequired, checkCharacter, hashCodeNullable(checkColor), hashCodeNullable(checkColorFieldName), checkColorFieldRequired, hashCodeNullable(qrcodeColor), hashCodeNullable(qrcodeColorFieldName), qrcodeColorFieldRequired, hashCodeNullable(trueText), hashCodeNullable(falseText), hashCodeNullable(condition), stringConditionType, numberConditionType, hashCodeNullable(numberConditionRangeMin), hashCodeNullable(numberConditionRangeMax), numberConditionRangeExclusiveMin, numberConditionRangeExclusiveMax, invertBooleanCondition, currency, hashCodeNullable(decimalPlaces), numberPart, imageScaleType, imageGravity, hashCodeNullable(signerRole), hashCodeNullable(dependencies), id);
+    return Objects.hash(hashCodeNullable(name), page, type, _static, editable, hashCodeNullable(_default), title, description, placeholder, metadata, required, hashCodeNullable(optionList), hashCodeNullable(optionLabels), printOptionLabels, combinedFieldNames, combinedFieldType, combinedFieldSeparator, combinedFieldFormat, integer, hashCodeNullable(minimum), hashCodeNullable(maximum), exclusiveMinimum, exclusiveMaximum, hashCodeNullable(includeTime), signatureAllowDraw, signatureAllowType, barcodeSymbology, combFillFromRight, combPadWithZeros, printDigitsOnly, hidden, x, y, width, height, rotation, displayType, opacity, hashCodeNullable(dateTimeFormat), hashCodeNullable(typeface), hashCodeNullable(fontSize), characterSpacing, bold, uppercase, strikethrough, keepLeadingSpaces, overflow, multiline, hashCodeNullable(multilineLines), minLength, hashCodeNullable(maxLength), autoCalculateMaxLength, hashCodeNullable(color), hashCodeNullable(colorFieldName), colorFieldRequired, hashCodeNullable(backgroundColor), hashCodeNullable(backgroundColorFieldName), backgroundColorFieldRequired, alignment, vAlignment, comb, combNumberOfCells, combValueOffset, shapeType, shapeSides, shapeBorderWidth, hashCodeNullable(shapeBorderColor), hashCodeNullable(shapeBorderColorFieldName), shapeBorderColorFieldRequired, hashCodeNullable(shapeFillColor), hashCodeNullable(shapeFillColorFieldName), shapeFillColorFieldRequired, checkCharacter, hashCodeNullable(checkColor), hashCodeNullable(checkColorFieldName), checkColorFieldRequired, hashCodeNullable(qrcodeColor), hashCodeNullable(qrcodeColorFieldName), qrcodeColorFieldRequired, hashCodeNullable(trueText), hashCodeNullable(falseText), hashCodeNullable(condition), stringConditionType, numberConditionType, hashCodeNullable(numberConditionRangeMin), hashCodeNullable(numberConditionRangeMax), numberConditionRangeExclusiveMin, numberConditionRangeExclusiveMax, invertBooleanCondition, currency, hashCodeNullable(decimalPlaces), numberPart, imageScaleType, imageGravity, hashCodeNullable(signerRole), hashCodeNullable(dependencies), id);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {

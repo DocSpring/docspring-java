@@ -55,6 +55,18 @@ public final class SignatureRequestEventType {
   public static final SignatureRequestEventType EMAIL_MARKED_AS_SPAM = known("email_marked_as_spam");
 
 
+  public static final SignatureRequestEventType ADOPTED_SIGNATURE = known("adopted_signature");
+
+
+  public static final SignatureRequestEventType ACCESS_CODE_VERIFIED = known("access_code_verified");
+
+
+  public static final SignatureRequestEventType ACCESS_CODE_FAILED = known("access_code_failed");
+
+
+  public static final SignatureRequestEventType SIGNER_CHANGED = known("signer_changed");
+
+
   private final String value;
 
   private SignatureRequestEventType(String value) {

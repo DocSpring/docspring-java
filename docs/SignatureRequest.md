@@ -33,6 +33,7 @@ A request for someone to fill in their fields of a submission and sign it. Someo
 |**authUserIdHash** | **String** | Their user ID in your app, or a SHA-256 hash of a salt and the user ID. |  |
 |**authUsernameHash** | **String** | Their username in your app, or a SHA-256 hash of a salt and the username. |  |
 |**authPhoneNumberHash** | **String** | The phone number they authenticated with, or a SHA-256 hash of a salt and the phone number. |  |
+|**accessCodeRequired** | **Boolean** | Whether the signing page asks the person for an access code before it shows them anything. You set the code with `access_code` and give it to them yourself: DocSpring never sends it or shows it again. |  |
 |**ipAddress** | **String** | The IP address they completed the signature request from. Null in the events of a webhook that leaves out submission data. |  |
 |**userAgent** | **String** | The User-Agent header of the browser they completed the signature request with. Null in the events of a webhook that leaves out submission data. |  |
 |**createdAt** | **OffsetDateTime** | When the signature request was created. |  |

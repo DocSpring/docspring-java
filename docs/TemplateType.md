@@ -13,5 +13,7 @@
 
 * `PAGE_DESIGNER` (value: `"page_designer"`)
 
+* `XFA_FORM` (value: `"xfa_form"`)
+
 
 

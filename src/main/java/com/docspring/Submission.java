@@ -73,7 +73,9 @@ import com.docspring.JSON;
   Submission.JSON_PROPERTY_ACTIONS,
   Submission.JSON_PROPERTY_TRUNCATED_TEXT,
   Submission.JSON_PROPERTY_OUTPUT_FORMATS,
-  Submission.JSON_PROPERTY_PREVIEW_GENERATED_AT
+  Submission.JSON_PROPERTY_PREVIEW_GENERATED_AT,
+  Submission.JSON_PROPERTY_CANCELLED_AT,
+  Submission.JSON_PROPERTY_CANCELLATION_REASON
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0-DOCSPRING")
 public class Submission {
@@ -180,6 +182,14 @@ public class Submission {
   public static final String JSON_PROPERTY_PREVIEW_GENERATED_AT = "preview_generated_at";
   @javax.annotation.Nullable
   private OffsetDateTime previewGeneratedAt;
+
+  public static final String JSON_PROPERTY_CANCELLED_AT = "cancelled_at";
+  @javax.annotation.Nullable
+  private OffsetDateTime cancelledAt;
+
+  public static final String JSON_PROPERTY_CANCELLATION_REASON = "cancellation_reason";
+  @javax.annotation.Nullable
+  private String cancellationReason;
 
   public Submission() { 
   }
@@ -340,7 +350,7 @@ public class Submission {
   }
 
   /**
-   * &#x60;pending&#x60; until the files have been generated, then &#x60;processed&#x60;. &#x60;waiting_for_signature_requests&#x60; until every signature request is completed. &#x60;insufficient_credits&#x60;: waiting for credits; &#x60;error_message&#x60; says whether the files are generated once you add them. &#x60;account_suspended&#x60;: waiting for the account to be reactivated, for up to 30 days. Waiting ends in &#x60;error&#x60; if it&#39;s discarded or takes over 30 days. Every other state is final, with no files: &#x60;invalid_data&#x60; (the data doesn&#39;t match the template&#39;s fields: see &#x60;data_errors&#x60;), &#x60;declined&#x60; (a signature request was declined), and the states where generating the files failed, which have an &#x60;error_message&#x60;: &#x60;syntax_error&#x60; (a mistake in an HTML template&#39;s Liquid or SCSS, or in a Word template&#39;s tags), &#x60;image_download_failed&#x60; or &#x60;image_processing_failed&#x60; (an image in the data or the template couldn&#39;t be downloaded or read) and &#x60;error&#x60; (anything else). Older submissions can also be &#x60;license_revoked&#x60; or &#x60;accidental&#x60;.
+   * &#x60;pending&#x60; until the files have been generated, then &#x60;processed&#x60;. &#x60;waiting_for_signature_requests&#x60; until every signature request is completed. &#x60;insufficient_credits&#x60;: waiting for credits; &#x60;error_message&#x60; says whether the files are generated once you add them. &#x60;account_suspended&#x60;: waiting for the account to be reactivated, for up to 30 days. Waiting ends in &#x60;error&#x60; if it&#39;s discarded or takes over 30 days. Every other state is final, with no files: &#x60;invalid_data&#x60; (the data doesn&#39;t match the template&#39;s fields: see &#x60;data_errors&#x60;), &#x60;declined&#x60; (a signature request was declined), &#x60;cancelled&#x60; (you cancelled its signature requests), and the states where generating the files failed, which have an &#x60;error_message&#x60;: &#x60;syntax_error&#x60; (a mistake in an HTML template&#39;s Liquid or SCSS, or in a Word template&#39;s tags), &#x60;image_download_failed&#x60; or &#x60;image_processing_failed&#x60; (an image in the data or the template couldn&#39;t be downloaded or read) and &#x60;error&#x60; (anything else). Older submissions can also be &#x60;license_revoked&#x60; or &#x60;accidental&#x60;.
    * @return state
    */
   @javax.annotation.Nonnull
@@ -390,7 +400,7 @@ public class Submission {
   }
 
   /**
-   * &#x60;true&#x60; keeps the PDF&#39;s text and check fields fillable, and &#x60;false&#x60; flattens every field. Left out, the template decides: its &#x60;editable_submissions&#x60; setting, or each field&#39;s own Editable option. A response shows the template&#39;s setting when the request left this out. Can&#39;t be &#x60;true&#x60; with &#x60;signature_requests&#x60;.
+   * &#x60;true&#x60; keeps the PDF&#39;s text and check fields fillable and leaves an empty signature field where a signature or initials field has no signature, and &#x60;false&#x60; flattens every field. Left out, the template decides: its &#x60;editable_submissions&#x60; setting, or each field&#39;s own Editable option. A response shows the template&#39;s setting when the request left this out. Can&#39;t be &#x60;true&#x60; with &#x60;signature_requests&#x60;.
    * @return editable
    */
   @javax.annotation.Nonnull
@@ -889,6 +899,56 @@ public class Submission {
     this.previewGeneratedAt = previewGeneratedAt;
   }
 
+
+  public Submission cancelledAt(@javax.annotation.Nullable OffsetDateTime cancelledAt) {
+    this.cancelledAt = cancelledAt;
+    return this;
+  }
+
+  /**
+   * When the submission&#39;s signature requests were cancelled. Null unless &#x60;state&#x60; is &#x60;cancelled&#x60;.
+   * @return cancelledAt
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_CANCELLED_AT, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public OffsetDateTime getCancelledAt() {
+    return cancelledAt;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CANCELLED_AT, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setCancelledAt(@javax.annotation.Nullable OffsetDateTime cancelledAt) {
+    this.cancelledAt = cancelledAt;
+  }
+
+
+  public Submission cancellationReason(@javax.annotation.Nullable String cancellationReason) {
+    this.cancellationReason = cancellationReason;
+    return this;
+  }
+
+  /**
+   * The reason given when the signature requests were cancelled, which the signers&#39; email shows. Null when none was given, and once the submission has expired.
+   * @return cancellationReason
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_CANCELLATION_REASON, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getCancellationReason() {
+    return cancellationReason;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_CANCELLATION_REASON, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setCancellationReason(@javax.annotation.Nullable String cancellationReason) {
+    this.cancellationReason = cancellationReason;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -964,13 +1024,15 @@ public class Submission {
         Objects.equals(this.actions, submission.actions) &&
         Objects.equals(this.truncatedText, submission.truncatedText) &&
         Objects.equals(this.outputFormats, submission.outputFormats) &&
-        Objects.equals(this.previewGeneratedAt, submission.previewGeneratedAt)&&
+        Objects.equals(this.previewGeneratedAt, submission.previewGeneratedAt) &&
+        Objects.equals(this.cancelledAt, submission.cancelledAt) &&
+        Objects.equals(this.cancellationReason, submission.cancellationReason)&&
         Objects.equals(this.additionalProperties, submission.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, templateId, templateType, templateVersion, batchId, source, state, test, editable, data, dataErrors, errorMessage, metadata, files, expired, expiresAt, processedAt, createdAt, updatedAt, hasPassword, signatureRequests, signingOrder, actions, truncatedText, outputFormats, previewGeneratedAt, additionalProperties);
+    return Objects.hash(id, templateId, templateType, templateVersion, batchId, source, state, test, editable, data, dataErrors, errorMessage, metadata, files, expired, expiresAt, processedAt, createdAt, updatedAt, hasPassword, signatureRequests, signingOrder, actions, truncatedText, outputFormats, previewGeneratedAt, cancelledAt, cancellationReason, additionalProperties);
   }
 
   @Override
@@ -1003,6 +1065,8 @@ public class Submission {
     sb.append("    truncatedText: ").append(toIndentedString(truncatedText)).append("\n");
     sb.append("    outputFormats: ").append(toIndentedString(outputFormats)).append("\n");
     sb.append("    previewGeneratedAt: ").append(toIndentedString(previewGeneratedAt)).append("\n");
+    sb.append("    cancelledAt: ").append(toIndentedString(cancelledAt)).append("\n");
+    sb.append("    cancellationReason: ").append(toIndentedString(cancellationReason)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();

@@ -248,6 +248,14 @@ public class SignatureRequestTest {
     }
 
     /**
+     * Test the property 'accessCodeRequired'
+     */
+    @Test
+    public void accessCodeRequiredTest() {
+        // TODO: test accessCodeRequired
+    }
+
+    /**
      * Test the property 'ipAddress'
      */
     @Test

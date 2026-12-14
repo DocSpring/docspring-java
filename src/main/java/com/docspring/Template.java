@@ -95,6 +95,7 @@ import com.docspring.JSON;
   Template.JSON_PROPERTY_PUBLIC_SUBMISSIONS,
   Template.JSON_PROPERTY_PUBLIC_WEB_FORM,
   Template.JSON_PROPERTY_REDIRECT_URL,
+  Template.JSON_PROPERTY_SIGNATURE_REQUEST_DISCLOSURE_URL,
   Template.JSON_PROPERTY_SIGNATURE_REQUEST_EMAIL_ATTACHMENTS,
   Template.JSON_PROPERTY_SIGNATURE_REQUEST_FROM_ADDRESS,
   Template.JSON_PROPERTY_SIGNATURE_REQUEST_INCLUDE_SIGNING_TOKEN,
@@ -106,7 +107,6 @@ import com.docspring.JSON;
   Template.JSON_PROPERTY_SUCCESS_MESSAGE,
   Template.JSON_PROPERTY_SHOW_FILL_AGAIN_BUTTON,
   Template.JSON_PROPERTY_FORM_SECTIONS_IN_ORDER,
-  Template.JSON_PROPERTY_HAS_SLACK_WEBHOOK_URL,
   Template.JSON_PROPERTY_LAST_CHANGED_BY,
   Template.JSON_PROPERTY_DEFAULTS,
   Template.JSON_PROPERTY_FIELD_DEPENDENCIES,
@@ -127,7 +127,8 @@ import com.docspring.JSON;
   Template.JSON_PROPERTY_LAYOUT,
   Template.JSON_PROPERTY_EMBED_EDIT_TOKEN,
   Template.JSON_PROPERTY_VERSIONS,
-  Template.JSON_PROPERTY_OVERRIDE_ACCOUNT_EXPIRY
+  Template.JSON_PROPERTY_OVERRIDE_ACCOUNT_EXPIRY,
+  Template.JSON_PROPERTY_SINGLE_USE
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0-DOCSPRING")
 public class Template {
@@ -283,6 +284,10 @@ public class Template {
   @javax.annotation.Nullable
   private String redirectUrl;
 
+  public static final String JSON_PROPERTY_SIGNATURE_REQUEST_DISCLOSURE_URL = "signature_request_disclosure_url";
+  @javax.annotation.Nullable
+  private String signatureRequestDisclosureUrl;
+
   public static final String JSON_PROPERTY_SIGNATURE_REQUEST_EMAIL_ATTACHMENTS = "signature_request_email_attachments";
   @javax.annotation.Nullable
   private SignatureRequestEmailAttachments signatureRequestEmailAttachments;
@@ -326,10 +331,6 @@ public class Template {
   public static final String JSON_PROPERTY_FORM_SECTIONS_IN_ORDER = "form_sections_in_order";
   @javax.annotation.Nonnull
   private Boolean formSectionsInOrder;
-
-  public static final String JSON_PROPERTY_HAS_SLACK_WEBHOOK_URL = "has_slack_webhook_url";
-  @javax.annotation.Nonnull
-  private Boolean hasSlackWebhookUrl;
 
   public static final String JSON_PROPERTY_LAST_CHANGED_BY = "last_changed_by";
   @javax.annotation.Nullable
@@ -415,6 +416,10 @@ public class Template {
   @javax.annotation.Nonnull
   private Boolean overrideAccountExpiry;
 
+  public static final String JSON_PROPERTY_SINGLE_USE = "single_use";
+  @javax.annotation.Nonnull
+  private Boolean singleUse;
+
   public Template() { 
   }
 
@@ -499,7 +504,7 @@ public class Template {
   }
 
   /**
-   * &#x60;pdf&#x60;: fields placed on an uploaded PDF. &#x60;html&#x60;: a PDF rendered from HTML and SCSS. &#x60;docx&#x60;: a Word document with tags where the data goes, which makes Word documents or PDFs. &#x60;page_designer&#x60;: a page design, a PDF laid out in the Page Designer from its &#x60;layout&#x60;. It can&#39;t be changed after the template is created.
+   * &#x60;pdf&#x60;: fields placed on an uploaded PDF. &#x60;html&#x60;: a PDF rendered from HTML and SCSS. &#x60;docx&#x60;: a Word document with tags where the data goes, which makes Word documents or PDFs. &#x60;page_designer&#x60;: a page design, a PDF laid out in the Page Designer from its &#x60;layout&#x60;. &#x60;xfa_form&#x60;: an uploaded XFA form (an Adobe LiveCycle or AEM form, such as IRCC&#39;s and USCIS&#39;s), filled as Adobe Acrobat Reader fills it, with fields that come from the form. A PDF holding a dynamic XFA form makes an XFA Form even when the request asks for &#x60;pdf&#x60;: a PDF template can&#39;t fill it. It can&#39;t be changed after the template is created.
    * @return templateType
    */
   @javax.annotation.Nonnull
@@ -999,7 +1004,7 @@ public class Template {
   }
 
   /**
-   * Generate PDFs whose text and check fields stay fillable (\&quot;Generate Editable PDFs\&quot;). A submission&#39;s &#x60;editable&#x60; overrides it.
+   * Generate PDFs whose text and check fields stay fillable, with an empty signature field where a signature or initials field has no signature (\&quot;Generate Editable PDFs\&quot;). A submission&#39;s &#x60;editable&#x60; overrides it.
    * @return editableSubmissions
    */
   @javax.annotation.Nonnull
@@ -1376,6 +1381,31 @@ public class Template {
   }
 
 
+  public Template signatureRequestDisclosureUrl(@javax.annotation.Nullable String signatureRequestDisclosureUrl) {
+    this.signatureRequestDisclosureUrl = signatureRequestDisclosureUrl;
+    return this;
+  }
+
+  /**
+   * Your own electronic records and signatures disclosure: the page that \&quot;I agree to use electronic records and signatures\&quot; links to on the signing form, where you tell signers how to get a paper copy and how to withdraw their consent. Null links to DocSpring&#39;s disclosure. The audit trail records the page each signer was shown.
+   * @return signatureRequestDisclosureUrl
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SIGNATURE_REQUEST_DISCLOSURE_URL, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getSignatureRequestDisclosureUrl() {
+    return signatureRequestDisclosureUrl;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SIGNATURE_REQUEST_DISCLOSURE_URL, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setSignatureRequestDisclosureUrl(@javax.annotation.Nullable String signatureRequestDisclosureUrl) {
+    this.signatureRequestDisclosureUrl = signatureRequestDisclosureUrl;
+  }
+
+
   public Template signatureRequestEmailAttachments(@javax.annotation.Nullable SignatureRequestEmailAttachments signatureRequestEmailAttachments) {
     this.signatureRequestEmailAttachments = signatureRequestEmailAttachments;
     return this;
@@ -1656,31 +1686,6 @@ public class Template {
   @JsonInclude(value = JsonInclude.Include.ALWAYS)
   public void setFormSectionsInOrder(@javax.annotation.Nonnull Boolean formSectionsInOrder) {
     this.formSectionsInOrder = formSectionsInOrder;
-  }
-
-
-  public Template hasSlackWebhookUrl(@javax.annotation.Nonnull Boolean hasSlackWebhookUrl) {
-    this.hasSlackWebhookUrl = hasSlackWebhookUrl;
-    return this;
-  }
-
-  /**
-   * Whether &#x60;slack_webhook_url&#x60; is set.
-   * @return hasSlackWebhookUrl
-   */
-  @javax.annotation.Nonnull
-  @JsonProperty(value = JSON_PROPERTY_HAS_SLACK_WEBHOOK_URL, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-
-  public Boolean getHasSlackWebhookUrl() {
-    return hasSlackWebhookUrl;
-  }
-
-
-  @JsonProperty(value = JSON_PROPERTY_HAS_SLACK_WEBHOOK_URL, required = true)
-  @JsonInclude(value = JsonInclude.Include.ALWAYS)
-  public void setHasSlackWebhookUrl(@javax.annotation.Nonnull Boolean hasSlackWebhookUrl) {
-    this.hasSlackWebhookUrl = hasSlackWebhookUrl;
   }
 
 
@@ -2280,6 +2285,31 @@ public class Template {
     this.overrideAccountExpiry = overrideAccountExpiry;
   }
 
+
+  public Template singleUse(@javax.annotation.Nonnull Boolean singleUse) {
+    this.singleUse = singleUse;
+    return this;
+  }
+
+  /**
+   * Whether the template is a document sent for signature once. A single-use template isn&#39;t in the list of templates and doesn&#39;t count toward the plan&#39;s templates, and it makes one live signature request (test requests are unlimited). A live submission without signature requests is refused. Set it to false to save the document as a template, which is refused when the plan has no room for another template. A template can&#39;t be made single-use after it&#39;s created.
+   * @return singleUse
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_SINGLE_USE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getSingleUse() {
+    return singleUse;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SINGLE_USE, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setSingleUse(@javax.annotation.Nonnull Boolean singleUse) {
+    this.singleUse = singleUse;
+  }
+
   /**
    * A container for additional, undeclared properties.
    * This is a holder for any undeclared properties as specified with
@@ -2368,6 +2398,7 @@ public class Template {
         Objects.equals(this.publicSubmissions, template.publicSubmissions) &&
         Objects.equals(this.publicWebForm, template.publicWebForm) &&
         Objects.equals(this.redirectUrl, template.redirectUrl) &&
+        Objects.equals(this.signatureRequestDisclosureUrl, template.signatureRequestDisclosureUrl) &&
         Objects.equals(this.signatureRequestEmailAttachments, template.signatureRequestEmailAttachments) &&
         Objects.equals(this.signatureRequestFromAddress, template.signatureRequestFromAddress) &&
         Objects.equals(this.signatureRequestIncludeSigningToken, template.signatureRequestIncludeSigningToken) &&
@@ -2379,7 +2410,6 @@ public class Template {
         Objects.equals(this.successMessage, template.successMessage) &&
         Objects.equals(this.showFillAgainButton, template.showFillAgainButton) &&
         Objects.equals(this.formSectionsInOrder, template.formSectionsInOrder) &&
-        Objects.equals(this.hasSlackWebhookUrl, template.hasSlackWebhookUrl) &&
         Objects.equals(this.lastChangedBy, template.lastChangedBy) &&
         Objects.equals(this.defaults, template.defaults) &&
         Objects.equals(this.fieldDependencies, template.fieldDependencies) &&
@@ -2400,13 +2430,14 @@ public class Template {
         Objects.equals(this.layout, template.layout) &&
         Objects.equals(this.embedEditToken, template.embedEditToken) &&
         Objects.equals(this.versions, template.versions) &&
-        Objects.equals(this.overrideAccountExpiry, template.overrideAccountExpiry)&&
+        Objects.equals(this.overrideAccountExpiry, template.overrideAccountExpiry) &&
+        Objects.equals(this.singleUse, template.singleUse)&&
         Objects.equals(this.additionalProperties, template.additionalProperties);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, name, description, templateType, outputFormat, ready, document, parentFolderId, path, latestVersion, versionPublishedAt, locked, lastChangedAt, createdAt, updatedAt, pageList, version, addSignatureRequestSubmissionIdFooters, aiFieldNamingLanguage, allowAdditionalProperties, allowSkippingOptionalFields, continueBeforeOptionalFields, defaultFormMode, editableSubmissions, embedDomains, embedEditAllowSettings, embedEditAllowVersioning, embedEditAllowDocumentReplacement, encryptPdfs, hasEncryptPdfsPassword, expireSubmissions, expireAfter, expirationInterval, mergeAuditTrailPdf, parseDatesUsingTemplateDateFormat, publicSubmissions, publicWebForm, redirectUrl, signatureRequestEmailAttachments, signatureRequestFromAddress, signatureRequestIncludeSigningToken, signatureRequestFromName, signatureRequestNotificationEmails, signatureRequestReplyTo, signatureRequestSigningUrl, successTitle, successMessage, showFillAgainButton, formSectionsInOrder, hasSlackWebhookUrl, lastChangedBy, defaults, fieldDependencies, fieldGroups, formSections, signerRoles, signatureRequestCc, predefinedFields, predefinedFieldsSampleData, html, scss, headerHtml, footerHtml, htmlEngineOptions, htmlEscapeData, markdown, htmlEngine, layout, embedEditToken, versions, overrideAccountExpiry, additionalProperties);
+    return Objects.hash(id, name, description, templateType, outputFormat, ready, document, parentFolderId, path, latestVersion, versionPublishedAt, locked, lastChangedAt, createdAt, updatedAt, pageList, version, addSignatureRequestSubmissionIdFooters, aiFieldNamingLanguage, allowAdditionalProperties, allowSkippingOptionalFields, continueBeforeOptionalFields, defaultFormMode, editableSubmissions, embedDomains, embedEditAllowSettings, embedEditAllowVersioning, embedEditAllowDocumentReplacement, encryptPdfs, hasEncryptPdfsPassword, expireSubmissions, expireAfter, expirationInterval, mergeAuditTrailPdf, parseDatesUsingTemplateDateFormat, publicSubmissions, publicWebForm, redirectUrl, signatureRequestDisclosureUrl, signatureRequestEmailAttachments, signatureRequestFromAddress, signatureRequestIncludeSigningToken, signatureRequestFromName, signatureRequestNotificationEmails, signatureRequestReplyTo, signatureRequestSigningUrl, successTitle, successMessage, showFillAgainButton, formSectionsInOrder, lastChangedBy, defaults, fieldDependencies, fieldGroups, formSections, signerRoles, signatureRequestCc, predefinedFields, predefinedFieldsSampleData, html, scss, headerHtml, footerHtml, htmlEngineOptions, htmlEscapeData, markdown, htmlEngine, layout, embedEditToken, versions, overrideAccountExpiry, singleUse, additionalProperties);
   }
 
   @Override
@@ -2451,6 +2482,7 @@ public class Template {
     sb.append("    publicSubmissions: ").append(toIndentedString(publicSubmissions)).append("\n");
     sb.append("    publicWebForm: ").append(toIndentedString(publicWebForm)).append("\n");
     sb.append("    redirectUrl: ").append(toIndentedString(redirectUrl)).append("\n");
+    sb.append("    signatureRequestDisclosureUrl: ").append(toIndentedString(signatureRequestDisclosureUrl)).append("\n");
     sb.append("    signatureRequestEmailAttachments: ").append(toIndentedString(signatureRequestEmailAttachments)).append("\n");
     sb.append("    signatureRequestFromAddress: ").append(toIndentedString(signatureRequestFromAddress)).append("\n");
     sb.append("    signatureRequestIncludeSigningToken: ").append(toIndentedString(signatureRequestIncludeSigningToken)).append("\n");
@@ -2462,7 +2494,6 @@ public class Template {
     sb.append("    successMessage: ").append(toIndentedString(successMessage)).append("\n");
     sb.append("    showFillAgainButton: ").append(toIndentedString(showFillAgainButton)).append("\n");
     sb.append("    formSectionsInOrder: ").append(toIndentedString(formSectionsInOrder)).append("\n");
-    sb.append("    hasSlackWebhookUrl: ").append(toIndentedString(hasSlackWebhookUrl)).append("\n");
     sb.append("    lastChangedBy: ").append(toIndentedString(lastChangedBy)).append("\n");
     sb.append("    defaults: ").append(toIndentedString(defaults)).append("\n");
     sb.append("    fieldDependencies: ").append(toIndentedString(fieldDependencies)).append("\n");
@@ -2484,6 +2515,7 @@ public class Template {
     sb.append("    embedEditToken: ").append(toIndentedString(embedEditToken)).append("\n");
     sb.append("    versions: ").append(toIndentedString(versions)).append("\n");
     sb.append("    overrideAccountExpiry: ").append(toIndentedString(overrideAccountExpiry)).append("\n");
+    sb.append("    singleUse: ").append(toIndentedString(singleUse)).append("\n");
     sb.append("    additionalProperties: ").append(toIndentedString(additionalProperties)).append("\n");
     sb.append("}");
     return sb.toString();

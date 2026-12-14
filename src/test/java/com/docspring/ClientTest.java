@@ -20,11 +20,13 @@ import com.docspring.AddTemplateFieldsRequest;
 import com.docspring.AiFieldNamingLanguage;
 import com.docspring.AskSupportHelpRequest;
 import com.docspring.AuthenticationCheck;
+import com.docspring.CancelSubmissionRequest;
 import com.docspring.CombinedPdf;
 import com.docspring.CombinedPdfList;
 import com.docspring.CompressPdfRequest;
 import com.docspring.CopyTemplateRequest;
 import com.docspring.CreateAccountEmailActionRequest;
+import com.docspring.CreateAccountSlackNotificationRequest;
 import com.docspring.CreateCombinedPdfRequest;
 import com.docspring.CreateCustomFileFromUploadRequest;
 import com.docspring.CreateEmailActionRequest;
@@ -32,6 +34,7 @@ import com.docspring.CreateEmailDomainRequest;
 import com.docspring.CreateFolderRequest;
 import com.docspring.CreateSignatureRequestEventRequest;
 import com.docspring.CreateSignatureRequestTokenRequest;
+import com.docspring.CreateSlackNotificationRequest;
 import com.docspring.CreateSubmissionBatchRequest;
 import com.docspring.CreateSubmissionRequest;
 import com.docspring.CreateTemplatePreviewRequest;
@@ -82,6 +85,9 @@ import com.docspring.SendSupportFeedbackRequest;
 import com.docspring.SignatureRequest;
 import com.docspring.SignatureRequestEvent;
 import com.docspring.SignatureRequestToken;
+import com.docspring.SlackNotification;
+import com.docspring.SlackNotificationList;
+import com.docspring.SlackNotificationTestMessage;
 import com.docspring.SplitPdfRequest;
 import com.docspring.Submission;
 import com.docspring.SubmissionBatch;
@@ -103,9 +109,12 @@ import com.docspring.TemplatePreview;
 import com.docspring.TemplateSummaryList;
 import com.docspring.TemplateVersion;
 import com.docspring.UpdateAccountEmailActionRequest;
+import com.docspring.UpdateAccountSlackNotificationRequest;
 import com.docspring.UpdateEmailActionCustomizationRequest;
 import com.docspring.UpdateEmailActionRequest;
 import com.docspring.UpdateSignatureRequestRequest;
+import com.docspring.UpdateSlackNotificationCustomizationRequest;
+import com.docspring.UpdateSlackNotificationRequest;
 import com.docspring.UpdateTemplateDocumentRequest;
 import com.docspring.UpdateTemplateFieldsRequest;
 import com.docspring.UpdateTemplateRequest;
@@ -183,6 +192,22 @@ public class ClientTest {
     }
 
     /**
+     * Cancel a submission&#39;s signature requests
+     *
+     * Cancels a submission&#39;s signature requests while a signer is still to finish. It&#39;s final: the submission&#39;s &#x60;state&#x60; becomes &#x60;cancelled&#x60;, no PDF is generated and no credits are used. Signing links say the request was cancelled, and each signer DocSpring had emailed a link gets an email, with your &#x60;reason&#x60; if you give one.  A submission whose signers have all finished can&#39;t be cancelled, nor one that was declined or has expired. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void cancelSubmissionTest() throws ApiException {
+        //String submissionId = null;
+        //CancelSubmissionRequest body = null;
+        //String idempotencyKey = null;
+        //Submission response = api.cancelSubmission(submissionId, body, idempotencyKey);
+        // TODO: test validations
+    }
+
+    /**
      * Compress a PDF
      *
      * Makes a PDF smaller without losing quality: streams are recompressed and objects packed, and images keep their quality.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /jobs/{job_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;. The job&#39;s files are kept for a day after it finishes, unless you set &#x60;expires_in&#x60;. 
@@ -226,6 +251,21 @@ public class ClientTest {
         //CreateAccountEmailActionRequest body = null;
         //String idempotencyKey = null;
         //EmailAction response = api.createAccountEmailAction(body, idempotencyKey);
+        // TODO: test validations
+    }
+
+    /**
+     * Create an account Slack notification
+     *
+     * Adds a Slack notification to your account. It posts a message to &#x60;webhook_url&#x60; for each of its &#x60;events&#x60;, for every template, or only for the templates in &#x60;template_ids&#x60; and the templates in the folders in &#x60;folder_ids&#x60; (and the folders inside them). Each template can turn it off or change its settings for that template only (&#x60;PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization&#x60;). Create an incoming webhook URL in Slack for the channel, or choose the channel with Add to Slack in the dashboard. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void createAccountSlackNotificationTest() throws ApiException {
+        //CreateAccountSlackNotificationRequest body = null;
+        //String idempotencyKey = null;
+        //SlackNotification response = api.createAccountSlackNotification(body, idempotencyKey);
         // TODO: test validations
     }
 
@@ -339,9 +379,25 @@ public class ClientTest {
     }
 
     /**
-     * Generate a PDF
+     * Create a Slack notification
      *
-     * Creates a submission: fills in a template with your data and generates a PDF. The PDF is generated in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /submissions/{submission_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;.  Data that doesn&#39;t match the template&#39;s fields returns a 422 with an &#x60;invalid_data&#x60; error. The submission is still saved, with its errors, so you can find it in DocSpring: the error&#39;s &#x60;submission_id&#x60; is its ID.  With &#x60;signature_requests&#x60;, the PDF is generated once everyone has signed. DocSpring emails each signer a link to sign, unless &#x60;send_email&#x60; is false, and can send reminders and the completed document. 
+     * Adds a Slack notification to a template&#39;s draft. From then on, it posts a message to &#x60;webhook_url&#x60; for each of its &#x60;events&#x60;: a document that&#39;s generated, a submission that fails, or a signature request that&#39;s sent, opened, signed or declined. Each event has a default message, and &#x60;messages&#x60; replaces any of them with your own. Create an incoming webhook URL in Slack for the channel. To post for many templates, create an account Slack notification instead (&#x60;POST /slack_notifications&#x60;). 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void createSlackNotificationTest() throws ApiException {
+        //String templateId = null;
+        //CreateSlackNotificationRequest body = null;
+        //String idempotencyKey = null;
+        //SlackNotification response = api.createSlackNotification(templateId, body, idempotencyKey);
+        // TODO: test validations
+    }
+
+    /**
+     * Create a submission
+     *
+     * Creates a submission: fills in a template with your data and makes its document, a PDF, or a Word template&#39;s Word document or OpenDocument file (&#x60;output_formats&#x60;). It&#39;s made in the background: on sync.api hosts the request waits for it (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /submissions/{submission_id} until &#x60;state&#x60; isn&#39;t &#x60;pending&#x60;.  Data that doesn&#39;t match the template&#39;s fields returns a 422 with an &#x60;invalid_data&#x60; error. The submission is still saved, with its errors, so you can find it in DocSpring: the error&#39;s &#x60;submission_id&#x60; is its ID.  With &#x60;signature_requests&#x60;, the document is made once everyone has signed. DocSpring emails each signer a link to sign, unless &#x60;send_email&#x60; is false, and can send reminders and the completed document. 
      *
      * @throws ApiException if the Api call fails
      */
@@ -357,9 +413,9 @@ public class ClientTest {
     }
 
     /**
-     * Generate PDFs in a batch
+     * Create a submission batch
      *
-     * Creates up to 50 submissions in one request, from one template or several. The PDFs are only generated when every submission is valid. On sync.api hosts the request waits until every PDF has been generated (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /submissions/batches/{submission_batch_id} until &#x60;processed_at&#x60; is set.  When any submission is invalid, nothing is generated and the request returns a 422. Submissions whose data doesn&#39;t match their template&#39;s fields are still saved with their errors (an &#x60;invalid_data&#x60; error, with each one&#39;s &#x60;submission_id&#x60; in its details), so you can find them in DocSpring. The other submissions aren&#39;t saved. 
+     * Creates up to 50 submissions in one request, from one template or several. Their documents (PDFs, or Word templates&#39; Word documents or OpenDocument files) are only made when every submission is valid. On sync.api hosts the request waits until every one has been made (unless you pass &#x60;wait&#x3D;false&#x60;), otherwise poll GET /submissions/batches/{submission_batch_id} until &#x60;processed_at&#x60; is set.  When any submission is invalid, nothing is generated and the request returns a 422. Submissions whose data doesn&#39;t match their template&#39;s fields are still saved with their errors (an &#x60;invalid_data&#x60; error, with each one&#39;s &#x60;submission_id&#x60; in its details), so you can find them in DocSpring. The other submissions aren&#39;t saved. 
      *
      * @throws ApiException if the Api call fails
      */
@@ -452,6 +508,21 @@ public class ClientTest {
     }
 
     /**
+     * Delete an account Slack notification
+     *
+     * Deletes one of your account&#39;s Slack notifications, with every template&#39;s customization of it. Messages it has already queued aren&#39;t posted. Submissions keep the record of the messages it posted. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteAccountSlackNotificationTest() throws ApiException {
+        //String slackNotificationId = null;
+        //String idempotencyKey = null;
+        //SlackNotification response = api.deleteAccountSlackNotification(slackNotificationId, idempotencyKey);
+        // TODO: test validations
+    }
+
+    /**
      * Delete a custom file
      *
      * Deletes a custom file and returns it. Use a live API token: test tokens can&#39;t delete custom files. 
@@ -540,6 +611,38 @@ public class ClientTest {
         //String jobId = null;
         //String idempotencyKey = null;
         //Job response = api.deleteJob(jobId, idempotencyKey);
+        // TODO: test validations
+    }
+
+    /**
+     * Delete a Slack notification
+     *
+     * Deletes a Slack notification. Messages it has already queued aren&#39;t posted. Submissions keep the record of the messages it posted. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteSlackNotificationTest() throws ApiException {
+        //String templateId = null;
+        //String slackNotificationId = null;
+        //String idempotencyKey = null;
+        //SlackNotification response = api.deleteSlackNotification(templateId, slackNotificationId, idempotencyKey);
+        // TODO: test validations
+    }
+
+    /**
+     * Reset an account Slack notification&#39;s customization
+     *
+     * Removes the template&#39;s changes to one of your account&#39;s Slack notifications: it posts for this template as it is, and again if the template had turned it off. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void deleteSlackNotificationCustomizationTest() throws ApiException {
+        //String templateId = null;
+        //String slackNotificationId = null;
+        //String idempotencyKey = null;
+        //SlackNotification response = api.deleteSlackNotificationCustomization(templateId, slackNotificationId, idempotencyKey);
         // TODO: test validations
     }
 
@@ -699,6 +802,20 @@ public class ClientTest {
     }
 
     /**
+     * Get an account Slack notification
+     *
+     * Returns one of your account&#39;s Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getAccountSlackNotificationTest() throws ApiException {
+        //String slackNotificationId = null;
+        //SlackNotification response = api.getAccountSlackNotification(slackNotificationId);
+        // TODO: test validations
+    }
+
+    /**
      * Get a combined PDF
      *
      * Returns a combined PDF, with a temporary link to download it once it has been generated.
@@ -807,6 +924,21 @@ public class ClientTest {
     public void getSignatureRequestTest() throws ApiException {
         //String signatureRequestId = null;
         //SignatureRequest response = api.getSignatureRequest(signatureRequestId);
+        // TODO: test validations
+    }
+
+    /**
+     * Get a Slack notification
+     *
+     * Returns one of a template&#39;s Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void getSlackNotificationTest() throws ApiException {
+        //String templateId = null;
+        //String slackNotificationId = null;
+        //SlackNotification response = api.getSlackNotification(templateId, slackNotificationId);
         // TODO: test validations
     }
 
@@ -1022,6 +1154,21 @@ public class ClientTest {
     }
 
     /**
+     * List account Slack notifications
+     *
+     * Returns your account&#39;s Slack notifications, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists, for every template or for the templates and folders it lists. A template&#39;s own Slack notifications are listed with the template (&#x60;GET /templates/{template_id}/slack_notifications&#x60;). A Slack notification&#39;s webhook URL is never returned. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void listAccountSlackNotificationsTest() throws ApiException {
+        //Integer limit = null;
+        //String cursor = null;
+        //SlackNotificationList response = api.listAccountSlackNotifications(limit, cursor);
+        // TODO: test validations
+    }
+
+    /**
      * List combined PDFs
      *
      * Returns the combined PDFs in your account, newest first, one page at a time.
@@ -1111,6 +1258,22 @@ public class ClientTest {
         //Integer limit = null;
         //String cursor = null;
         //JobList response = api.listJobs(operation, limit, cursor);
+        // TODO: test validations
+    }
+
+    /**
+     * List Slack notifications
+     *
+     * Returns the Slack notifications of a template&#39;s draft, and your account&#39;s Slack notifications that post for it, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists. An account Slack notification (&#x60;template_id&#x60; null) shows the settings it posts with for this template, with the template&#39;s changes in &#x60;customization&#x60;. A Slack notification&#39;s webhook URL is never returned. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void listSlackNotificationsTest() throws ApiException {
+        //String templateId = null;
+        //Integer limit = null;
+        //String cursor = null;
+        //SlackNotificationList response = api.listSlackNotifications(templateId, limit, cursor);
         // TODO: test validations
     }
 
@@ -1452,6 +1615,21 @@ public class ClientTest {
     }
 
     /**
+     * Send a test message for an account Slack notification
+     *
+     * Posts a test message to the account Slack notification&#39;s channel now, so you can check that it arrives. The message says it&#39;s a test, names the API token&#39;s user and lists the events the Slack notification posts. It isn&#39;t recorded on any submission, and a test that fails doesn&#39;t count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void sendAccountSlackNotificationTestMessageTest() throws ApiException {
+        //String slackNotificationId = null;
+        //String idempotencyKey = null;
+        //SlackNotificationTestMessage response = api.sendAccountSlackNotificationTestMessage(slackNotificationId, idempotencyKey);
+        // TODO: test validations
+    }
+
+    /**
      * Send a test email
      *
      * Sends the email action&#39;s email to the API token&#39;s user only, with each field and metadata value shown as its name in brackets, so you can check how it looks. When the email action attaches its files and the template is a PDF template, the test attaches the template&#39;s blank PDF. It isn&#39;t recorded on any submission. Without a paid plan, the user needs a confirmed email address. 
@@ -1464,6 +1642,37 @@ public class ClientTest {
         //String emailActionId = null;
         //String idempotencyKey = null;
         //EmailActionTestEmail response = api.sendEmailActionTestEmail(templateId, emailActionId, idempotencyKey);
+        // TODO: test validations
+    }
+
+    /**
+     * Send a signature request
+     *
+     * Emails the person their signing link, for the first time or again. Every email has a fresh link, which works for 7 days. For a submission whose signers DocSpring emails (created with &#x60;send_email&#x60;), and a signature request that&#39;s pending, has an email address and whose turn has come when the signers sign in order.  A person can be sent their link once every 10 minutes: a sooner request gets a 429 with a &#x60;Retry-After&#x60; header. The email counts toward the account&#39;s daily limit. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void sendSignatureRequestTest() throws ApiException {
+        //String signatureRequestId = null;
+        //String idempotencyKey = null;
+        //SignatureRequest response = api.sendSignatureRequest(signatureRequestId, idempotencyKey);
+        // TODO: test validations
+    }
+
+    /**
+     * Send a test Slack message
+     *
+     * Posts a test message to the Slack notification&#39;s channel now, so you can check that it arrives. The message says it&#39;s a test, names the API token&#39;s user and lists the events the Slack notification posts for this template. It isn&#39;t recorded on any submission, and a test that fails doesn&#39;t count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void sendSlackNotificationTestMessageTest() throws ApiException {
+        //String templateId = null;
+        //String slackNotificationId = null;
+        //String idempotencyKey = null;
+        //SlackNotificationTestMessage response = api.sendSlackNotificationTestMessage(templateId, slackNotificationId, idempotencyKey);
         // TODO: test validations
     }
 
@@ -1528,6 +1737,22 @@ public class ClientTest {
     }
 
     /**
+     * Update an account Slack notification
+     *
+     * Changes one of your account&#39;s Slack notifications. Properties left out keep their values. Its templates&#39; customizations keep their own changes, and follow the rest. Set &#x60;enabled&#x60; to false to stop its messages for every template, or to true to turn it back on after DocSpring turned it off. Send a new &#x60;webhook_url&#x60; to post to another channel. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void updateAccountSlackNotificationTest() throws ApiException {
+        //String slackNotificationId = null;
+        //UpdateAccountSlackNotificationRequest body = null;
+        //String idempotencyKey = null;
+        //SlackNotification response = api.updateAccountSlackNotification(slackNotificationId, body, idempotencyKey);
+        // TODO: test validations
+    }
+
+    /**
      * Update an email action
      *
      * Changes an email action&#39;s settings. Properties left out keep their values. Set &#x60;enabled&#x60; to false to stop its emails, or to true to turn it back on after DocSpring turned it off. 
@@ -1564,7 +1789,7 @@ public class ClientTest {
     /**
      * Update a signature request
      *
-     * Changes a pending signature request&#39;s metadata, or how your app authenticated the person (for the audit trail). Once the person has opened it, only its metadata can be changed, and a completed or declined signature request can&#39;t be changed. 
+     * Changes a pending signature request: the person&#39;s name or email address, its metadata, or how your app authenticated the person (for the audit trail). Once the person has opened it, only the name, the email address and the metadata can be changed, and a completed or declined signature request can&#39;t be changed.  A new email address (not only a change of case) stops every signing link made for the old one. When DocSpring had emailed the person their link, it emails the new address a fresh one. 
      *
      * @throws ApiException if the Api call fails
      */
@@ -1574,6 +1799,40 @@ public class ClientTest {
         //UpdateSignatureRequestRequest body = null;
         //String idempotencyKey = null;
         //SignatureRequest response = api.updateSignatureRequest(signatureRequestId, body, idempotencyKey);
+        // TODO: test validations
+    }
+
+    /**
+     * Update a Slack notification
+     *
+     * Changes a Slack notification&#39;s settings. Properties left out keep their values. Set &#x60;enabled&#x60; to false to stop its messages, or to true to turn it back on after DocSpring turned it off. Send a new &#x60;webhook_url&#x60; to post to another channel. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void updateSlackNotificationTest() throws ApiException {
+        //String templateId = null;
+        //String slackNotificationId = null;
+        //UpdateSlackNotificationRequest body = null;
+        //String idempotencyKey = null;
+        //SlackNotification response = api.updateSlackNotification(templateId, slackNotificationId, body, idempotencyKey);
+        // TODO: test validations
+    }
+
+    /**
+     * Customize an account Slack notification for a template
+     *
+     * Changes one of your account&#39;s Slack notifications for this template only, replacing any changes the template had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification, including later changes to it. A template&#39;s &#x60;messages&#x60; replace the account&#39;s event by event. Set &#x60;enabled&#x60; to false to stop it posting for this template. It posts to the same channel: for another channel, create a Slack notification on the template. 
+     *
+     * @throws ApiException if the Api call fails
+     */
+    @Test
+    public void updateSlackNotificationCustomizationTest() throws ApiException {
+        //String templateId = null;
+        //String slackNotificationId = null;
+        //UpdateSlackNotificationCustomizationRequest body = null;
+        //String idempotencyKey = null;
+        //SlackNotification response = api.updateSlackNotificationCustomization(templateId, slackNotificationId, body, idempotencyKey);
         // TODO: test validations
     }
 

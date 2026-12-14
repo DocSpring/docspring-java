@@ -57,7 +57,7 @@ Changes to one field's settings for this submission only. Settings left out keep
 |**shapeType** | **ShapeType** | The shape a field with display_type `shape` draws. |  [optional] |
 |**shapeSides** | **Integer** | The number of sides of a `polygon` shape. |  [optional] |
 |**shapeBorderWidth** | **Integer** | The width of a shape's border, in points, a whole number. |  [optional] |
-|**shapeBorderColor** | **String** | The color of a shape's border, as 6 hex digits without `#`. |  [optional] |
+|**shapeBorderColor** | **String** | The color of a shape's border, as 6 hex digits without `#`. Null for no border on a shape with a fill color. |  [optional] |
 |**shapeFillColor** | **String** | The color a shape is filled with, as 6 hex digits without `#`. Null for no fill. |  [optional] |
 |**checkCharacter** | **CheckCharacter** | The character that a ticked check box prints. |  [optional] |
 |**checkColor** | **String** | The color of the check mark, as 6 hex digits without `#`. Null uses the template's default. |  [optional] |

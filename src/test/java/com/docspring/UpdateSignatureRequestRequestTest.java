@@ -48,6 +48,22 @@ public class UpdateSignatureRequestRequestTest {
     }
 
     /**
+     * Test the property 'name'
+     */
+    @Test
+    public void nameTest() {
+        // TODO: test name
+    }
+
+    /**
+     * Test the property 'email'
+     */
+    @Test
+    public void emailTest() {
+        // TODO: test email
+    }
+
+    /**
      * Test the property 'metadata'
      */
     @Test
@@ -117,6 +133,14 @@ public class UpdateSignatureRequestRequestTest {
     @Test
     public void authPhoneNumberHashTest() {
         // TODO: test authPhoneNumberHash
+    }
+
+    /**
+     * Test the property 'accessCode'
+     */
+    @Test
+    public void accessCodeTest() {
+        // TODO: test accessCode
     }
 
 }

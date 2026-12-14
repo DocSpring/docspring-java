@@ -308,8 +308,7 @@ public class FieldOverride {
   private Integer shapeBorderWidth;
 
   public static final String JSON_PROPERTY_SHAPE_BORDER_COLOR = "shape_border_color";
-  @javax.annotation.Nullable
-  private String shapeBorderColor;
+  private JsonNullable<String> shapeBorderColor = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_SHAPE_FILL_COLOR = "shape_fill_color";
   private JsonNullable<String> shapeFillColor = JsonNullable.<String>undefined();
@@ -1703,27 +1702,35 @@ public class FieldOverride {
 
 
   public FieldOverride shapeBorderColor(@javax.annotation.Nullable String shapeBorderColor) {
-    this.shapeBorderColor = shapeBorderColor;
+    this.shapeBorderColor = JsonNullable.<String>of(shapeBorderColor);
     return this;
   }
 
   /**
-   * The color of a shape&#39;s border, as 6 hex digits without &#x60;#&#x60;.
+   * The color of a shape&#39;s border, as 6 hex digits without &#x60;#&#x60;. Null for no border on a shape with a fill color.
    * @return shapeBorderColor
    */
   @javax.annotation.Nullable
-  @JsonProperty(value = JSON_PROPERTY_SHAPE_BORDER_COLOR, required = false)
-  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+  @JsonIgnore
 
   public String getShapeBorderColor() {
-    return shapeBorderColor;
+        return shapeBorderColor.orElse(null);
   }
-
 
   @JsonProperty(value = JSON_PROPERTY_SHAPE_BORDER_COLOR, required = false)
   @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
-  public void setShapeBorderColor(@javax.annotation.Nullable String shapeBorderColor) {
+
+  public JsonNullable<String> getShapeBorderColor_JsonNullable() {
+    return shapeBorderColor;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_SHAPE_BORDER_COLOR)
+  public void setShapeBorderColor_JsonNullable(JsonNullable<String> shapeBorderColor) {
     this.shapeBorderColor = shapeBorderColor;
+  }
+
+  public void setShapeBorderColor(@javax.annotation.Nullable String shapeBorderColor) {
+    this.shapeBorderColor = JsonNullable.<String>of(shapeBorderColor);
   }
 
 
@@ -2310,7 +2317,7 @@ public class FieldOverride {
         Objects.equals(this.shapeType, fieldOverride.shapeType) &&
         Objects.equals(this.shapeSides, fieldOverride.shapeSides) &&
         Objects.equals(this.shapeBorderWidth, fieldOverride.shapeBorderWidth) &&
-        Objects.equals(this.shapeBorderColor, fieldOverride.shapeBorderColor) &&
+        equalsNullable(this.shapeBorderColor, fieldOverride.shapeBorderColor) &&
         equalsNullable(this.shapeFillColor, fieldOverride.shapeFillColor) &&
         Objects.equals(this.checkCharacter, fieldOverride.checkCharacter) &&
         equalsNullable(this.checkColor, fieldOverride.checkColor) &&
@@ -2337,7 +2344,7 @@ public class FieldOverride {
 
   @Override
   public int hashCode() {
-    return Objects.hash(_static, editable, hashCodeNullable(_default), title, required, hashCodeNullable(optionList), hashCodeNullable(optionLabels), printOptionLabels, combinedFieldNames, combinedFieldType, combinedFieldSeparator, combinedFieldFormat, integer, hashCodeNullable(includeTime), signatureAllowDraw, signatureAllowType, barcodeSymbology, combFillFromRight, combPadWithZeros, hidden, x, y, width, height, rotation, displayType, opacity, hashCodeNullable(dateTimeFormat), hashCodeNullable(typeface), hashCodeNullable(fontSize), characterSpacing, bold, uppercase, strikethrough, keepLeadingSpaces, overflow, multiline, hashCodeNullable(multilineLines), hashCodeNullable(maxLength), hashCodeNullable(color), hashCodeNullable(backgroundColor), alignment, vAlignment, comb, combNumberOfCells, combValueOffset, shapeType, shapeSides, shapeBorderWidth, shapeBorderColor, hashCodeNullable(shapeFillColor), checkCharacter, hashCodeNullable(checkColor), hashCodeNullable(qrcodeColor), hashCodeNullable(trueText), hashCodeNullable(falseText), hashCodeNullable(condition), stringConditionType, numberConditionType, hashCodeNullable(numberConditionRangeMin), hashCodeNullable(numberConditionRangeMax), numberConditionRangeExclusiveMin, numberConditionRangeExclusiveMax, invertBooleanCondition, hashCodeNullable(decimalPlaces), numberPart, imageScaleType, imageGravity);
+    return Objects.hash(_static, editable, hashCodeNullable(_default), title, required, hashCodeNullable(optionList), hashCodeNullable(optionLabels), printOptionLabels, combinedFieldNames, combinedFieldType, combinedFieldSeparator, combinedFieldFormat, integer, hashCodeNullable(includeTime), signatureAllowDraw, signatureAllowType, barcodeSymbology, combFillFromRight, combPadWithZeros, hidden, x, y, width, height, rotation, displayType, opacity, hashCodeNullable(dateTimeFormat), hashCodeNullable(typeface), hashCodeNullable(fontSize), characterSpacing, bold, uppercase, strikethrough, keepLeadingSpaces, overflow, multiline, hashCodeNullable(multilineLines), hashCodeNullable(maxLength), hashCodeNullable(color), hashCodeNullable(backgroundColor), alignment, vAlignment, comb, combNumberOfCells, combValueOffset, shapeType, shapeSides, shapeBorderWidth, hashCodeNullable(shapeBorderColor), hashCodeNullable(shapeFillColor), checkCharacter, hashCodeNullable(checkColor), hashCodeNullable(qrcodeColor), hashCodeNullable(trueText), hashCodeNullable(falseText), hashCodeNullable(condition), stringConditionType, numberConditionType, hashCodeNullable(numberConditionRangeMin), hashCodeNullable(numberConditionRangeMax), numberConditionRangeExclusiveMin, numberConditionRangeExclusiveMax, invertBooleanCondition, hashCodeNullable(decimalPlaces), numberPart, imageScaleType, imageGravity);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {

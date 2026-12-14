@@ -35,12 +35,14 @@ import com.docspring.JSON;
 
 
 /**
- * An upload of a PDF to your storage, such as an S3 bucket, or an email action&#39;s email.
+ * An upload of a PDF to your storage, such as an S3 bucket, an email action&#39;s email, or a Slack notification&#39;s message.
  */
 @JsonPropertyOrder({
   SubmissionAction.JSON_PROPERTY_ID,
   SubmissionAction.JSON_PROPERTY_INTEGRATION_ID,
   SubmissionAction.JSON_PROPERTY_EMAIL_ACTION_ID,
+  SubmissionAction.JSON_PROPERTY_SLACK_NOTIFICATION_ID,
+  SubmissionAction.JSON_PROPERTY_EVENT,
   SubmissionAction.JSON_PROPERTY_STATE,
   SubmissionAction.JSON_PROPERTY_ACTION_TYPE,
   SubmissionAction.JSON_PROPERTY_RESULT_DATA,
@@ -59,6 +61,14 @@ public class SubmissionAction {
   public static final String JSON_PROPERTY_EMAIL_ACTION_ID = "email_action_id";
   @javax.annotation.Nullable
   private String emailActionId;
+
+  public static final String JSON_PROPERTY_SLACK_NOTIFICATION_ID = "slack_notification_id";
+  @javax.annotation.Nullable
+  private String slackNotificationId;
+
+  public static final String JSON_PROPERTY_EVENT = "event";
+  @javax.annotation.Nullable
+  private String event;
 
   public static final String JSON_PROPERTY_STATE = "state";
   @javax.annotation.Nonnull
@@ -85,7 +95,7 @@ public class SubmissionAction {
   }
 
   /**
-   * The upload&#39;s ID.
+   * The ID of the upload, email or Slack message.
    * @return id
    */
   @javax.annotation.Nonnull
@@ -135,7 +145,7 @@ public class SubmissionAction {
   }
 
   /**
-   * The ID of the email action that sent the email. Null for an upload, or once the email action is deleted.
+   * The ID of the email action that sent the email. Null for an upload or a Slack message, or once the email action is deleted.
    * @return emailActionId
    */
   @javax.annotation.Nullable
@@ -154,13 +164,63 @@ public class SubmissionAction {
   }
 
 
+  public SubmissionAction slackNotificationId(@javax.annotation.Nullable String slackNotificationId) {
+    this.slackNotificationId = slackNotificationId;
+    return this;
+  }
+
+  /**
+   * The ID of the Slack notification that posted the message. Null for an upload or an email, or once the Slack notification is deleted.
+   * @return slackNotificationId
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_SLACK_NOTIFICATION_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getSlackNotificationId() {
+    return slackNotificationId;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_SLACK_NOTIFICATION_ID, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setSlackNotificationId(@javax.annotation.Nullable String slackNotificationId) {
+    this.slackNotificationId = slackNotificationId;
+  }
+
+
+  public SubmissionAction event(@javax.annotation.Nullable String event) {
+    this.event = event;
+    return this;
+  }
+
+  /**
+   * The event a Slack notification posted the message for, such as &#x60;submission.processed&#x60; or &#x60;signature_request.completed&#x60;. Null for an upload or an email.
+   * @return event
+   */
+  @javax.annotation.Nullable
+  @JsonProperty(value = JSON_PROPERTY_EVENT, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public String getEvent() {
+    return event;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_EVENT, required = false)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setEvent(@javax.annotation.Nullable String event) {
+    this.event = event;
+  }
+
+
   public SubmissionAction state(@javax.annotation.Nonnull SubmissionActionState state) {
     this.state = state;
     return this;
   }
 
   /**
-   * &#x60;pending&#x60; until the upload or email has run, then &#x60;processed&#x60;. &#x60;failed&#x60;: your storage or the email service rejected it. &#x60;error&#x60;: it failed in DocSpring.
+   * &#x60;pending&#x60; until the upload, email or Slack message has run, then &#x60;processed&#x60;. &#x60;failed&#x60;: your storage, the email service or Slack rejected it. &#x60;error&#x60;: it failed in DocSpring.
    * @return state
    */
   @javax.annotation.Nonnull
@@ -185,7 +245,7 @@ public class SubmissionAction {
   }
 
   /**
-   * The kind of storage, such as &#x60;aws_s3_upload&#x60; for an S3 bucket, or &#x60;email&#x60; for an email action&#39;s email.
+   * The kind of storage, such as &#x60;aws_s3_upload&#x60; for an S3 bucket, &#x60;email&#x60; for an email action&#39;s email, or &#x60;slack_webhook&#x60; for a Slack notification&#39;s message.
    * @return actionType
    */
   @javax.annotation.Nonnull
@@ -218,7 +278,7 @@ public class SubmissionAction {
   }
 
   /**
-   * Where the PDF was uploaded, such as the S3 bucket and key. For an email: its &#x60;subject&#x60;, &#x60;recipients&#x60;, each with its &#x60;address&#x60;, &#x60;kind&#x60; (&#x60;to&#x60;, &#x60;cc&#x60; or &#x60;bcc&#x60;), &#x60;source&#x60;, &#x60;field&#x60; or &#x60;metadata&#x60; when the address came from one, and &#x60;status&#x60; (&#x60;sent&#x60;, &#x60;delivered&#x60;, &#x60;bounced&#x60;, &#x60;complained&#x60;, &#x60;skipped&#x60; and others), &#x60;sent_at&#x60;, &#x60;delivery&#x60;, and &#x60;files&#x60; (the files it sent: &#x60;pdf&#x60;, &#x60;docx&#x60;, &#x60;odt&#x60;). An email whose submission didn&#39;t meet the email action&#39;s &#x60;send_when&#x60; conditions has only &#x60;skipped&#x60;, &#x60;conditions_not_met&#x60;, and its state is &#x60;processed&#x60;. An email whose submission made none of the files the email action sends has &#x60;skipped&#x60;, &#x60;no_files&#x60; and the action&#39;s &#x60;file_formats&#x60;, and its state is &#x60;processed&#x60; too. When the submission&#39;s data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null.
+   * Where the PDF was uploaded, such as the S3 bucket and key. For an email: its &#x60;subject&#x60;, &#x60;recipients&#x60;, each with its &#x60;address&#x60;, &#x60;kind&#x60; (&#x60;to&#x60;, &#x60;cc&#x60; or &#x60;bcc&#x60;), &#x60;source&#x60;, &#x60;field&#x60; or &#x60;metadata&#x60; when the address came from one, and &#x60;status&#x60; (&#x60;sent&#x60;, &#x60;delivered&#x60;, &#x60;bounced&#x60;, &#x60;complained&#x60;, &#x60;skipped&#x60; and others), &#x60;sent_at&#x60;, &#x60;delivery&#x60;, and &#x60;files&#x60; (the files it sent: &#x60;pdf&#x60;, &#x60;docx&#x60;, &#x60;odt&#x60;). An email whose submission didn&#39;t meet the email action&#39;s &#x60;send_when&#x60; conditions has only &#x60;skipped&#x60;, &#x60;conditions_not_met&#x60;, and its state is &#x60;processed&#x60;. An email whose submission made none of the files the email action sends has &#x60;skipped&#x60;, &#x60;no_files&#x60; and the action&#39;s &#x60;file_formats&#x60;, and its state is &#x60;processed&#x60; too. When the submission&#39;s data is left out (a batch, or a webhook without submission data), the subject and the addresses that came from fields or metadata are null. For a Slack message: the &#x60;message&#x60; that was posted and Slack&#39;s &#x60;response_code&#x60;, or &#x60;response_code&#x60; and &#x60;response_body&#x60; when Slack refused it, or only &#x60;skipped&#x60; when the Slack notification was deleted or turned off before the message was posted. The &#x60;message&#x60; is null when the submission&#39;s data is left out.
    * @return resultData
    */
   @javax.annotation.Nonnull
@@ -243,7 +303,7 @@ public class SubmissionAction {
   }
 
   /**
-   * Why the upload failed, when &#x60;state&#x60; is &#x60;failed&#x60; or &#x60;error&#x60;.
+   * Why the upload, email or Slack message failed, when &#x60;state&#x60; is &#x60;failed&#x60; or &#x60;error&#x60;, or why a Slack message was skipped.
    * @return errorMessage
    */
   @javax.annotation.Nullable
@@ -314,6 +374,8 @@ public class SubmissionAction {
     return Objects.equals(this.id, submissionAction.id) &&
         Objects.equals(this.integrationId, submissionAction.integrationId) &&
         Objects.equals(this.emailActionId, submissionAction.emailActionId) &&
+        Objects.equals(this.slackNotificationId, submissionAction.slackNotificationId) &&
+        Objects.equals(this.event, submissionAction.event) &&
         Objects.equals(this.state, submissionAction.state) &&
         Objects.equals(this.actionType, submissionAction.actionType) &&
         Objects.equals(this.resultData, submissionAction.resultData) &&
@@ -323,7 +385,7 @@ public class SubmissionAction {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, integrationId, emailActionId, state, actionType, resultData, errorMessage, additionalProperties);
+    return Objects.hash(id, integrationId, emailActionId, slackNotificationId, event, state, actionType, resultData, errorMessage, additionalProperties);
   }
 
   @Override
@@ -333,6 +395,8 @@ public class SubmissionAction {
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
     sb.append("    integrationId: ").append(toIndentedString(integrationId)).append("\n");
     sb.append("    emailActionId: ").append(toIndentedString(emailActionId)).append("\n");
+    sb.append("    slackNotificationId: ").append(toIndentedString(slackNotificationId)).append("\n");
+    sb.append("    event: ").append(toIndentedString(event)).append("\n");
     sb.append("    state: ").append(toIndentedString(state)).append("\n");
     sb.append("    actionType: ").append(toIndentedString(actionType)).append("\n");
     sb.append("    resultData: ").append(toIndentedString(resultData)).append("\n");

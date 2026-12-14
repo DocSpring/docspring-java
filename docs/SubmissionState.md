@@ -31,5 +31,7 @@
 
 * `DECLINED` (value: `"declined"`)
 
+* `CANCELLED` (value: `"cancelled"`)
+
 
 

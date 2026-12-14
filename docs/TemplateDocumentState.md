@@ -23,5 +23,9 @@
 
 * `CONVERSION_FAILED` (value: `"conversion_failed"`)
 
+* `NOT_XFA_FORM` (value: `"not_xfa_form"`)
+
+* `UNREADABLE_XFA_FORM` (value: `"unreadable_xfa_form"`)
+
 
 

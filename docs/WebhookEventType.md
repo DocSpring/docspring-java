@@ -39,6 +39,8 @@
 
 * `SUBMISSION_EXPIRED` (value: `"submission.expired"`)
 
+* `SUBMISSION_CANCELLED` (value: `"submission.cancelled"`)
+
 * `SIGNATURE_REQUEST_UPDATED` (value: `"signature_request.updated"`)
 
 * `COMBINED_PDF_EXPIRED` (value: `"combined_pdf.expired"`)

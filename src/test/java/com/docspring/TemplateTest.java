@@ -366,6 +366,14 @@ public class TemplateTest {
     }
 
     /**
+     * Test the property 'signatureRequestDisclosureUrl'
+     */
+    @Test
+    public void signatureRequestDisclosureUrlTest() {
+        // TODO: test signatureRequestDisclosureUrl
+    }
+
+    /**
      * Test the property 'signatureRequestEmailAttachments'
      */
     @Test
@@ -451,14 +459,6 @@ public class TemplateTest {
     @Test
     public void formSectionsInOrderTest() {
         // TODO: test formSectionsInOrder
-    }
-
-    /**
-     * Test the property 'hasSlackWebhookUrl'
-     */
-    @Test
-    public void hasSlackWebhookUrlTest() {
-        // TODO: test hasSlackWebhookUrl
     }
 
     /**
@@ -627,6 +627,14 @@ public class TemplateTest {
     @Test
     public void overrideAccountExpiryTest() {
         // TODO: test overrideAccountExpiry
+    }
+
+    /**
+     * Test the property 'singleUse'
+     */
+    @Test
+    public void singleUseTest() {
+        // TODO: test singleUse
     }
 
 }

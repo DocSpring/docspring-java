@@ -12,6 +12,7 @@ docs/AskSupportHelpRequest.md
 docs/AuthenticationCheck.md
 docs/BarcodeSymbology.md
 docs/Base64JobSource.md
+docs/CancelSubmissionRequest.md
 docs/CheckCharacter.md
 docs/Client.md
 docs/CombinedFieldType.md
@@ -27,6 +28,7 @@ docs/CombinedPdfState.md
 docs/CompressPdfRequest.md
 docs/CopyTemplateRequest.md
 docs/CreateAccountEmailActionRequest.md
+docs/CreateAccountSlackNotificationRequest.md
 docs/CreateCombinedPdfRequest.md
 docs/CreateCustomFileFromUploadRequest.md
 docs/CreateEmailActionRequest.md
@@ -34,6 +36,7 @@ docs/CreateEmailDomainRequest.md
 docs/CreateFolderRequest.md
 docs/CreateSignatureRequestEventRequest.md
 docs/CreateSignatureRequestTokenRequest.md
+docs/CreateSlackNotificationRequest.md
 docs/CreateSubmissionBatchRequest.md
 docs/CreateSubmissionRequest.md
 docs/CreateTemplatePreviewRequest.md
@@ -161,6 +164,13 @@ docs/SignatureRequestState.md
 docs/SignatureRequestToken.md
 docs/SignatureRequestTokenType.md
 docs/SigningOrder.md
+docs/SlackNotification.md
+docs/SlackNotificationCustomization.md
+docs/SlackNotificationEvent.md
+docs/SlackNotificationList.md
+docs/SlackNotificationSetting.md
+docs/SlackNotificationSubmissionType.md
+docs/SlackNotificationTestMessage.md
 docs/SplitPdfRequest.md
 docs/StringConditionType.md
 docs/Submission.md
@@ -252,9 +262,12 @@ docs/TextOverflow.md
 docs/TextVerticalAlignment.md
 docs/Typeface.md
 docs/UpdateAccountEmailActionRequest.md
+docs/UpdateAccountSlackNotificationRequest.md
 docs/UpdateEmailActionCustomizationRequest.md
 docs/UpdateEmailActionRequest.md
 docs/UpdateSignatureRequestRequest.md
+docs/UpdateSlackNotificationCustomizationRequest.md
+docs/UpdateSlackNotificationRequest.md
 docs/UpdateTemplateDocumentRequest.md
 docs/UpdateTemplateFieldsRequest.md
 docs/UpdateTemplateRequest.md
@@ -291,6 +304,7 @@ src/main/java/com/docspring/AskSupportHelpRequest.java
 src/main/java/com/docspring/AuthenticationCheck.java
 src/main/java/com/docspring/BarcodeSymbology.java
 src/main/java/com/docspring/Base64JobSource.java
+src/main/java/com/docspring/CancelSubmissionRequest.java
 src/main/java/com/docspring/CheckCharacter.java
 src/main/java/com/docspring/Client.java
 src/main/java/com/docspring/CombinedFieldType.java
@@ -307,6 +321,7 @@ src/main/java/com/docspring/CompressPdfRequest.java
 src/main/java/com/docspring/Configuration.java
 src/main/java/com/docspring/CopyTemplateRequest.java
 src/main/java/com/docspring/CreateAccountEmailActionRequest.java
+src/main/java/com/docspring/CreateAccountSlackNotificationRequest.java
 src/main/java/com/docspring/CreateCombinedPdfRequest.java
 src/main/java/com/docspring/CreateCustomFileFromUploadRequest.java
 src/main/java/com/docspring/CreateEmailActionRequest.java
@@ -314,6 +329,7 @@ src/main/java/com/docspring/CreateEmailDomainRequest.java
 src/main/java/com/docspring/CreateFolderRequest.java
 src/main/java/com/docspring/CreateSignatureRequestEventRequest.java
 src/main/java/com/docspring/CreateSignatureRequestTokenRequest.java
+src/main/java/com/docspring/CreateSlackNotificationRequest.java
 src/main/java/com/docspring/CreateSubmissionBatchRequest.java
 src/main/java/com/docspring/CreateSubmissionRequest.java
 src/main/java/com/docspring/CreateTemplatePreviewRequest.java
@@ -449,6 +465,13 @@ src/main/java/com/docspring/SignatureRequestState.java
 src/main/java/com/docspring/SignatureRequestToken.java
 src/main/java/com/docspring/SignatureRequestTokenType.java
 src/main/java/com/docspring/SigningOrder.java
+src/main/java/com/docspring/SlackNotification.java
+src/main/java/com/docspring/SlackNotificationCustomization.java
+src/main/java/com/docspring/SlackNotificationEvent.java
+src/main/java/com/docspring/SlackNotificationList.java
+src/main/java/com/docspring/SlackNotificationSetting.java
+src/main/java/com/docspring/SlackNotificationSubmissionType.java
+src/main/java/com/docspring/SlackNotificationTestMessage.java
 src/main/java/com/docspring/SplitPdfRequest.java
 src/main/java/com/docspring/StringConditionType.java
 src/main/java/com/docspring/StringUtil.java
@@ -541,9 +564,12 @@ src/main/java/com/docspring/TextOverflow.java
 src/main/java/com/docspring/TextVerticalAlignment.java
 src/main/java/com/docspring/Typeface.java
 src/main/java/com/docspring/UpdateAccountEmailActionRequest.java
+src/main/java/com/docspring/UpdateAccountSlackNotificationRequest.java
 src/main/java/com/docspring/UpdateEmailActionCustomizationRequest.java
 src/main/java/com/docspring/UpdateEmailActionRequest.java
 src/main/java/com/docspring/UpdateSignatureRequestRequest.java
+src/main/java/com/docspring/UpdateSlackNotificationCustomizationRequest.java
+src/main/java/com/docspring/UpdateSlackNotificationRequest.java
 src/main/java/com/docspring/UpdateTemplateDocumentRequest.java
 src/main/java/com/docspring/UpdateTemplateFieldsRequest.java
 src/main/java/com/docspring/UpdateTemplateRequest.java
@@ -571,6 +597,7 @@ src/test/java/com/docspring/AskSupportHelpRequestTest.java
 src/test/java/com/docspring/AuthenticationCheckTest.java
 src/test/java/com/docspring/BarcodeSymbologyTest.java
 src/test/java/com/docspring/Base64JobSourceTest.java
+src/test/java/com/docspring/CancelSubmissionRequestTest.java
 src/test/java/com/docspring/CheckCharacterTest.java
 src/test/java/com/docspring/ClientTest.java
 src/test/java/com/docspring/CombinedFieldTypeTest.java
@@ -586,6 +613,7 @@ src/test/java/com/docspring/CombinedPdfTest.java
 src/test/java/com/docspring/CompressPdfRequestTest.java
 src/test/java/com/docspring/CopyTemplateRequestTest.java
 src/test/java/com/docspring/CreateAccountEmailActionRequestTest.java
+src/test/java/com/docspring/CreateAccountSlackNotificationRequestTest.java
 src/test/java/com/docspring/CreateCombinedPdfRequestTest.java
 src/test/java/com/docspring/CreateCustomFileFromUploadRequestTest.java
 src/test/java/com/docspring/CreateEmailActionRequestTest.java
@@ -593,6 +621,7 @@ src/test/java/com/docspring/CreateEmailDomainRequestTest.java
 src/test/java/com/docspring/CreateFolderRequestTest.java
 src/test/java/com/docspring/CreateSignatureRequestEventRequestTest.java
 src/test/java/com/docspring/CreateSignatureRequestTokenRequestTest.java
+src/test/java/com/docspring/CreateSlackNotificationRequestTest.java
 src/test/java/com/docspring/CreateSubmissionBatchRequestTest.java
 src/test/java/com/docspring/CreateSubmissionRequestTest.java
 src/test/java/com/docspring/CreateTemplatePreviewRequestTest.java
@@ -720,6 +749,13 @@ src/test/java/com/docspring/SignatureRequestTest.java
 src/test/java/com/docspring/SignatureRequestTokenTest.java
 src/test/java/com/docspring/SignatureRequestTokenTypeTest.java
 src/test/java/com/docspring/SigningOrderTest.java
+src/test/java/com/docspring/SlackNotificationCustomizationTest.java
+src/test/java/com/docspring/SlackNotificationEventTest.java
+src/test/java/com/docspring/SlackNotificationListTest.java
+src/test/java/com/docspring/SlackNotificationSettingTest.java
+src/test/java/com/docspring/SlackNotificationSubmissionTypeTest.java
+src/test/java/com/docspring/SlackNotificationTest.java
+src/test/java/com/docspring/SlackNotificationTestMessageTest.java
 src/test/java/com/docspring/SplitPdfRequestTest.java
 src/test/java/com/docspring/StringConditionTypeTest.java
 src/test/java/com/docspring/SubmissionActionStateTest.java
@@ -811,9 +847,12 @@ src/test/java/com/docspring/TextOverflowTest.java
 src/test/java/com/docspring/TextVerticalAlignmentTest.java
 src/test/java/com/docspring/TypefaceTest.java
 src/test/java/com/docspring/UpdateAccountEmailActionRequestTest.java
+src/test/java/com/docspring/UpdateAccountSlackNotificationRequestTest.java
 src/test/java/com/docspring/UpdateEmailActionCustomizationRequestTest.java
 src/test/java/com/docspring/UpdateEmailActionRequestTest.java
 src/test/java/com/docspring/UpdateSignatureRequestRequestTest.java
+src/test/java/com/docspring/UpdateSlackNotificationCustomizationRequestTest.java
+src/test/java/com/docspring/UpdateSlackNotificationRequestTest.java
 src/test/java/com/docspring/UpdateTemplateDocumentRequestTest.java
 src/test/java/com/docspring/UpdateTemplateFieldsRequestTest.java
 src/test/java/com/docspring/UpdateTemplateRequestTest.java

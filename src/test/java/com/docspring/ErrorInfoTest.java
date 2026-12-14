@@ -162,4 +162,12 @@ public class ErrorInfoTest {
         // TODO: test jobId
     }
 
+    /**
+     * Test the property 'slackNotificationId'
+     */
+    @Test
+    public void slackNotificationIdTest() {
+        // TODO: test slackNotificationId
+    }
+
 }

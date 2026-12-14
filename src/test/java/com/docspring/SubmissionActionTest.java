@@ -67,6 +67,22 @@ public class SubmissionActionTest {
     }
 
     /**
+     * Test the property 'slackNotificationId'
+     */
+    @Test
+    public void slackNotificationIdTest() {
+        // TODO: test slackNotificationId
+    }
+
+    /**
+     * Test the property 'event'
+     */
+    @Test
+    public void eventTest() {
+        // TODO: test event
+    }
+
+    /**
      * Test the property 'state'
      */
     @Test

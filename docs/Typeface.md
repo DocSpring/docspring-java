@@ -37,7 +37,7 @@
 
 * `DANCING_SCRIPT` (value: `"Dancing Script"`)
 
-* `LOVTONY_SCRIPT` (value: `"Lovtony Script"`)
+* `MRS_SAINT_DELAFIELD` (value: `"Mrs Saint Delafield"`)
 
 
 

@@ -85,6 +85,9 @@ public final class ErrorCode {
   public static final ErrorCode DAILY_EMAIL_LIMIT_REACHED = known("daily_email_limit_reached");
 
 
+  public static final ErrorCode SENT_RECENTLY = known("sent_recently");
+
+
   public static final ErrorCode SUPPORT_FEEDBACK_LIMIT_REACHED = known("support_feedback_limit_reached");
 
 

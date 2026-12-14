@@ -155,6 +155,14 @@ public class SignatureRequestInputTest {
     }
 
     /**
+     * Test the property 'accessCode'
+     */
+    @Test
+    public void accessCodeTest() {
+        // TODO: test accessCode
+    }
+
+    /**
      * Test the property 'ignoreUnknownFields'
      */
     @Test

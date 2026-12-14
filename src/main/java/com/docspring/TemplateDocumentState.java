@@ -58,6 +58,12 @@ public final class TemplateDocumentState {
   public static final TemplateDocumentState CONVERSION_FAILED = known("conversion_failed");
 
 
+  public static final TemplateDocumentState NOT_XFA_FORM = known("not_xfa_form");
+
+
+  public static final TemplateDocumentState UNREADABLE_XFA_FORM = known("unreadable_xfa_form");
+
+
   private final String value;
 
   private TemplateDocumentState(String value) {

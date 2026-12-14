@@ -55,6 +55,7 @@ import com.docspring.JSON;
   SignatureRequestInput.JSON_PROPERTY_AUTH_USER_ID_HASH,
   SignatureRequestInput.JSON_PROPERTY_AUTH_USERNAME_HASH,
   SignatureRequestInput.JSON_PROPERTY_AUTH_PHONE_NUMBER_HASH,
+  SignatureRequestInput.JSON_PROPERTY_ACCESS_CODE,
   SignatureRequestInput.JSON_PROPERTY_IGNORE_UNKNOWN_FIELDS,
   SignatureRequestInput.JSON_PROPERTY_PREFILLED_VALUES_EDITABLE,
   SignatureRequestInput.JSON_PROPERTY_SEND_EMAIL,
@@ -105,6 +106,9 @@ public class SignatureRequestInput {
 
   public static final String JSON_PROPERTY_AUTH_PHONE_NUMBER_HASH = "auth_phone_number_hash";
   private JsonNullable<String> authPhoneNumberHash = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_ACCESS_CODE = "access_code";
+  private JsonNullable<String> accessCode = JsonNullable.<String>undefined();
 
   public static final String JSON_PROPERTY_IGNORE_UNKNOWN_FIELDS = "ignore_unknown_fields";
   @javax.annotation.Nullable
@@ -531,6 +535,39 @@ public class SignatureRequestInput {
   }
 
 
+  public SignatureRequestInput accessCode(@javax.annotation.Nullable String accessCode) {
+    this.accessCode = JsonNullable.<String>of(accessCode);
+    return this;
+  }
+
+  /**
+   * A code the person has to enter before the signing page shows them anything: the document, its fields and the questions it asks first. Give it to them yourself, by phone or in person: DocSpring never sends it, keeps only a hash of it and never returns it (&#x60;access_code_required&#x60; says whether one is set). After 5 wrong codes their links are locked until you email them their link again (&#x60;POST /signature_requests/{signature_request_id}/send&#x60;) or change their name, email address or access code. A new token doesn&#39;t unlock them.
+   * @return accessCode
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+
+  public String getAccessCode() {
+        return accessCode.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_ACCESS_CODE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getAccessCode_JsonNullable() {
+    return accessCode;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_ACCESS_CODE)
+  public void setAccessCode_JsonNullable(JsonNullable<String> accessCode) {
+    this.accessCode = accessCode;
+  }
+
+  public void setAccessCode(@javax.annotation.Nullable String accessCode) {
+    this.accessCode = JsonNullable.<String>of(accessCode);
+  }
+
+
   public SignatureRequestInput ignoreUnknownFields(@javax.annotation.Nullable Boolean ignoreUnknownFields) {
     this.ignoreUnknownFields = ignoreUnknownFields;
     return this;
@@ -656,6 +693,7 @@ public class SignatureRequestInput {
         equalsNullable(this.authUserIdHash, signatureRequestInput.authUserIdHash) &&
         equalsNullable(this.authUsernameHash, signatureRequestInput.authUsernameHash) &&
         equalsNullable(this.authPhoneNumberHash, signatureRequestInput.authPhoneNumberHash) &&
+        equalsNullable(this.accessCode, signatureRequestInput.accessCode) &&
         Objects.equals(this.ignoreUnknownFields, signatureRequestInput.ignoreUnknownFields) &&
         Objects.equals(this.prefilledValuesEditable, signatureRequestInput.prefilledValuesEditable) &&
         Objects.equals(this.sendEmail, signatureRequestInput.sendEmail) &&
@@ -668,7 +706,7 @@ public class SignatureRequestInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(hashCodeNullable(name), hashCodeNullable(email), fields, metadata, role, authType, authSecondFactorType, hashCodeNullable(authProvider), hashCodeNullable(authSessionStartedAt), hashCodeNullable(authSessionIdHash), hashCodeNullable(authUserIdHash), hashCodeNullable(authUsernameHash), hashCodeNullable(authPhoneNumberHash), ignoreUnknownFields, prefilledValuesEditable, sendEmail, signingStep);
+    return Objects.hash(hashCodeNullable(name), hashCodeNullable(email), fields, metadata, role, authType, authSecondFactorType, hashCodeNullable(authProvider), hashCodeNullable(authSessionStartedAt), hashCodeNullable(authSessionIdHash), hashCodeNullable(authUserIdHash), hashCodeNullable(authUsernameHash), hashCodeNullable(authPhoneNumberHash), hashCodeNullable(accessCode), ignoreUnknownFields, prefilledValuesEditable, sendEmail, signingStep);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -695,6 +733,7 @@ public class SignatureRequestInput {
     sb.append("    authUserIdHash: ").append(toIndentedString(authUserIdHash)).append("\n");
     sb.append("    authUsernameHash: ").append(toIndentedString(authUsernameHash)).append("\n");
     sb.append("    authPhoneNumberHash: ").append(toIndentedString(authPhoneNumberHash)).append("\n");
+    sb.append("    accessCode: ").append(toIndentedString(accessCode)).append("\n");
     sb.append("    ignoreUnknownFields: ").append(toIndentedString(ignoreUnknownFields)).append("\n");
     sb.append("    prefilledValuesEditable: ").append(toIndentedString(prefilledValuesEditable)).append("\n");
     sb.append("    sendEmail: ").append(toIndentedString(sendEmail)).append("\n");

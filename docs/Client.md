@@ -7,9 +7,11 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**addPageNumbers**](Client.md#addPageNumbers) | **POST** /jobs/add_page_numbers | Add page numbers |
 | [**addTemplateFields**](Client.md#addTemplateFields) | **POST** /templates/{template_id}/fields | Add fields to a template |
 | [**askSupportHelp**](Client.md#askSupportHelp) | **POST** /support/help | Ask for help |
+| [**cancelSubmission**](Client.md#cancelSubmission) | **POST** /submissions/{submission_id}/cancel | Cancel a submission's signature requests |
 | [**compressPdf**](Client.md#compressPdf) | **POST** /jobs/compress_pdf | Compress a PDF |
 | [**copyTemplate**](Client.md#copyTemplate) | **POST** /templates/{template_id}/copy | Copy a template |
 | [**createAccountEmailAction**](Client.md#createAccountEmailAction) | **POST** /email_actions | Create an account email action |
+| [**createAccountSlackNotification**](Client.md#createAccountSlackNotification) | **POST** /slack_notifications | Create an account Slack notification |
 | [**createCombinedPdf**](Client.md#createCombinedPdf) | **POST** /combined_pdfs | Combine PDFs |
 | [**createCustomFileFromUpload**](Client.md#createCustomFileFromUpload) | **POST** /custom_files | Create a custom file from an upload |
 | [**createEmailAction**](Client.md#createEmailAction) | **POST** /templates/{template_id}/email_actions | Create an email action |
@@ -17,19 +19,23 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**createFolder**](Client.md#createFolder) | **POST** /folders | Create a folder |
 | [**createSignatureRequestEvent**](Client.md#createSignatureRequestEvent) | **POST** /signature_requests/{signature_request_id}/events | Record a signature request event |
 | [**createSignatureRequestToken**](Client.md#createSignatureRequestToken) | **POST** /signature_requests/{signature_request_id}/tokens | Create a signature request token |
-| [**createSubmission**](Client.md#createSubmission) | **POST** /templates/{template_id}/submissions | Generate a PDF |
-| [**createSubmissionBatch**](Client.md#createSubmissionBatch) | **POST** /submissions/batches | Generate PDFs in a batch |
+| [**createSlackNotification**](Client.md#createSlackNotification) | **POST** /templates/{template_id}/slack_notifications | Create a Slack notification |
+| [**createSubmission**](Client.md#createSubmission) | **POST** /templates/{template_id}/submissions | Create a submission |
+| [**createSubmissionBatch**](Client.md#createSubmissionBatch) | **POST** /submissions/batches | Create a submission batch |
 | [**createTemplate**](Client.md#createTemplate) | **POST** /templates | Create a template |
 | [**createTemplatePreview**](Client.md#createTemplatePreview) | **POST** /templates/{template_id}/previews | Preview a template with data |
 | [**createWebhook**](Client.md#createWebhook) | **POST** /webhooks | Create a webhook |
 | [**decryptPdf**](Client.md#decryptPdf) | **POST** /jobs/decrypt_pdf | Decrypt a PDF |
 | [**deleteAccountEmailAction**](Client.md#deleteAccountEmailAction) | **DELETE** /email_actions/{email_action_id} | Delete an account email action |
+| [**deleteAccountSlackNotification**](Client.md#deleteAccountSlackNotification) | **DELETE** /slack_notifications/{slack_notification_id} | Delete an account Slack notification |
 | [**deleteCustomFile**](Client.md#deleteCustomFile) | **DELETE** /custom_files/{custom_file_id} | Delete a custom file |
 | [**deleteEmailAction**](Client.md#deleteEmailAction) | **DELETE** /templates/{template_id}/email_actions/{email_action_id} | Delete an email action |
 | [**deleteEmailActionCustomization**](Client.md#deleteEmailActionCustomization) | **DELETE** /templates/{template_id}/email_actions/{email_action_id}/customization | Reset an account email action's customization |
 | [**deleteEmailDomain**](Client.md#deleteEmailDomain) | **DELETE** /email_domains/{email_domain_id} | Remove an email domain |
 | [**deleteFolder**](Client.md#deleteFolder) | **DELETE** /folders/{folder_id} | Delete a folder |
 | [**deleteJob**](Client.md#deleteJob) | **DELETE** /jobs/{job_id} | Delete a job |
+| [**deleteSlackNotification**](Client.md#deleteSlackNotification) | **DELETE** /templates/{template_id}/slack_notifications/{slack_notification_id} | Delete a Slack notification |
+| [**deleteSlackNotificationCustomization**](Client.md#deleteSlackNotificationCustomization) | **DELETE** /templates/{template_id}/slack_notifications/{slack_notification_id}/customization | Reset an account Slack notification's customization |
 | [**deleteTemplate**](Client.md#deleteTemplate) | **DELETE** /templates/{template_id} | Delete a template |
 | [**deleteWebhook**](Client.md#deleteWebhook) | **DELETE** /webhooks/{webhook_id} | Delete a webhook |
 | [**encryptPdf**](Client.md#encryptPdf) | **POST** /jobs/encrypt_pdf | Encrypt a PDF |
@@ -40,6 +46,7 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**generateSubmissionFiles**](Client.md#generateSubmissionFiles) | **POST** /submissions/{submission_id}/generate_files | Generate more files |
 | [**generateSubmissionPreview**](Client.md#generateSubmissionPreview) | **POST** /submissions/{submission_id}/generate_preview | Generate a preview PDF |
 | [**getAccountEmailAction**](Client.md#getAccountEmailAction) | **GET** /email_actions/{email_action_id} | Get an account email action |
+| [**getAccountSlackNotification**](Client.md#getAccountSlackNotification) | **GET** /slack_notifications/{slack_notification_id} | Get an account Slack notification |
 | [**getCombinedPdf**](Client.md#getCombinedPdf) | **GET** /combined_pdfs/{combined_pdf_id} | Get a combined PDF |
 | [**getCustomFile**](Client.md#getCustomFile) | **GET** /custom_files/{custom_file_id} | Get a custom file |
 | [**getEmailAction**](Client.md#getEmailAction) | **GET** /templates/{template_id}/email_actions/{email_action_id} | Get an email action |
@@ -48,6 +55,7 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**getJob**](Client.md#getJob) | **GET** /jobs/{job_id} | Get a job |
 | [**getPresignUrl**](Client.md#getPresignUrl) | **GET** /uploads/presign | Get a presigned URL to upload a file |
 | [**getSignatureRequest**](Client.md#getSignatureRequest) | **GET** /signature_requests/{signature_request_id} | Get a signature request |
+| [**getSlackNotification**](Client.md#getSlackNotification) | **GET** /templates/{template_id}/slack_notifications/{slack_notification_id} | Get a Slack notification |
 | [**getSubmission**](Client.md#getSubmission) | **GET** /submissions/{submission_id} | Get a submission |
 | [**getSubmissionBatch**](Client.md#getSubmissionBatch) | **GET** /submissions/batches/{submission_batch_id} | Get a batch |
 | [**getSupportHelp**](Client.md#getSupportHelp) | **GET** /support/help/{support_help_id} | Get a help request |
@@ -62,12 +70,14 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**htmlToPdf**](Client.md#htmlToPdf) | **POST** /jobs/html_to_pdf | Convert HTML to a PDF |
 | [**imagesToPdf**](Client.md#imagesToPdf) | **POST** /jobs/images_to_pdf | Convert images to a PDF |
 | [**listAccountEmailActions**](Client.md#listAccountEmailActions) | **GET** /email_actions | List account email actions |
+| [**listAccountSlackNotifications**](Client.md#listAccountSlackNotifications) | **GET** /slack_notifications | List account Slack notifications |
 | [**listCombinedPdfs**](Client.md#listCombinedPdfs) | **GET** /combined_pdfs | List combined PDFs |
 | [**listCustomFiles**](Client.md#listCustomFiles) | **GET** /custom_files | List custom files |
 | [**listEmailActions**](Client.md#listEmailActions) | **GET** /templates/{template_id}/email_actions | List email actions |
 | [**listEmailDomains**](Client.md#listEmailDomains) | **GET** /email_domains | List email domains |
 | [**listFolders**](Client.md#listFolders) | **GET** /folders | List folders |
 | [**listJobs**](Client.md#listJobs) | **GET** /jobs | List jobs |
+| [**listSlackNotifications**](Client.md#listSlackNotifications) | **GET** /templates/{template_id}/slack_notifications | List Slack notifications |
 | [**listSubmissions**](Client.md#listSubmissions) | **GET** /submissions | List submissions |
 | [**listSupportTickets**](Client.md#listSupportTickets) | **GET** /support/tickets | List support tickets |
 | [**listTemplateFields**](Client.md#listTemplateFields) | **GET** /templates/{template_id}/fields | List a template's fields |
@@ -88,14 +98,20 @@ All URIs are relative to *https://sync.api.docspring.com/api/v2*
 | [**restoreTemplateVersion**](Client.md#restoreTemplateVersion) | **POST** /templates/{template_id}/restore_version | Restore a template version |
 | [**rotatePages**](Client.md#rotatePages) | **POST** /jobs/rotate_pages | Rotate pages |
 | [**sendAccountEmailActionTestEmail**](Client.md#sendAccountEmailActionTestEmail) | **POST** /email_actions/{email_action_id}/test_email | Send a test email for an account email action |
+| [**sendAccountSlackNotificationTestMessage**](Client.md#sendAccountSlackNotificationTestMessage) | **POST** /slack_notifications/{slack_notification_id}/test_message | Send a test message for an account Slack notification |
 | [**sendEmailActionTestEmail**](Client.md#sendEmailActionTestEmail) | **POST** /templates/{template_id}/email_actions/{email_action_id}/test_email | Send a test email |
+| [**sendSignatureRequest**](Client.md#sendSignatureRequest) | **POST** /signature_requests/{signature_request_id}/send | Send a signature request |
+| [**sendSlackNotificationTestMessage**](Client.md#sendSlackNotificationTestMessage) | **POST** /templates/{template_id}/slack_notifications/{slack_notification_id}/test_message | Send a test Slack message |
 | [**sendSupportFeedback**](Client.md#sendSupportFeedback) | **POST** /support/feedback | Send feedback |
 | [**splitPdf**](Client.md#splitPdf) | **POST** /jobs/split_pdf | Split a PDF |
 | [**testAuthentication**](Client.md#testAuthentication) | **GET** /authentication | Test authentication |
 | [**updateAccountEmailAction**](Client.md#updateAccountEmailAction) | **PUT** /email_actions/{email_action_id} | Update an account email action |
+| [**updateAccountSlackNotification**](Client.md#updateAccountSlackNotification) | **PUT** /slack_notifications/{slack_notification_id} | Update an account Slack notification |
 | [**updateEmailAction**](Client.md#updateEmailAction) | **PUT** /templates/{template_id}/email_actions/{email_action_id} | Update an email action |
 | [**updateEmailActionCustomization**](Client.md#updateEmailActionCustomization) | **PUT** /templates/{template_id}/email_actions/{email_action_id}/customization | Customize an account email action for a template |
 | [**updateSignatureRequest**](Client.md#updateSignatureRequest) | **PUT** /signature_requests/{signature_request_id} | Update a signature request |
+| [**updateSlackNotification**](Client.md#updateSlackNotification) | **PUT** /templates/{template_id}/slack_notifications/{slack_notification_id} | Update a Slack notification |
+| [**updateSlackNotificationCustomization**](Client.md#updateSlackNotificationCustomization) | **PUT** /templates/{template_id}/slack_notifications/{slack_notification_id}/customization | Customize an account Slack notification for a template |
 | [**updateTemplate**](Client.md#updateTemplate) | **PUT** /templates/{template_id} | Update a template |
 | [**updateTemplateDocument**](Client.md#updateTemplateDocument) | **PUT** /templates/{template_id}/document | Replace a template's document |
 | [**updateTemplateFields**](Client.md#updateTemplateFields) | **PUT** /templates/{template_id}/fields | Update a template's fields |
@@ -369,6 +385,92 @@ public class Example {
 | **504** | On a sync.api host, the wait ran out: the record was saved and is still being processed. Get it by the ID in the error's support_help_id instead of sending the request again. |  -  |
 
 
+## cancelSubmission
+
+> Submission cancelSubmission(submissionId, body, idempotencyKey)
+
+Cancel a submission's signature requests
+
+Cancels a submission's signature requests while a signer is still to finish. It's final: the submission's
+`state` becomes `cancelled`, no PDF is generated and no credits are used. Signing links say the request was
+cancelled, and each signer DocSpring had emailed a link gets an email, with your `reason` if you give one.
+
+A submission whose signers have all finished can't be cancelled, nor one that was declined or has expired.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        String submissionId = "sub_1234567890abcdef03"; // String | The submission's ID.
+        CancelSubmissionRequest body = new CancelSubmissionRequest(); // CancelSubmissionRequest | Why the signature requests are cancelled. The body can be left out.
+        String idempotencyKey = "idempotencyKey_example"; // String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+        try {
+            Submission result = apiInstance.cancelSubmission(submissionId, body, idempotencyKey);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#cancelSubmission");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **submissionId** | **String**| The submission's ID. | |
+| **body** | [**CancelSubmissionRequest**](CancelSubmissionRequest.md)| Why the signature requests are cancelled. The body can be left out. | |
+| **idempotencyKey** | **String**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**Submission**](Submission.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | signature requests cancelled |  -  |
+| **409** | the signature requests can't be cancelled |  -  |
+| **403** | a test API token and a live submission |  -  |
+| **422** | reason too long |  -  |
+| **404** | submission not found |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
 ## compressPdf
 
 > Job compressPdf(body, wait, idempotencyKey)
@@ -614,6 +716,88 @@ public class Example {
 | **201** | account email action created |  -  |
 | **422** | unknown template |  -  |
 | **403** | email actions turned off for the account |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
+## createAccountSlackNotification
+
+> SlackNotification createAccountSlackNotification(body, idempotencyKey)
+
+Create an account Slack notification
+
+Adds a Slack notification to your account. It posts a message to `webhook_url` for each of its `events`, for
+every template, or only for the templates in `template_ids` and the templates in the folders in `folder_ids`
+(and the folders inside them). Each template can turn it off or change its settings for that template only
+(`PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization`). Create an
+incoming webhook URL in Slack for the channel, or choose the channel with Add to Slack in the dashboard.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        CreateAccountSlackNotificationRequest body = new CreateAccountSlackNotificationRequest(); // CreateAccountSlackNotificationRequest | The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists `template_ids` or `folder_ids`.
+        String idempotencyKey = "idempotencyKey_example"; // String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+        try {
+            SlackNotification result = apiInstance.createAccountSlackNotification(body, idempotencyKey);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#createAccountSlackNotification");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **body** | [**CreateAccountSlackNotificationRequest**](CreateAccountSlackNotificationRequest.md)| The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists `template_ids` or `folder_ids`. | |
+| **idempotencyKey** | **String**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | account Slack notification created |  -  |
+| **422** | invalid Slack notification |  -  |
+| **403** | over the plan's active integrations |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -1199,20 +1383,106 @@ public class Example {
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
 
+## createSlackNotification
+
+> SlackNotification createSlackNotification(templateId, body, idempotencyKey)
+
+Create a Slack notification
+
+Adds a Slack notification to a template's draft. From then on, it posts a message to `webhook_url` for each
+of its `events`: a document that's generated, a submission that fails, or a signature request that's sent,
+opened, signed or declined. Each event has a default message, and `messages` replaces any of them with your
+own. Create an incoming webhook URL in Slack for the channel. To post for many templates, create an account
+Slack notification instead (`POST /slack_notifications`).
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        String templateId = "templateId_example"; // String | The template's ID.
+        CreateSlackNotificationRequest body = new CreateSlackNotificationRequest(); // CreateSlackNotificationRequest | The Slack notification to create. Properties left out get their defaults.
+        String idempotencyKey = "idempotencyKey_example"; // String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+        try {
+            SlackNotification result = apiInstance.createSlackNotification(templateId, body, idempotencyKey);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#createSlackNotification");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **templateId** | **String**| The template's ID. | |
+| **body** | [**CreateSlackNotificationRequest**](CreateSlackNotificationRequest.md)| The Slack notification to create. Properties left out get their defaults. | |
+| **idempotencyKey** | **String**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **201** | Slack notification created |  -  |
+| **422** | invalid Slack notification |  -  |
+| **403** | over the plan's active integrations |  -  |
+| **409** | locked template |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
 ## createSubmission
 
 > Submission createSubmission(templateId, body, version, wait, idempotencyKey)
 
-Generate a PDF
+Create a submission
 
-Creates a submission: fills in a template with your data and generates a PDF. The PDF is generated in the
-background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET
-/submissions/{submission_id} until `state` isn't `pending`.
+Creates a submission: fills in a template with your data and makes its document, a PDF, or a Word template's
+Word document or OpenDocument file (`output_formats`). It's made in the background: on sync.api hosts the
+request waits for it (unless you pass `wait=false`), otherwise poll GET /submissions/{submission_id} until
+`state` isn't `pending`.
 
 Data that doesn't match the template's fields returns a 422 with an `invalid_data` error. The submission
 is still saved, with its errors, so you can find it in DocSpring: the error's `submission_id` is its ID.
 
-With `signature_requests`, the PDF is generated once everyone has signed. DocSpring emails each signer a
+With `signature_requests`, the document is made once everyone has signed. DocSpring emails each signer a
 link to sign, unless `send_email` is false, and can send reminders and the completed document.
 
 
@@ -1299,11 +1569,12 @@ public class Example {
 
 > SubmissionBatch createSubmissionBatch(body, wait, idempotencyKey)
 
-Generate PDFs in a batch
+Create a submission batch
 
-Creates up to 50 submissions in one request, from one template or several. The PDFs are only generated when
-every submission is valid. On sync.api hosts the request waits until every PDF has been generated (unless you
-pass `wait=false`), otherwise poll GET /submissions/batches/{submission_batch_id} until `processed_at` is set.
+Creates up to 50 submissions in one request, from one template or several. Their documents (PDFs, or Word
+templates' Word documents or OpenDocument files) are only made when every submission is valid. On sync.api
+hosts the request waits until every one has been made (unless you pass `wait=false`), otherwise poll GET
+/submissions/batches/{submission_batch_id} until `processed_at` is set.
 
 When any submission is invalid, nothing is generated and the request returns a 422. Submissions whose data
 doesn't match their template's fields are still saved with their errors (an `invalid_data` error, with each
@@ -1804,6 +2075,83 @@ public class Example {
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
 
+## deleteAccountSlackNotification
+
+> SlackNotification deleteAccountSlackNotification(slackNotificationId, idempotencyKey)
+
+Delete an account Slack notification
+
+Deletes one of your account's Slack notifications, with every template's customization of it. Messages it
+has already queued aren't posted. Submissions keep the record of the messages it posted.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        String slackNotificationId = "slackNotificationId_example"; // String | The account Slack notification's ID.
+        String idempotencyKey = "idempotencyKey_example"; // String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+        try {
+            SlackNotification result = apiInstance.deleteAccountSlackNotification(slackNotificationId, idempotencyKey);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#deleteAccountSlackNotification");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **slackNotificationId** | **String**| The account Slack notification's ID. | |
+| **idempotencyKey** | **String**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | account Slack notification deleted |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
 ## deleteCustomFile
 
 > CustomFile deleteCustomFile(customFileId, idempotencyKey)
@@ -2270,6 +2618,166 @@ public class Example {
 | **200** | job deleted |  -  |
 | **403** | test API token |  -  |
 | **404** | job not found |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
+## deleteSlackNotification
+
+> SlackNotification deleteSlackNotification(templateId, slackNotificationId, idempotencyKey)
+
+Delete a Slack notification
+
+Deletes a Slack notification. Messages it has already queued aren't posted. Submissions keep the record of
+the messages it posted.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        String templateId = "templateId_example"; // String | The template's ID.
+        String slackNotificationId = "slackNotificationId_example"; // String | The Slack notification's ID.
+        String idempotencyKey = "idempotencyKey_example"; // String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+        try {
+            SlackNotification result = apiInstance.deleteSlackNotification(templateId, slackNotificationId, idempotencyKey);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#deleteSlackNotification");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **templateId** | **String**| The template's ID. | |
+| **slackNotificationId** | **String**| The Slack notification's ID. | |
+| **idempotencyKey** | **String**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Slack notification deleted |  -  |
+| **409** | locked template |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
+## deleteSlackNotificationCustomization
+
+> SlackNotification deleteSlackNotificationCustomization(templateId, slackNotificationId, idempotencyKey)
+
+Reset an account Slack notification's customization
+
+Removes the template's changes to one of your account's Slack notifications: it posts for this template as it
+is, and again if the template had turned it off.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        String templateId = "templateId_example"; // String | The template's ID.
+        String slackNotificationId = "slackNotificationId_example"; // String | The ID of one of your account's Slack notifications that posts for the template.
+        String idempotencyKey = "idempotencyKey_example"; // String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+        try {
+            SlackNotification result = apiInstance.deleteSlackNotificationCustomization(templateId, slackNotificationId, idempotencyKey);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#deleteSlackNotificationCustomization");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **templateId** | **String**| The template's ID. | |
+| **slackNotificationId** | **String**| The ID of one of your account's Slack notifications that posts for the template. | |
+| **idempotencyKey** | **String**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | customization reset |  -  |
+| **409** | locked template |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -3095,6 +3603,82 @@ public class Example {
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
 
+## getAccountSlackNotification
+
+> SlackNotification getAccountSlackNotification(slackNotificationId)
+
+Get an account Slack notification
+
+Returns one of your account's Slack notifications, with its settings and whether its messages are failing.
+Its webhook URL is never returned.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        String slackNotificationId = "slackNotificationId_example"; // String | The account Slack notification's ID.
+        try {
+            SlackNotification result = apiInstance.getAccountSlackNotification(slackNotificationId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#getAccountSlackNotification");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **slackNotificationId** | **String**| The account Slack notification's ID. | |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | account Slack notification |  -  |
+| **404** | account Slack notification not found |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
 ## getCombinedPdf
 
 > CombinedPdf getCombinedPdf(combinedPdfId)
@@ -3683,6 +4267,84 @@ public class Example {
 |-------------|-------------|------------------|
 | **200** | signature request |  -  |
 | **404** | signature request not found |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
+## getSlackNotification
+
+> SlackNotification getSlackNotification(templateId, slackNotificationId)
+
+Get a Slack notification
+
+Returns one of a template's Slack notifications, with its settings and whether its messages are failing. Its
+webhook URL is never returned.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        String templateId = "templateId_example"; // String | The template's ID.
+        String slackNotificationId = "slackNotificationId_example"; // String | The Slack notification's ID.
+        try {
+            SlackNotification result = apiInstance.getSlackNotification(templateId, slackNotificationId);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#getSlackNotification");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **templateId** | **String**| The template's ID. | |
+| **slackNotificationId** | **String**| The Slack notification's ID. | |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Slack notification |  -  |
+| **404** | Slack notification not found |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -4797,6 +5459,85 @@ public class Example {
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
 
+## listAccountSlackNotifications
+
+> SlackNotificationList listAccountSlackNotifications(limit, cursor)
+
+List account Slack notifications
+
+Returns your account's Slack notifications, newest first, one page at a time. Each one posts a message to a
+Slack channel for the events it lists, for every template or for the templates and folders it lists. A
+template's own Slack notifications are listed with the template
+(`GET /templates/{template_id}/slack_notifications`). A Slack notification's webhook URL is never returned.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        Integer limit = 50; // Integer | How many items to return (1-100, default 50).
+        String cursor = "cursor_example"; // String | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+        try {
+            SlackNotificationList result = apiInstance.listAccountSlackNotifications(limit, cursor);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#listAccountSlackNotifications");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **limit** | **Integer**| How many items to return (1-100, default 50). | [optional] [default to 50] |
+| **cursor** | **String**| The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. | [optional] |
+
+### Return type
+
+[**SlackNotificationList**](SlackNotificationList.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | account Slack notifications |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
 ## listCombinedPdfs
 
 > CombinedPdfList listCombinedPdfs(limit, cursor)
@@ -5265,6 +6006,88 @@ public class Example {
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
 
+## listSlackNotifications
+
+> SlackNotificationList listSlackNotifications(templateId, limit, cursor)
+
+List Slack notifications
+
+Returns the Slack notifications of a template's draft, and your account's Slack notifications that post for
+it, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists.
+An account Slack notification (`template_id` null) shows the settings it posts with for this template, with
+the template's changes in `customization`. A Slack notification's webhook URL is never returned.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        String templateId = "templateId_example"; // String | The template's ID.
+        Integer limit = 50; // Integer | How many items to return (1-100, default 50).
+        String cursor = "cursor_example"; // String | The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+        try {
+            SlackNotificationList result = apiInstance.listSlackNotifications(templateId, limit, cursor);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#listSlackNotifications");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **templateId** | **String**| The template's ID. | |
+| **limit** | **Integer**| How many items to return (1-100, default 50). | [optional] [default to 50] |
+| **cursor** | **String**| The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. | [optional] |
+
+### Return type
+
+[**SlackNotificationList**](SlackNotificationList.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Slack notifications |  -  |
+| **404** | template not found |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
 ## listSubmissions
 
 > SubmissionList listSubmissions(templateId, test, createdAfter, createdBefore, includeData, limit, cursor, state, includeFiles)
@@ -5334,7 +6157,7 @@ public class Example {
 | **includeData** | **Boolean**| Include each submission's `data` (null without it). | [optional] |
 | **limit** | **Integer**| How many items to return (1-100, default 50). | [optional] [default to 50] |
 | **cursor** | **String**| The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. | [optional] |
-| **state** | **SubmissionState**| Only list submissions in this state (one state per request). The ones that failed are `invalid_data`, `error`, `syntax_error`, `image_download_failed` and `image_processing_failed`, and one still `pending` an hour after it was created is stuck. | [optional] [enum: pending, processed, invalid_data, error, image_download_failed, image_processing_failed, waiting_for_signature_requests, syntax_error, insufficient_credits, account_suspended, license_revoked, accidental, declined] |
+| **state** | **SubmissionState**| Only list submissions in this state (one state per request). The ones that failed are `invalid_data`, `error`, `syntax_error`, `image_download_failed` and `image_processing_failed`, and one still `pending` an hour after it was created is stuck. | [optional] [enum: pending, processed, invalid_data, error, image_download_failed, image_processing_failed, waiting_for_signature_requests, syntax_error, insufficient_credits, account_suspended, license_revoked, accidental, declined, cancelled] |
 | **includeFiles** | **Boolean**| Include each submission's generated files and their download links (`files`, empty without it), without the page images' links. | [optional] |
 
 ### Return type
@@ -5594,7 +6417,7 @@ public class Example {
 | **includeData** | **Boolean**| Include each submission's `data` (null without it). | [optional] |
 | **limit** | **Integer**| How many items to return (1-100, default 50). | [optional] [default to 50] |
 | **cursor** | **String**| The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one. | [optional] |
-| **state** | **SubmissionState**| Only list submissions in this state (one state per request). The ones that failed are `invalid_data`, `error`, `syntax_error`, `image_download_failed` and `image_processing_failed`, and one still `pending` an hour after it was created is stuck. | [optional] [enum: pending, processed, invalid_data, error, image_download_failed, image_processing_failed, waiting_for_signature_requests, syntax_error, insufficient_credits, account_suspended, license_revoked, accidental, declined] |
+| **state** | **SubmissionState**| Only list submissions in this state (one state per request). The ones that failed are `invalid_data`, `error`, `syntax_error`, `image_download_failed` and `image_processing_failed`, and one still `pending` an hour after it was created is stuck. | [optional] [enum: pending, processed, invalid_data, error, image_download_failed, image_processing_failed, waiting_for_signature_requests, syntax_error, insufficient_credits, account_suspended, license_revoked, accidental, declined, cancelled] |
 | **includeFiles** | **Boolean**| Include each submission's generated files and their download links (`files`, empty without it), without the page images' links. | [optional] |
 
 ### Return type
@@ -5760,7 +6583,7 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **eventType** | **WebhookEventType**| Only list webhooks that subscribe to this event. | [optional] [enum: submission.processed, submission.failed, submission.declined, signature_request.sent, signature_request.viewed, signature_request.completed, signature_request.declined, signature_request.email_bounced, combined_pdf.processed, combined_pdf.failed, job.processed, job.failed, submission_batch.processed, submission_batch.failed, submission.created, submission.updated, submission.expired, signature_request.updated, combined_pdf.expired, job.expired, template.created, template.updated, template.deleted, webhook.created, webhook.updated, webhook.deleted, custom_file.created, folder.created, folder.updated, folder.deleted] |
+| **eventType** | **WebhookEventType**| Only list webhooks that subscribe to this event. | [optional] [enum: submission.processed, submission.failed, submission.declined, signature_request.sent, signature_request.viewed, signature_request.completed, signature_request.declined, signature_request.email_bounced, combined_pdf.processed, combined_pdf.failed, job.processed, job.failed, submission_batch.processed, submission_batch.failed, submission.created, submission.updated, submission.expired, submission.cancelled, signature_request.updated, combined_pdf.expired, job.expired, template.created, template.updated, template.deleted, webhook.created, webhook.updated, webhook.deleted, custom_file.created, folder.created, folder.updated, folder.deleted] |
 | **mode** | **WebhookMode**| Only list webhooks set to this mode. | [optional] [enum: test, live] |
 | **templateId** | **String**| Only list webhooks scoped to this template. | [optional] |
 | **folderId** | **String**| Only list webhooks scoped to this folder. | [optional] |
@@ -6950,6 +7773,88 @@ public class Example {
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
 
+## sendAccountSlackNotificationTestMessage
+
+> SlackNotificationTestMessage sendAccountSlackNotificationTestMessage(slackNotificationId, idempotencyKey)
+
+Send a test message for an account Slack notification
+
+Posts a test message to the account Slack notification's channel now, so you can check that it arrives. The
+message says it's a test, names the API token's user and lists the events the Slack notification posts. It
+isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.
+
+An app connected with OAuth can only send a test message for a Slack notification it created. You can send
+20 test messages an hour.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        String slackNotificationId = "slackNotificationId_example"; // String | The account Slack notification's ID.
+        String idempotencyKey = "idempotencyKey_example"; // String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+        try {
+            SlackNotificationTestMessage result = apiInstance.sendAccountSlackNotificationTestMessage(slackNotificationId, idempotencyKey);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#sendAccountSlackNotificationTestMessage");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **slackNotificationId** | **String**| The account Slack notification's ID. | |
+| **idempotencyKey** | **String**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotificationTestMessage**](SlackNotificationTestMessage.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | test message posted |  -  |
+| **409** | Slack refused the message |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
 ## sendEmailActionTestEmail
 
 > EmailActionTestEmail sendEmailActionTestEmail(templateId, emailActionId, idempotencyKey)
@@ -7029,6 +7934,174 @@ public class Example {
 | **200** | test email sent |  -  |
 | **409** | email action that cannot send |  -  |
 | **403** | email actions turned off for the account |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
+## sendSignatureRequest
+
+> SignatureRequest sendSignatureRequest(signatureRequestId, idempotencyKey)
+
+Send a signature request
+
+Emails the person their signing link, for the first time or again. Every email has a fresh link, which works
+for 7 days. For a submission whose signers DocSpring emails (created with `send_email`), and a signature
+request that's pending, has an email address and whose turn has come when the signers sign in order.
+
+A person can be sent their link once every 10 minutes: a sooner request gets a 429 with a `Retry-After`
+header. The email counts toward the account's daily limit.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        String signatureRequestId = "srq_1234567890abcdef01"; // String | The signature request's ID.
+        String idempotencyKey = "idempotencyKey_example"; // String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+        try {
+            SignatureRequest result = apiInstance.sendSignatureRequest(signatureRequestId, idempotencyKey);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#sendSignatureRequest");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **signatureRequestId** | **String**| The signature request's ID. | |
+| **idempotencyKey** | **String**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SignatureRequest**](SignatureRequest.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | signing link emailed |  -  |
+| **429** | sent less than 10 minutes ago, or too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+| **409** | the signing link can't be sent |  -  |
+| **404** | signature request not found |  -  |
+| **401** | authentication failed |  -  |
+
+
+## sendSlackNotificationTestMessage
+
+> SlackNotificationTestMessage sendSlackNotificationTestMessage(templateId, slackNotificationId, idempotencyKey)
+
+Send a test Slack message
+
+Posts a test message to the Slack notification's channel now, so you can check that it arrives. The message
+says it's a test, names the API token's user and lists the events the Slack notification posts for this
+template. It isn't recorded on any submission, and a test that fails doesn't count against the Slack
+notification.
+
+An app connected with OAuth can only send a test message for a Slack notification it created. You can send
+20 test messages an hour.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        String templateId = "templateId_example"; // String | The template's ID.
+        String slackNotificationId = "slackNotificationId_example"; // String | The Slack notification's ID.
+        String idempotencyKey = "idempotencyKey_example"; // String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+        try {
+            SlackNotificationTestMessage result = apiInstance.sendSlackNotificationTestMessage(templateId, slackNotificationId, idempotencyKey);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#sendSlackNotificationTestMessage");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **templateId** | **String**| The template's ID. | |
+| **slackNotificationId** | **String**| The Slack notification's ID. | |
+| **idempotencyKey** | **String**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotificationTestMessage**](SlackNotificationTestMessage.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | test message posted |  -  |
+| **409** | Slack refused the message |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -7356,6 +8429,88 @@ public class Example {
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
 
+## updateAccountSlackNotification
+
+> SlackNotification updateAccountSlackNotification(slackNotificationId, body, idempotencyKey)
+
+Update an account Slack notification
+
+Changes one of your account's Slack notifications. Properties left out keep their values. Its templates'
+customizations keep their own changes, and follow the rest. Set `enabled` to false to stop its messages for
+every template, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post
+to another channel.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        String slackNotificationId = "slackNotificationId_example"; // String | The account Slack notification's ID.
+        UpdateAccountSlackNotificationRequest body = new UpdateAccountSlackNotificationRequest(); // UpdateAccountSlackNotificationRequest | The settings to change. Properties left out keep their values.
+        String idempotencyKey = "idempotencyKey_example"; // String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+        try {
+            SlackNotification result = apiInstance.updateAccountSlackNotification(slackNotificationId, body, idempotencyKey);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#updateAccountSlackNotification");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **slackNotificationId** | **String**| The account Slack notification's ID. | |
+| **body** | [**UpdateAccountSlackNotificationRequest**](UpdateAccountSlackNotificationRequest.md)| The settings to change. Properties left out keep their values. | |
+| **idempotencyKey** | **String**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | account Slack notification updated |  -  |
+| **422** | invalid Slack notification |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
 ## updateEmailAction
 
 > EmailAction updateEmailAction(templateId, emailActionId, body, idempotencyKey)
@@ -7529,9 +8684,12 @@ public class Example {
 
 Update a signature request
 
-Changes a pending signature request's metadata, or how your app authenticated the person (for the audit trail).
-Once the person has opened it, only its metadata can be changed, and a completed or declined signature
-request can't be changed.
+Changes a pending signature request: the person's name or email address, its metadata, or how your app
+authenticated the person (for the audit trail). Once the person has opened it, only the name, the email
+address and the metadata can be changed, and a completed or declined signature request can't be changed.
+
+A new email address (not only a change of case) stops every signing link made for the old one. When DocSpring
+had emailed the person their link, it emails the new address a fresh one.
 
 
 ### Example
@@ -7602,6 +8760,176 @@ public class Example {
 | **409** | signature request completed |  -  |
 | **422** | invalid request |  -  |
 | **404** | signature request not found |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
+## updateSlackNotification
+
+> SlackNotification updateSlackNotification(templateId, slackNotificationId, body, idempotencyKey)
+
+Update a Slack notification
+
+Changes a Slack notification's settings. Properties left out keep their values. Set `enabled` to false to
+stop its messages, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to
+post to another channel.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        String templateId = "templateId_example"; // String | The template's ID.
+        String slackNotificationId = "slackNotificationId_example"; // String | The Slack notification's ID.
+        UpdateSlackNotificationRequest body = new UpdateSlackNotificationRequest(); // UpdateSlackNotificationRequest | The settings to change. Properties left out keep their values.
+        String idempotencyKey = "idempotencyKey_example"; // String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+        try {
+            SlackNotification result = apiInstance.updateSlackNotification(templateId, slackNotificationId, body, idempotencyKey);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#updateSlackNotification");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **templateId** | **String**| The template's ID. | |
+| **slackNotificationId** | **String**| The Slack notification's ID. | |
+| **body** | [**UpdateSlackNotificationRequest**](UpdateSlackNotificationRequest.md)| The settings to change. Properties left out keep their values. | |
+| **idempotencyKey** | **String**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Slack notification updated |  -  |
+| **422** | invalid Slack notification |  -  |
+| **409** | account Slack notification |  -  |
+| **401** | authentication failed |  -  |
+| **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
+
+
+## updateSlackNotificationCustomization
+
+> SlackNotification updateSlackNotificationCustomization(templateId, slackNotificationId, body, idempotencyKey)
+
+Customize an account Slack notification for a template
+
+Changes one of your account's Slack notifications for this template only, replacing any changes the template
+had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack
+notification, including later changes to it. A template's `messages` replace the account's event by event.
+Set `enabled` to false to stop it posting for this template. It posts to the same channel: for another
+channel, create a Slack notification on the template.
+
+
+### Example
+
+```java
+// Import classes:
+import com.docspring.ApiClient;
+import com.docspring.ApiException;
+import com.docspring.Configuration;
+import com.docspring.auth.*;
+import com.docspring.model.*;
+import com.docspring.Client;
+
+public class Example {
+    public static void main(String[] args) {
+        ApiClient defaultClient = Configuration.getDefaultApiClient();
+        defaultClient.setBasePath("https://sync.api.docspring.com/api/v2");
+        
+        // Configure HTTP basic authorization: api_token_basic
+        HttpBasicAuth api_token_basic = (HttpBasicAuth) defaultClient.getAuthentication("api_token_basic");
+        api_token_basic.setUsername("YOUR USERNAME");
+        api_token_basic.setPassword("YOUR PASSWORD");
+
+        Client apiInstance = new Client(defaultClient);
+        String templateId = "templateId_example"; // String | The template's ID.
+        String slackNotificationId = "slackNotificationId_example"; // String | The ID of one of your account's Slack notifications that posts for the template.
+        UpdateSlackNotificationCustomizationRequest body = new UpdateSlackNotificationCustomizationRequest(); // UpdateSlackNotificationCustomizationRequest | The template's changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. `enabled: false` stops it posting for this template; left out, it posts.
+        String idempotencyKey = "idempotencyKey_example"; // String | A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+        try {
+            SlackNotification result = apiInstance.updateSlackNotificationCustomization(templateId, slackNotificationId, body, idempotencyKey);
+            System.out.println(result);
+        } catch (ApiException e) {
+            System.err.println("Exception when calling Client#updateSlackNotificationCustomization");
+            System.err.println("Status code: " + e.getCode());
+            System.err.println("Reason: " + e.getResponseBody());
+            System.err.println("Response headers: " + e.getResponseHeaders());
+            e.printStackTrace();
+        }
+    }
+}
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **templateId** | **String**| The template's ID. | |
+| **slackNotificationId** | **String**| The ID of one of your account's Slack notifications that posts for the template. | |
+| **body** | [**UpdateSlackNotificationCustomizationRequest**](UpdateSlackNotificationCustomizationRequest.md)| The template's changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. `enabled: false` stops it posting for this template; left out, it posts. | |
+| **idempotencyKey** | **String**| A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links. | [optional] |
+
+### Return type
+
+[**SlackNotification**](SlackNotification.md)
+
+### Authorization
+
+[api_token_basic](../README.md#install-and-configure)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | customization saved |  -  |
+| **422** | invalid customization |  -  |
+| **409** | template's own Slack notification |  -  |
 | **401** | authentication failed |  -  |
 | **429** | Too many requests: wait the number of seconds in the Retry-After header, then send the request again. |  * Retry-After - Seconds until you can send the request again. <br>  |
 
@@ -7976,13 +9304,13 @@ public class Example {
         api_token_basic.setPassword("YOUR PASSWORD");
 
         Client apiInstance = new Client(defaultClient);
-        File document = new File("/path/to/file"); // File | A PDF (for a PDF template) or a Word document (.docx or .odt, for a Word template). DocSpring converts an OpenDocument text file (.odt) to a Word document after responding: the template's `document.state` is `converting` until then (sync.api hosts wait for it).
+        File document = new File("/path/to/file"); // File | A PDF (for a PDF template) or a Word document (.docx or .odt, for a Word template). A PDF whose XFA form draws its own pages (a dynamic XFA form) makes an XFA Form; to make one from a static XFA form, use POST /templates with `template_type` `xfa_form`. DocSpring converts an OpenDocument text file (.odt) to a Word document after responding: the template's `document.state` is `converting` until then (sync.api hosts wait for it).
         Boolean wait = true; // Boolean | Wait until the PDF has been processed, a `document_url`'s PDF or Word document downloaded, and an OpenDocument file converted, before responding. Default true on sync.api hosts.
         String name = "name_example"; // String | The template's name.
         String description = "description_example"; // String | The template's description.
         String parentFolderId = "parentFolderId_example"; // String | The folder to put the template in. Left out, it's created at the root.
         AiFieldNamingLanguage aiFieldNamingLanguage = AiFieldNamingLanguage.fromValue("auto"); // AiFieldNamingLanguage | The language AI field setup names fields in: `auto` uses the form's language when it's written in the Latin alphabet without accents, and English otherwise; `english` always uses English; `form_language` uses the form's language and script. Default: your account's template settings.
-        Boolean detectFields = true; // Boolean | Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up.
+        Boolean detectFields = true; // Boolean | Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up. An XFA Form's fields come from its form, so for one `detect_fields` only names them with AI, and the other field setup options don't apply. A dynamic XFA form sent as a `pdf` template becomes an XFA Form: `detect_fields` names its fields with AI unless `field_naming` is `preserve`.
         FieldSetupSource fieldSource = FieldSetupSource.fromValue("auto"); // FieldSetupSource | With `detect_fields`, where the fields come from. `auto` (the default) imports the form fields of a fillable PDF and detects the fields of a PDF without them; `pdf_detection` detects the fields from the page layout, even on a fillable PDF; `pdf_form_fields` only imports the PDF's form fields.
         FieldSetupNaming fieldNaming = FieldSetupNaming.fromValue("ai"); // FieldSetupNaming | With `detect_fields`, how the fields are named. `ai` (the default) names them and sets their types and settings with AI; `preserve` keeps the names of the PDF's form fields, and AI only names the fields it detected. `preserve` needs `field_source` `auto` or `pdf_form_fields`.
         FieldSetupLogic fieldLogic = FieldSetupLogic.fromValue("ai"); // FieldSetupLogic | With `detect_fields`, whether AI reads the whole form once the fields are named and sets up conditional logic and required fields (`ai`) or not (`none`). Default: your account's template settings.
@@ -8009,13 +9337,13 @@ public class Example {
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **document** | **File**| A PDF (for a PDF template) or a Word document (.docx or .odt, for a Word template). DocSpring converts an OpenDocument text file (.odt) to a Word document after responding: the template's `document.state` is `converting` until then (sync.api hosts wait for it). | |
+| **document** | **File**| A PDF (for a PDF template) or a Word document (.docx or .odt, for a Word template). A PDF whose XFA form draws its own pages (a dynamic XFA form) makes an XFA Form; to make one from a static XFA form, use POST /templates with `template_type` `xfa_form`. DocSpring converts an OpenDocument text file (.odt) to a Word document after responding: the template's `document.state` is `converting` until then (sync.api hosts wait for it). | |
 | **wait** | **Boolean**| Wait until the PDF has been processed, a `document_url`'s PDF or Word document downloaded, and an OpenDocument file converted, before responding. Default true on sync.api hosts. | [optional] |
 | **name** | **String**| The template's name. | [optional] |
 | **description** | **String**| The template's description. | [optional] |
 | **parentFolderId** | **String**| The folder to put the template in. Left out, it's created at the root. | [optional] |
 | **aiFieldNamingLanguage** | **AiFieldNamingLanguage**| The language AI field setup names fields in: `auto` uses the form's language when it's written in the Latin alphabet without accents, and English otherwise; `english` always uses English; `form_language` uses the form's language and script. Default: your account's template settings. | [optional] [enum: auto, english, form_language] |
-| **detectFields** | **Boolean**| Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up. | [optional] |
+| **detectFields** | **Boolean**| Set up the PDF's fields as DocSpring's "Automatically detect fields" upload option does: import or detect the fields, name them with AI, and set up conditional logic. `field_source`, `field_naming` and `field_logic` choose how. Default false. `document.page_processing_statuses` and `document.field_logic_status` show how it's going, and `document.state` becomes `processed` once every page's fields are set up. An XFA Form's fields come from its form, so for one `detect_fields` only names them with AI, and the other field setup options don't apply. A dynamic XFA form sent as a `pdf` template becomes an XFA Form: `detect_fields` names its fields with AI unless `field_naming` is `preserve`. | [optional] |
 | **fieldSource** | **FieldSetupSource**| With `detect_fields`, where the fields come from. `auto` (the default) imports the form fields of a fillable PDF and detects the fields of a PDF without them; `pdf_detection` detects the fields from the page layout, even on a fillable PDF; `pdf_form_fields` only imports the PDF's form fields. | [optional] [enum: auto, pdf_detection, pdf_form_fields] |
 | **fieldNaming** | **FieldSetupNaming**| With `detect_fields`, how the fields are named. `ai` (the default) names them and sets their types and settings with AI; `preserve` keeps the names of the PDF's form fields, and AI only names the fields it detected. `preserve` needs `field_source` `auto` or `pdf_form_fields`. | [optional] [enum: ai, preserve] |
 | **fieldLogic** | **FieldSetupLogic**| With `detect_fields`, whether AI reads the whole form once the fields are named and sets up conditional logic and required fields (`ai`) or not (`none`). Default: your account's template settings. | [optional] [enum: ai, none] |

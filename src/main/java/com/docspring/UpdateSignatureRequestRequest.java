@@ -39,6 +39,8 @@ import com.docspring.JSON;
  * The settings to change. Properties left out keep their values.
  */
 @JsonPropertyOrder({
+  UpdateSignatureRequestRequest.JSON_PROPERTY_NAME,
+  UpdateSignatureRequestRequest.JSON_PROPERTY_EMAIL,
   UpdateSignatureRequestRequest.JSON_PROPERTY_METADATA,
   UpdateSignatureRequestRequest.JSON_PROPERTY_AUTH_TYPE,
   UpdateSignatureRequestRequest.JSON_PROPERTY_AUTH_SECOND_FACTOR_TYPE,
@@ -47,10 +49,17 @@ import com.docspring.JSON;
   UpdateSignatureRequestRequest.JSON_PROPERTY_AUTH_SESSION_ID_HASH,
   UpdateSignatureRequestRequest.JSON_PROPERTY_AUTH_USER_ID_HASH,
   UpdateSignatureRequestRequest.JSON_PROPERTY_AUTH_USERNAME_HASH,
-  UpdateSignatureRequestRequest.JSON_PROPERTY_AUTH_PHONE_NUMBER_HASH
+  UpdateSignatureRequestRequest.JSON_PROPERTY_AUTH_PHONE_NUMBER_HASH,
+  UpdateSignatureRequestRequest.JSON_PROPERTY_ACCESS_CODE
 })
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0-DOCSPRING")
 public class UpdateSignatureRequestRequest {
+  public static final String JSON_PROPERTY_NAME = "name";
+  private JsonNullable<String> name = JsonNullable.<String>undefined();
+
+  public static final String JSON_PROPERTY_EMAIL = "email";
+  private JsonNullable<String> email = JsonNullable.<String>undefined();
+
   public static final String JSON_PROPERTY_METADATA = "metadata";
   @javax.annotation.Nullable
   private Map<String, Object> metadata;
@@ -81,8 +90,77 @@ public class UpdateSignatureRequestRequest {
   public static final String JSON_PROPERTY_AUTH_PHONE_NUMBER_HASH = "auth_phone_number_hash";
   private JsonNullable<String> authPhoneNumberHash = JsonNullable.<String>undefined();
 
+  public static final String JSON_PROPERTY_ACCESS_CODE = "access_code";
+  private JsonNullable<String> accessCode = JsonNullable.<String>undefined();
+
   public UpdateSignatureRequestRequest() { 
   }
+
+  public UpdateSignatureRequestRequest name(@javax.annotation.Nullable String name) {
+    this.name = JsonNullable.<String>of(name);
+    return this;
+  }
+
+  /**
+   * The name of the person the request is for.
+   * @return name
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+
+  public String getName() {
+        return name.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_NAME, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getName_JsonNullable() {
+    return name;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_NAME)
+  public void setName_JsonNullable(JsonNullable<String> name) {
+    this.name = name;
+  }
+
+  public void setName(@javax.annotation.Nullable String name) {
+    this.name = JsonNullable.<String>of(name);
+  }
+
+
+  public UpdateSignatureRequestRequest email(@javax.annotation.Nullable String email) {
+    this.email = JsonNullable.<String>of(email);
+    return this;
+  }
+
+  /**
+   * Their email address. Null when they have none.
+   * @return email
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+
+  public String getEmail() {
+        return email.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_EMAIL, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getEmail_JsonNullable() {
+    return email;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_EMAIL)
+  public void setEmail_JsonNullable(JsonNullable<String> email) {
+    this.email = email;
+  }
+
+  public void setEmail(@javax.annotation.Nullable String email) {
+    this.email = JsonNullable.<String>of(email);
+  }
+
 
   public UpdateSignatureRequestRequest metadata(@javax.annotation.Nullable Map<String, Object> metadata) {
     this.metadata = metadata;
@@ -365,6 +443,39 @@ public class UpdateSignatureRequestRequest {
   }
 
 
+  public UpdateSignatureRequestRequest accessCode(@javax.annotation.Nullable String accessCode) {
+    this.accessCode = JsonNullable.<String>of(accessCode);
+    return this;
+  }
+
+  /**
+   * A code the person has to enter before the signing page shows them anything: the document, its fields and the questions it asks first. Give it to them yourself, by phone or in person: DocSpring never sends it, keeps only a hash of it and never returns it (&#x60;access_code_required&#x60; says whether one is set). After 5 wrong codes their links are locked until you email them their link again (&#x60;POST /signature_requests/{signature_request_id}/send&#x60;) or change their name, email address or access code. A new token doesn&#39;t unlock them. Null removes the code.
+   * @return accessCode
+   */
+  @javax.annotation.Nullable
+  @JsonIgnore
+
+  public String getAccessCode() {
+        return accessCode.orElse(null);
+  }
+
+  @JsonProperty(value = JSON_PROPERTY_ACCESS_CODE, required = false)
+  @JsonInclude(value = JsonInclude.Include.USE_DEFAULTS)
+
+  public JsonNullable<String> getAccessCode_JsonNullable() {
+    return accessCode;
+  }
+  
+  @JsonProperty(JSON_PROPERTY_ACCESS_CODE)
+  public void setAccessCode_JsonNullable(JsonNullable<String> accessCode) {
+    this.accessCode = accessCode;
+  }
+
+  public void setAccessCode(@javax.annotation.Nullable String accessCode) {
+    this.accessCode = JsonNullable.<String>of(accessCode);
+  }
+
+
   /**
    * Return true if this UpdateSignatureRequestRequest object is equal to o.
    */
@@ -377,7 +488,9 @@ public class UpdateSignatureRequestRequest {
       return false;
     }
     UpdateSignatureRequestRequest updateSignatureRequestRequest = (UpdateSignatureRequestRequest) o;
-    return Objects.equals(this.metadata, updateSignatureRequestRequest.metadata) &&
+    return equalsNullable(this.name, updateSignatureRequestRequest.name) &&
+        equalsNullable(this.email, updateSignatureRequestRequest.email) &&
+        Objects.equals(this.metadata, updateSignatureRequestRequest.metadata) &&
         Objects.equals(this.authType, updateSignatureRequestRequest.authType) &&
         Objects.equals(this.authSecondFactorType, updateSignatureRequestRequest.authSecondFactorType) &&
         equalsNullable(this.authProvider, updateSignatureRequestRequest.authProvider) &&
@@ -385,7 +498,8 @@ public class UpdateSignatureRequestRequest {
         equalsNullable(this.authSessionIdHash, updateSignatureRequestRequest.authSessionIdHash) &&
         equalsNullable(this.authUserIdHash, updateSignatureRequestRequest.authUserIdHash) &&
         equalsNullable(this.authUsernameHash, updateSignatureRequestRequest.authUsernameHash) &&
-        equalsNullable(this.authPhoneNumberHash, updateSignatureRequestRequest.authPhoneNumberHash);
+        equalsNullable(this.authPhoneNumberHash, updateSignatureRequestRequest.authPhoneNumberHash) &&
+        equalsNullable(this.accessCode, updateSignatureRequestRequest.accessCode);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -394,7 +508,7 @@ public class UpdateSignatureRequestRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(metadata, authType, authSecondFactorType, hashCodeNullable(authProvider), hashCodeNullable(authSessionStartedAt), hashCodeNullable(authSessionIdHash), hashCodeNullable(authUserIdHash), hashCodeNullable(authUsernameHash), hashCodeNullable(authPhoneNumberHash));
+    return Objects.hash(hashCodeNullable(name), hashCodeNullable(email), metadata, authType, authSecondFactorType, hashCodeNullable(authProvider), hashCodeNullable(authSessionStartedAt), hashCodeNullable(authSessionIdHash), hashCodeNullable(authUserIdHash), hashCodeNullable(authUsernameHash), hashCodeNullable(authPhoneNumberHash), hashCodeNullable(accessCode));
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -408,6 +522,8 @@ public class UpdateSignatureRequestRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class UpdateSignatureRequestRequest {\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    email: ").append(toIndentedString(email)).append("\n");
     sb.append("    metadata: ").append(toIndentedString(metadata)).append("\n");
     sb.append("    authType: ").append(toIndentedString(authType)).append("\n");
     sb.append("    authSecondFactorType: ").append(toIndentedString(authSecondFactorType)).append("\n");
@@ -417,6 +533,7 @@ public class UpdateSignatureRequestRequest {
     sb.append("    authUserIdHash: ").append(toIndentedString(authUserIdHash)).append("\n");
     sb.append("    authUsernameHash: ").append(toIndentedString(authUsernameHash)).append("\n");
     sb.append("    authPhoneNumberHash: ").append(toIndentedString(authPhoneNumberHash)).append("\n");
+    sb.append("    accessCode: ").append(toIndentedString(accessCode)).append("\n");
     sb.append("}");
     return sb.toString();
   }

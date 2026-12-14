@@ -68,6 +68,7 @@ import com.docspring.JSON;
   SignatureRequest.JSON_PROPERTY_AUTH_USER_ID_HASH,
   SignatureRequest.JSON_PROPERTY_AUTH_USERNAME_HASH,
   SignatureRequest.JSON_PROPERTY_AUTH_PHONE_NUMBER_HASH,
+  SignatureRequest.JSON_PROPERTY_ACCESS_CODE_REQUIRED,
   SignatureRequest.JSON_PROPERTY_IP_ADDRESS,
   SignatureRequest.JSON_PROPERTY_USER_AGENT,
   SignatureRequest.JSON_PROPERTY_CREATED_AT,
@@ -174,6 +175,10 @@ public class SignatureRequest {
   public static final String JSON_PROPERTY_AUTH_PHONE_NUMBER_HASH = "auth_phone_number_hash";
   @javax.annotation.Nullable
   private String authPhoneNumberHash;
+
+  public static final String JSON_PROPERTY_ACCESS_CODE_REQUIRED = "access_code_required";
+  @javax.annotation.Nonnull
+  private Boolean accessCodeRequired;
 
   public static final String JSON_PROPERTY_IP_ADDRESS = "ip_address";
   @javax.annotation.Nullable
@@ -843,6 +848,31 @@ public class SignatureRequest {
   }
 
 
+  public SignatureRequest accessCodeRequired(@javax.annotation.Nonnull Boolean accessCodeRequired) {
+    this.accessCodeRequired = accessCodeRequired;
+    return this;
+  }
+
+  /**
+   * Whether the signing page asks the person for an access code before it shows them anything. You set the code with &#x60;access_code&#x60; and give it to them yourself: DocSpring never sends it or shows it again.
+   * @return accessCodeRequired
+   */
+  @javax.annotation.Nonnull
+  @JsonProperty(value = JSON_PROPERTY_ACCESS_CODE_REQUIRED, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+
+  public Boolean getAccessCodeRequired() {
+    return accessCodeRequired;
+  }
+
+
+  @JsonProperty(value = JSON_PROPERTY_ACCESS_CODE_REQUIRED, required = true)
+  @JsonInclude(value = JsonInclude.Include.ALWAYS)
+  public void setAccessCodeRequired(@javax.annotation.Nonnull Boolean accessCodeRequired) {
+    this.accessCodeRequired = accessCodeRequired;
+  }
+
+
   public SignatureRequest ipAddress(@javax.annotation.Nullable String ipAddress) {
     this.ipAddress = ipAddress;
     return this;
@@ -1017,6 +1047,7 @@ public class SignatureRequest {
         Objects.equals(this.authUserIdHash, signatureRequest.authUserIdHash) &&
         Objects.equals(this.authUsernameHash, signatureRequest.authUsernameHash) &&
         Objects.equals(this.authPhoneNumberHash, signatureRequest.authPhoneNumberHash) &&
+        Objects.equals(this.accessCodeRequired, signatureRequest.accessCodeRequired) &&
         Objects.equals(this.ipAddress, signatureRequest.ipAddress) &&
         Objects.equals(this.userAgent, signatureRequest.userAgent) &&
         Objects.equals(this.createdAt, signatureRequest.createdAt) &&
@@ -1026,7 +1057,7 @@ public class SignatureRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(id, submissionId, name, email, fields, metadata, role, sortOrder, sendEmail, signingStep, sentAt, emailStatus, state, data, viewedAt, completedAt, declinedAt, authType, authSecondFactorType, authProvider, authSessionStartedAt, authSessionIdHash, authUserIdHash, authUsernameHash, authPhoneNumberHash, ipAddress, userAgent, createdAt, updatedAt, additionalProperties);
+    return Objects.hash(id, submissionId, name, email, fields, metadata, role, sortOrder, sendEmail, signingStep, sentAt, emailStatus, state, data, viewedAt, completedAt, declinedAt, authType, authSecondFactorType, authProvider, authSessionStartedAt, authSessionIdHash, authUserIdHash, authUsernameHash, authPhoneNumberHash, accessCodeRequired, ipAddress, userAgent, createdAt, updatedAt, additionalProperties);
   }
 
   @Override
@@ -1058,6 +1089,7 @@ public class SignatureRequest {
     sb.append("    authUserIdHash: ").append(toIndentedString(authUserIdHash)).append("\n");
     sb.append("    authUsernameHash: ").append(toIndentedString(authUsernameHash)).append("\n");
     sb.append("    authPhoneNumberHash: ").append(toIndentedString(authPhoneNumberHash)).append("\n");
+    sb.append("    accessCodeRequired: ").append(toIndentedString(accessCodeRequired)).append("\n");
     sb.append("    ipAddress: ").append(toIndentedString(ipAddress)).append("\n");
     sb.append("    userAgent: ").append(toIndentedString(userAgent)).append("\n");
     sb.append("    createdAt: ").append(toIndentedString(createdAt)).append("\n");
